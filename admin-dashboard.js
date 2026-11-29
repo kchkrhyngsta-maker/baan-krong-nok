@@ -2,11 +2,8 @@
 // BAAN KRONG NOK - ADMIN DASHBOARD
 // ======================================================
 
-const SUPABASE_URL =
-  'https://acfrebknwxuybroilgqu.supabase.co';
-
-const SUPABASE_KEY =
-  'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+const SUPABASE_URL = 'https://acfrebknwxuybroilgqu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
 
 const PRODUCT_BUCKET = 'product-images 1';
 const CUSTOM_IMAGE_BUCKET = 'custom-order-images 1';
@@ -26,7 +23,7 @@ let currentCategoryFilter = 'all';
 const $ = id => document.getElementById(id);
 
 // ======================================================
-// ฟังก์ชันพื้นฐาน
+// FUNCTIONS
 // ======================================================
 
 function escapeHTML(value) {
@@ -119,7 +116,7 @@ function getFulfillmentText(type) {
 }
 
 // ======================================================
-// ตรวจสอบสิทธิ์ผู้ดูแลระบบ
+// AUTH
 // ======================================================
 
 async function checkAdmin() {
@@ -145,7 +142,9 @@ async function checkAdmin() {
 
     if (data !== true) {
       alert('บัญชีนี้ไม่มีสิทธิ์เข้าถึงระบบผู้ดูแล');
+
       await supabaseClient.auth.signOut();
+
       window.location.replace('admin-login.html');
       return false;
     }
@@ -164,14 +163,8 @@ async function checkAdmin() {
   }
 }
 
-// ======================================================
-// ออกจากระบบ
-// ======================================================
-
 async function logoutAdmin() {
-  if (!confirm('ต้องการออกจากระบบหรือไม่?')) {
-    return;
-  }
+  if (!confirm('ต้องการออกจากระบบหรือไม่?')) return;
 
   const { error } = await supabaseClient.auth.signOut();
 
@@ -187,7 +180,7 @@ async function logoutAdmin() {
 }
 
 // ======================================================
-// โหลดหมวดหมู่สินค้า
+// CATEGORIES
 // ======================================================
 
 async function loadCategories() {
@@ -230,11 +223,7 @@ function renderCategoryFilters() {
       <button
         type="button"
         data-category="${category.id}"
-        class="${
-          String(currentCategoryFilter) === String(category.id)
-            ? 'active'
-            : ''
-        }"
+        class="${String(currentCategoryFilter) === String(category.id) ? 'active' : ''}"
       >
         ${escapeHTML(category.name)}
       </button>
@@ -249,7 +238,7 @@ function filterProducts(categoryId) {
 }
 
 // ======================================================
-// โหลดสินค้า
+// PRODUCTS
 // ======================================================
 
 async function loadProducts() {
@@ -267,10 +256,6 @@ async function loadProducts() {
   renderProducts();
   updateDashboardStats();
 }
-
-// ======================================================
-// แสดงสินค้าในตาราง
-// ======================================================
 
 function renderProducts() {
   const table = $('productTable');
@@ -298,21 +283,20 @@ function renderProducts() {
   table.innerHTML = list.map(product => `
     <tr>
       <td>
-        ${
-          product.image_url
-            ? `
-              <img
-                src="${escapeHTML(product.image_url)}"
-                alt="${escapeHTML(product.name)}"
-                style="
-                  width:65px;
-                  height:65px;
-                  object-fit:cover;
-                  border-radius:8px;
-                "
-              >
-            `
-            : 'ไม่มีรูปภาพ'
+        ${product.image_url
+          ? `
+            <img
+              src="${escapeHTML(product.image_url)}"
+              alt="${escapeHTML(product.name)}"
+              style="
+                width:65px;
+                height:65px;
+                object-fit:cover;
+                border-radius:8px
+              "
+            >
+          `
+          : 'ไม่มีรูปภาพ'
         }
       </td>
 
@@ -336,10 +320,9 @@ function renderProducts() {
       </td>
 
       <td>
-        ${
-          product.is_active
-            ? '<span style="color:green">เปิดขาย</span>'
-            : '<span style="color:#b84b4b">ปิดขาย</span>'
+        ${product.is_active
+          ? '<span style="color:green">เปิดขาย</span>'
+          : '<span style="color:#b84b4b">ปิดขาย</span>'
         }
       </td>
 
@@ -374,10 +357,6 @@ function renderProducts() {
     </tr>
   `).join('');
 }
-
-// ======================================================
-// เปิดหน้าต่างเพิ่มหรือแก้ไขสินค้า
-// ======================================================
 
 function openProductModal(product = null) {
   $('productForm').reset();
@@ -418,10 +397,6 @@ function closeProductModal() {
   $('productModal').style.display = 'none';
 }
 
-// ======================================================
-// อัปโหลดรูปภาพสินค้า
-// ======================================================
-
 async function uploadProductImage(file) {
   if (!file) return null;
 
@@ -455,10 +430,6 @@ async function uploadProductImage(file) {
   return data.publicUrl;
 }
 
-// ======================================================
-// บันทึกสินค้า
-// ======================================================
-
 async function saveProduct(event) {
   event.preventDefault();
 
@@ -470,7 +441,7 @@ async function saveProduct(event) {
   try {
     const id = $('productId').value;
 
-    const oldProduct = products.find(product =>
+    const old = products.find(product =>
       String(product.id) === String(id)
     );
 
@@ -478,7 +449,7 @@ async function saveProduct(event) {
 
     const imageUrl = file
       ? await uploadProductImage(file)
-      : (oldProduct?.image_url || null);
+      : (old?.image_url || null);
 
     const name = $('productName').value.trim();
     const categoryId = $('productCategory').value;
@@ -513,10 +484,7 @@ async function saveProduct(event) {
 
     if (
       productionDays !== null &&
-      (
-        !Number.isInteger(productionDays) ||
-        productionDays < 1
-      )
+      (!Number.isInteger(productionDays) || productionDays < 1)
     ) {
       throw new Error(
         'ระยะเวลาผลิตต้องเป็นจำนวนวันตั้งแต่ 1 วันขึ้นไป'
@@ -546,9 +514,7 @@ async function saveProduct(event) {
           .from('products')
           .insert(payload);
 
-    if (result.error) {
-      throw result.error;
-    }
+    if (result.error) throw result.error;
 
     closeProductModal();
 
@@ -569,10 +535,6 @@ async function saveProduct(event) {
     button.textContent = 'บันทึกสินค้า';
   }
 }
-
-// ======================================================
-// เปิดหรือปิดการขายสินค้า
-// ======================================================
 
 async function toggleProduct(id) {
   const product = products.find(item =>
@@ -606,14 +568,8 @@ async function toggleProduct(id) {
   );
 }
 
-// ======================================================
-// ลบสินค้า
-// ======================================================
-
 async function deleteProduct(id) {
-  if (!confirm('ต้องการลบสินค้านี้หรือไม่?')) {
-    return;
-  }
+  if (!confirm('ต้องการลบสินค้านี้หรือไม่?')) return;
 
   const { error } = await supabaseClient
     .from('products')
@@ -632,8 +588,9 @@ async function deleteProduct(id) {
 
   showMessage('ลบสินค้าเรียบร้อยแล้ว');
 }
+
 // ======================================================
-// โหลดคำสั่งซื้อ
+// ORDERS
 // ======================================================
 
 async function loadOrders() {
@@ -652,19 +609,13 @@ async function loadOrders() {
   updateDashboardStats();
 }
 
-// ======================================================
-// แสดงรายการคำสั่งซื้อ
-// ======================================================
-
 function renderOrders() {
   const table = $('orderTable');
-
-  if (!table) return;
 
   if (!orders.length) {
     table.innerHTML = `
       <tr>
-        <td colspan="7" class="empty-message">
+        <td colspan="5" class="empty-message">
           ยังไม่มีคำสั่งซื้อ
         </td>
       </tr>
@@ -674,24 +625,33 @@ function renderOrders() {
 
   table.innerHTML = orders.map(order => `
     <tr>
-      <td>${escapeHTML(order.order_number)}</td>
-
-      <td>${escapeHTML(order.customer_name)}</td>
-
-      <td>${escapeHTML(order.phone)}</td>
-
-      <td>${formatPrice(order.total_amount)}</td>
-
-      <td>${escapeHTML(getStatusText(order.order_status))}</td>
-
-      <td>${formatDate(order.created_at)}</td>
+      <td>
+        ${escapeHTML(order.order_number || '-')}
+      </td>
 
       <td>
+        ${escapeHTML(order.customer_name || '-')}
+        <br>
+        <small>${escapeHTML(order.phone || '-')}</small>
+      </td>
+
+      <td>
+        ${formatDate(order.created_at)}
+      </td>
+
+      <td>
+        ${formatPrice(order.total_amount)}
+      </td>
+
+      <td>
+        ${escapeHTML(getStatusText(order.order_status))}
+        <br>
+
         <button
           type="button"
           class="btn-small"
           data-action="view-order"
-          data-id="${order.id}"
+          data-id="${escapeHTML(order.id)}"
         >
           ดูรายละเอียด
         </button>
@@ -701,7 +661,7 @@ function renderOrders() {
 }
 
 // ======================================================
-// สร้างหน้าต่างรายละเอียดคำสั่งซื้อ
+// ORDER MODAL
 // ======================================================
 
 function createOrderModal() {
@@ -710,32 +670,28 @@ function createOrderModal() {
   const modal = document.createElement('div');
 
   modal.id = 'orderDetailModal';
-  modal.style.cssText = `
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.55);
-    z-index:9999;
-    overflow:auto;
-    padding:20px;
-  `;
+  modal.className = 'modal';
 
   modal.innerHTML = `
-    <div style="
-      background:white;
-      max-width:750px;
-      margin:30px auto;
-      padding:24px;
-      border-radius:12px;
-    ">
+    <div class="modal-content">
 
-      <h2>รายละเอียดคำสั่งซื้อ</h2>
+      <div class="modal-header">
+        <h2>รายละเอียดคำสั่งซื้อ</h2>
+
+        <button
+          type="button"
+          class="close-button"
+          id="closeOrderModalButton"
+        >
+          ×
+        </button>
+      </div>
 
       <div id="orderDetailContent">
         กำลังโหลดข้อมูล...
       </div>
 
-      <hr style="margin:20px 0">
+      <hr style="margin:18px 0">
 
       <h3>กำหนดค่าจัดส่งและยอดชำระ</h3>
 
@@ -749,43 +705,40 @@ function createOrderModal() {
         min="0"
         step="0.01"
         value="0"
-        style="width:100%;padding:10px;margin:8px 0 15px"
       >
 
-      <div style="
-        background:#f5f8f3;
-        padding:15px;
-        border-radius:8px;
-        line-height:2;
-      ">
-        <div>
-          ยอดรวมสินค้า:
+      <div class="detail-box">
+        <p>
+          ยอดสินค้า:
           <strong id="orderSubtotalPreview">0 บาท</strong>
-        </div>
+        </p>
 
-        <div>
+        <p>
           ค่าจัดส่ง:
           <strong id="orderShippingPreview">0 บาท</strong>
-        </div>
+        </p>
 
-        <div style="font-size:20px">
+        <h3>
           ยอดสุทธิ:
           <strong id="orderTotalPreview">0 บาท</strong>
-        </div>
+        </h3>
       </div>
 
-      <p style="margin-top:12px;color:#8a5b20">
-        ตรวจสอบสินค้าและค่าจัดส่งก่อนยืนยันยอดให้ลูกค้า
-      </p>
+      <button
+        type="button"
+        id="confirmOrderPaymentButton"
+        class="btn-primary"
+      >
+        ยืนยันยอดและแจ้งชำระเงิน
+      </button>
+
+      <hr style="margin:18px 0">
 
       <label for="orderStatusSelect">
         สถานะคำสั่งซื้อ
       </label>
 
-      <select
-        id="orderStatusSelect"
-        style="width:100%;padding:10px;margin:8px 0 15px"
-      >
+      <select id="orderStatusSelect">
         <option value="pending">รอตรวจสอบ</option>
         <option value="awaiting_payment">รอชำระเงิน</option>
         <option value="payment_review">รอตรวจสอบการชำระเงิน</option>
@@ -797,178 +750,255 @@ function createOrderModal() {
       </select>
 
       <label for="orderAdminNote">
-        หมายเหตุจากร้าน
+        หมายเหตุสำหรับผู้ดูแล
       </label>
 
       <textarea
         id="orderAdminNote"
         rows="3"
-        style="width:100%;padding:10px;margin:8px 0 15px"
       ></textarea>
 
-      <button
-        type="button"
-        id="confirmOrderButton"
-        class="btn-primary"
-      >
-        ยืนยันยอดและแจ้งชำระเงิน
-      </button>
+      <div class="notice">
+        เปลี่ยนสถานะเป็น “ชำระเงินแล้ว”
+        หลังตรวจสอบเงินเข้าบัญชีร้านจริงเท่านั้น
+      </div>
 
-      <button
-        type="button"
-        id="saveOrderButton"
-        class="btn-secondary"
-      >
-        บันทึกสถานะ
-      </button>
+      <div class="modal-actions">
 
-      <button
-        type="button"
-        id="closeOrderModal"
-        class="btn-danger"
-      >
-        ปิดหน้าต่าง
-      </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          id="cancelOrderButton"
+        >
+          ปิด
+        </button>
 
+        <button
+          type="button"
+          id="saveOrderButton"
+        >
+          บันทึกสถานะ
+        </button>
+
+      </div>
     </div>
   `;
 
   document.body.appendChild(modal);
 
-  $('closeOrderModal').addEventListener('click', () => {
-    modal.style.display = 'none';
-  });
-
-  $('orderShippingFee').addEventListener(
-    'input',
-    updateOrderTotalPreview
+  $('closeOrderModalButton').addEventListener(
+    'click',
+    closeOrderModal
   );
 
-  $('confirmOrderButton').addEventListener(
+  $('cancelOrderButton').addEventListener(
     'click',
-    confirmOrderForPayment
+    closeOrderModal
   );
 
   $('saveOrderButton').addEventListener(
     'click',
     saveOrderStatus
   );
+
+  $('confirmOrderPaymentButton').addEventListener(
+    'click',
+    confirmOrderForPayment
+  );
+
+  $('orderShippingFee').addEventListener(
+    'input',
+    updateOrderTotalPreview
+  );
+}
+
+function closeOrderModal() {
+  if ($('orderDetailModal')) {
+    $('orderDetailModal').style.display = 'none';
+  }
+
+  currentOrder = null;
 }
 
 // ======================================================
-// เปิดดูรายละเอียดคำสั่งซื้อ
+// ADDRESS
+// ======================================================
+
+function formatAddress(address) {
+  if (!address) return '-';
+
+  if (typeof address === 'string') {
+    return escapeHTML(address);
+  }
+
+  if (typeof address !== 'object') {
+    return '-';
+  }
+
+  return [
+    address.address,
+    address.address_line,
+    address.subdistrict,
+    address.district,
+    address.province,
+    address.postcode
+  ]
+    .filter(Boolean)
+    .map(escapeHTML)
+    .join(' ');
+}
+
+// ======================================================
+// VIEW ORDER
 // ======================================================
 
 async function viewOrder(id) {
-  try {
-    createOrderModal();
+  createOrderModal();
 
-    currentOrder = orders.find(order =>
-      String(order.id) === String(id)
-    );
+  const order = orders.find(item =>
+    String(item.id) === String(id)
+  );
 
-    if (!currentOrder) {
-      throw new Error('ไม่พบคำสั่งซื้อ');
-    }
+  if (!order) {
+    showMessage('ไม่พบคำสั่งซื้อ', 'error');
+    return;
+  }
 
-    $('orderDetailModal').style.display = 'block';
+  currentOrder = order;
+
+  $('orderDetailModal').style.display = 'flex';
+
+  $('orderStatusSelect').value =
+    order.order_status || 'pending';
+
+  $('orderAdminNote').value =
+    order.admin_note || '';
+
+  $('orderShippingFee').value =
+    Number(order.shipping_fee || 0);
+
+  updateOrderTotalPreview();
+
+  $('orderDetailContent').innerHTML =
+    'กำลังโหลดรายการสินค้า...';
+
+  const { data: items, error } = await supabaseClient
+    .from('order_items')
+    .select('*')
+    .eq('order_id', order.id);
+
+  if (error) {
+    console.error('Order items:', error);
 
     $('orderDetailContent').innerHTML =
-      'กำลังโหลดรายละเอียดสินค้า...';
+      'โหลดรายการสินค้าไม่สำเร็จ: ' +
+      escapeHTML(error.message);
 
-    const { data: items, error } = await supabaseClient
-      .from('order_items')
-      .select('*')
-      .eq('order_id', id);
+    return;
+  }
 
-    if (error) throw error;
+  const itemRows = (items || []).map(item => `
+    <div class="order-item">
 
-    const address = currentOrder.shipping_address || {};
+      ${item.product_image
+        ? `
+          <img
+            src="${escapeHTML(item.product_image)}"
+            alt="${escapeHTML(item.product_name || 'สินค้า')}"
+          >
+        `
+        : ''
+      }
 
-    const addressText = typeof address === 'string'
-      ? address
-      : Object.values(address).filter(Boolean).join(' ');
+      <div class="order-item-info">
 
-    $('orderDetailContent').innerHTML = `
-      <p><strong>เลขคำสั่งซื้อ:</strong>
-        ${escapeHTML(currentOrder.order_number)}
-      </p>
+        <strong>
+          ${escapeHTML(item.product_name || '-')}
+        </strong>
 
-      <p><strong>ชื่อลูกค้า:</strong>
-        ${escapeHTML(currentOrder.customer_name)}
-      </p>
+        <br>
 
-      <p><strong>เบอร์โทรศัพท์:</strong>
-        ${escapeHTML(currentOrder.phone)}
-      </p>
+        <small>
+          จำนวน ${Number(item.quantity || 0)}
+          · ราคาต่อชิ้น ${formatPrice(item.unit_price)}
+        </small>
 
-      <p><strong>อีเมล:</strong>
-        ${escapeHTML(currentOrder.email || '-')}
-      </p>
-
-      <p><strong>ที่อยู่จัดส่ง:</strong>
-        ${escapeHTML(addressText || '-')}
-      </p>
-
-      <p><strong>วันที่สั่งซื้อ:</strong>
-        ${formatDate(currentOrder.created_at)}
-      </p>
-
-      <h3>รายการสินค้า</h3>
-
-      <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse">
-          <thead>
-            <tr>
-              <th>สินค้า</th>
-              <th>จำนวน</th>
-              <th>ราคา</th>
-              <th>รวม</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            ${(items || []).map(item => `
-              <tr>
-                <td>${escapeHTML(item.product_name || item.name || '-')}</td>
-                <td>${Number(item.quantity || 0)}</td>
-                <td>${formatPrice(item.unit_price)}</td>
-                <td>${formatPrice(item.total_price)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
       </div>
 
+      <div class="order-item-total">
+        ${formatPrice(item.subtotal)}
+      </div>
+
+    </div>
+  `).join('');
+
+  $('orderDetailContent').innerHTML = `
+    <div class="detail-box">
+
       <p>
-        <strong>หมายเหตุจากลูกค้า:</strong>
-        ${escapeHTML(currentOrder.customer_note || '-')}
+        <strong>เลขคำสั่งซื้อ:</strong>
+        ${escapeHTML(order.order_number || '-')}
       </p>
-    `;
 
-    $('orderShippingFee').value =
-      Number(currentOrder.shipping_fee || 0);
+      <p>
+        <strong>ชื่อลูกค้า:</strong>
+        ${escapeHTML(order.customer_name || '-')}
+      </p>
 
-    $('orderStatusSelect').value =
-      currentOrder.order_status;
+      <p>
+        <strong>เบอร์โทรศัพท์:</strong>
+        ${escapeHTML(order.phone || '-')}
+      </p>
 
-    $('orderAdminNote').value =
-      currentOrder.admin_note || '';
+      <p>
+        <strong>อีเมล:</strong>
+        ${escapeHTML(order.email || '-')}
+      </p>
 
-    updateOrderTotalPreview();
+      <p>
+        <strong>ที่อยู่จัดส่ง:</strong>
+        ${formatAddress(order.shipping_address)}
+      </p>
 
-  } catch (error) {
-    console.error(error);
+      <p>
+        <strong>วันที่สั่งซื้อ:</strong>
+        ${formatDate(order.created_at)}
+      </p>
 
-    showMessage(
-      'เปิดรายละเอียดไม่สำเร็จ: ' + error.message,
-      'error'
-    );
-  }
+    </div>
+
+    <h3>รายการสินค้า</h3>
+
+    ${itemRows || '<p>ไม่มีรายการสินค้า</p>'}
+
+    <div class="detail-box">
+
+      <p>
+        ยอดสินค้า:
+        <strong>${formatPrice(order.subtotal)}</strong>
+      </p>
+
+      <p>
+        ค่าจัดส่ง:
+        <strong>${formatPrice(order.shipping_fee)}</strong>
+      </p>
+
+      <h3>
+        ยอดรวม:
+        ${formatPrice(order.total_amount)}
+      </h3>
+
+    </div>
+
+    <p>
+      <strong>หมายเหตุจากลูกค้า:</strong>
+      ${escapeHTML(order.customer_note || '-')}
+    </p>
+  `;
 }
 
 // ======================================================
-// คำนวณยอดสุทธิ
+// UPDATE TOTAL PREVIEW
 // ======================================================
 
 function updateOrderTotalPreview() {
@@ -993,71 +1023,80 @@ function updateOrderTotalPreview() {
 }
 
 // ======================================================
-// ยืนยันยอดคำสั่งซื้อและแจ้งให้ลูกค้าชำระเงิน
+// CONFIRM ORDER AND SET PAYMENT STATUS
 // ======================================================
 
 async function confirmOrderForPayment() {
   if (!currentOrder) return;
 
-  const button = $('confirmOrderButton');
+  const button = $('confirmOrderPaymentButton');
+
+  const orderId = currentOrder.id;
+  const orderNumber = currentOrder.order_number;
+
+  const subtotal = Number(currentOrder.subtotal || 0);
 
   const shippingFee = Number(
     $('orderShippingFee').value
   );
 
-  const subtotal = Number(currentOrder.subtotal || 0);
-
   if (
     !Number.isFinite(shippingFee) ||
     shippingFee < 0
   ) {
-    showMessage('กรุณากรอกค่าจัดส่งให้ถูกต้อง', 'error');
+    showMessage(
+      'กรุณากรอกค่าจัดส่งให้ถูกต้อง',
+      'error'
+    );
     return;
   }
 
   const totalAmount = subtotal + shippingFee;
 
-  if (!confirm(
-    `ยืนยันยอดคำสั่งซื้อ ${currentOrder.order_number}\n\n` +
+  if (!Number.isFinite(totalAmount)) {
+    showMessage('ยอดรวมไม่ถูกต้อง', 'error');
+    return;
+  }
+
+  const confirmed = confirm(
+    `ยืนยันยอดคำสั่งซื้อ ${orderNumber}\n\n` +
     `ยอดสินค้า: ${formatPrice(subtotal)}\n` +
     `ค่าจัดส่ง: ${formatPrice(shippingFee)}\n` +
     `ยอดสุทธิ: ${formatPrice(totalAmount)}\n\n` +
-    `ต้องการยืนยันยอดและเปลี่ยนสถานะเป็นรอชำระเงินหรือไม่?`
-  )) {
-    return;
-  }
+    `ต้องการเปลี่ยนสถานะเป็นรอชำระเงินหรือไม่?`
+  );
+
+  if (!confirmed) return;
 
   button.disabled = true;
   button.textContent = 'กำลังบันทึก...';
 
   try {
-    const { data, error } = await supabaseClient
+    const { error } = await supabaseClient
       .from('orders')
       .update({
         shipping_fee: shippingFee,
         total_amount: totalAmount,
         order_status: 'awaiting_payment',
-        admin_note: $('orderAdminNote').value.trim() || null,
+        admin_note:
+          $('orderAdminNote').value.trim() || null,
         updated_at: new Date().toISOString()
       })
-      .eq('id', currentOrder.id)
-      .select()
-      .single();
+      .eq('id', orderId);
 
     if (error) throw error;
 
-    currentOrder = data;
+    closeOrderModal();
 
     await loadOrders();
 
-    $('orderDetailModal').style.display = 'none';
-
     showMessage(
-      'ยืนยันยอดคำสั่งซื้อเรียบร้อยแล้ว สถานะเป็นรอชำระเงิน'
+      `ยืนยันยอดคำสั่งซื้อ ${orderNumber} แล้ว ` +
+      'และเปลี่ยนสถานะเป็นรอชำระเงิน'
     );
 
   } catch (error) {
-    console.error(error);
+    console.error('Confirm order for payment:', error);
 
     showMessage(
       'ยืนยันยอดไม่สำเร็จ: ' + error.message,
@@ -1071,194 +1110,599 @@ async function confirmOrderForPayment() {
 }
 
 // ======================================================
-// บันทึกสถานะคำสั่งซื้อ
+// SAVE ORDER STATUS
 // ======================================================
 
 async function saveOrderStatus() {
   if (!currentOrder) return;
 
   const status = $('orderStatusSelect').value;
+  const adminNote = $('orderAdminNote').value.trim();
 
-  const { error } = await supabaseClient
-    .from('orders')
-    .update({
-      order_status: status,
-      admin_note: $('orderAdminNote').value.trim() || null,
-      updated_at: new Date().toISOString()
-    })
-    .eq('id', currentOrder.id);
+  if (status === 'paid') {
+    const verified = confirm(
+      'ยืนยันว่าตรวจสอบรายการเงินเข้าบัญชีร้านจากธนาคารแล้วใช่หรือไม่?'
+    );
 
-  if (error) {
+    if (!verified) return;
+
+  } else {
+    if (!confirm('ยืนยันการเปลี่ยนสถานะคำสั่งซื้อหรือไม่?')) {
+      return;
+    }
+  }
+
+  const button = $('saveOrderButton');
+
+  button.disabled = true;
+  button.textContent = 'กำลังบันทึก...';
+
+  try {
+    const { error } = await supabaseClient
+      .from('orders')
+      .update({
+        order_status: status,
+        admin_note: adminNote,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', currentOrder.id);
+
+    if (error) throw error;
+
+    closeOrderModal();
+
+    await loadOrders();
+
+    showMessage(
+      'บันทึกสถานะคำสั่งซื้อเรียบร้อยแล้ว'
+    );
+
+  } catch (error) {
+    console.error('Save order:', error);
+
     showMessage(
       'บันทึกสถานะไม่สำเร็จ: ' + error.message,
+      'error'
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = 'บันทึกสถานะ';
+  }
+}
+
+// ======================================================
+// CUSTOM REQUESTS
+// ======================================================
+
+async function loadCustomRequests() {
+  const { data, error } = await supabaseClient
+    .from('custom_order_requests')
+    .select('*')
+    .order('created_at', {
+      ascending: false
+    });
+
+  if (error) throw error;
+
+  customRequests = data || [];
+
+  renderCustomRequests();
+  updateDashboardStats();
+}
+
+function renderCustomRequests() {
+  const table = $('customRequestTable');
+
+  if (!customRequests.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty-message">
+          ยังไม่มีคำขอสั่งทำพิเศษ
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  table.innerHTML = customRequests.map(request => `
+    <tr>
+
+      <td>
+        ${escapeHTML(request.request_number || '-')}
+      </td>
+
+      <td>
+        ${escapeHTML(request.customer_name || '-')}
+      </td>
+
+      <td>
+        ${escapeHTML(request.product_type || '-')}
+      </td>
+
+      <td>
+        ${Number(request.quantity || 0)}
+      </td>
+
+      <td>
+        ${escapeHTML(getStatusText(request.status))}
+      </td>
+
+      <td>
+        <button
+          type="button"
+          class="btn-small"
+          data-action="view-custom"
+          data-id="${request.id}"
+        >
+          รายละเอียด
+        </button>
+      </td>
+
+    </tr>
+  `).join('');
+}
+
+// ======================================================
+// VIEW CUSTOM REQUEST
+// ======================================================
+
+async function viewCustomRequest(id) {
+  const request = customRequests.find(item =>
+    String(item.id) === String(id)
+  );
+
+  if (!request) {
+    showMessage('ไม่พบคำขอสั่งทำ', 'error');
+    return;
+  }
+
+  $('customRequestId').value = request.id;
+
+  $('customQuotedPrice').value =
+    request.quoted_price ?? '';
+
+  $('customRequestStatus').value =
+    request.status || 'pending';
+
+  $('customAdminNote').value =
+    request.admin_note || '';
+
+  $('customRequestDetails').innerHTML = `
+    <p>
+      <strong>เลขที่คำขอ:</strong>
+      ${escapeHTML(request.request_number || '-')}
+    </p>
+
+    <p>
+      <strong>ชื่อลูกค้า:</strong>
+      ${escapeHTML(request.customer_name || '-')}
+    </p>
+
+    <p>
+      <strong>เบอร์โทร:</strong>
+      ${escapeHTML(request.phone || '-')}
+    </p>
+
+    <p>
+      <strong>อีเมล:</strong>
+      ${escapeHTML(request.email || '-')}
+    </p>
+
+    <p>
+      <strong>ช่องทางติดต่อ:</strong>
+      ${escapeHTML(request.contact_channel || '-')}
+    </p>
+
+    <p>
+      <strong>ประเภทงาน:</strong>
+      ${escapeHTML(request.product_type || '-')}
+    </p>
+
+    <p>
+      <strong>ขนาด:</strong>
+      ${escapeHTML(request.dimensions || '-')}
+    </p>
+
+    <p>
+      <strong>รูปทรง:</strong>
+      ${escapeHTML(request.shape || '-')}
+    </p>
+
+    <p>
+      <strong>ลวดลาย:</strong>
+      ${escapeHTML(request.pattern || '-')}
+    </p>
+
+    <p>
+      <strong>จำนวน:</strong>
+      ${Number(request.quantity || 0)}
+    </p>
+
+    <p>
+      <strong>รายละเอียด:</strong>
+      ${escapeHTML(request.description || '-')}
+    </p>
+
+    <div id="customReferenceImageArea">
+      กำลังโหลดรูปภาพอ้างอิง...
+    </div>
+  `;
+
+  $('customRequestModal').style.display = 'flex';
+
+  await loadCustomRequestImages(request.id);
+}
+
+// ======================================================
+// CUSTOM REQUEST IMAGES
+// ======================================================
+
+async function loadCustomRequestImages(requestId) {
+  const area = $('customReferenceImageArea');
+
+  if (!area) return;
+
+  const { data, error } = await supabaseClient
+    .from('custom_request_images')
+    .select('*')
+    .eq('request_id', requestId);
+
+  if (error) {
+    console.error('Custom images:', error);
+
+    area.textContent =
+      'โหลดรูปภาพอ้างอิงไม่สำเร็จ';
+
+    return;
+  }
+
+  if (!data?.length) {
+    area.textContent = 'ไม่มีรูปภาพอ้างอิง';
+    return;
+  }
+
+  const results = await Promise.all(
+    data.map(async image => {
+      const { data: signed, error: signedError } =
+        await supabaseClient.storage
+          .from(CUSTOM_IMAGE_BUCKET)
+          .createSignedUrl(image.image_url, 3600);
+
+      if (signedError) {
+        console.error(signedError);
+        return null;
+      }
+
+      return {
+        url: signed.signedUrl,
+        name: image.file_name
+      };
+    })
+  );
+
+  area.innerHTML = `
+    <h3 style="margin:15px 0 8px">
+      รูปภาพอ้างอิงจากลูกค้า
+    </h3>
+
+    <div style="
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px
+    ">
+
+      ${results.filter(Boolean).map(image => `
+        <div>
+
+          <a
+            href="${escapeHTML(image.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="${escapeHTML(image.url)}"
+              alt="รูปอ้างอิง"
+              style="
+                width:120px;
+                height:120px;
+                object-fit:cover;
+                border-radius:8px
+              "
+            >
+          </a>
+
+          <br>
+
+          <small>
+            ${escapeHTML(image.name || '')}
+          </small>
+
+        </div>
+      `).join('')}
+
+    </div>
+  `;
+}
+
+// ======================================================
+// SAVE CUSTOM REQUEST
+// ======================================================
+
+async function saveCustomRequest(event) {
+  event.preventDefault();
+
+  const id = $('customRequestId').value;
+
+  if (!id) {
+    showMessage(
+      'ไม่พบข้อมูลคำขอสั่งทำ',
       'error'
     );
     return;
   }
 
-  $('orderDetailModal').style.display = 'none';
+  const priceText =
+    $('customQuotedPrice').value.trim();
 
-  await loadOrders();
+  const quotedPrice = priceText === ''
+    ? null
+    : Number(priceText);
 
-  showMessage('บันทึกสถานะคำสั่งซื้อเรียบร้อยแล้ว');
+  if (
+    quotedPrice !== null &&
+    (!Number.isFinite(quotedPrice) || quotedPrice < 0)
+  ) {
+    showMessage(
+      'ราคาที่เสนอไม่ถูกต้อง',
+      'error'
+    );
+    return;
+  }
+
+  const button = $('saveCustomRequestButton');
+
+  button.disabled = true;
+  button.textContent = 'กำลังบันทึก...';
+
+  try {
+    const { error } = await supabaseClient
+      .from('custom_order_requests')
+      .update({
+        quoted_price: quotedPrice,
+        status: $('customRequestStatus').value,
+        admin_note: $('customAdminNote').value.trim(),
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', id);
+
+    if (error) throw error;
+
+    closeCustomRequestModal();
+
+    await loadCustomRequests();
+
+    showMessage(
+      'บันทึกคำขอสั่งทำเรียบร้อยแล้ว'
+    );
+
+  } catch (error) {
+    console.error('Save custom request:', error);
+
+    showMessage(
+      'บันทึกคำขอไม่สำเร็จ: ' + error.message,
+      'error'
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = 'บันทึกข้อมูล';
+  }
+}
+
+function closeCustomRequestModal() {
+  $('customRequestModal').style.display = 'none';
 }
 
 // ======================================================
-// สถิติหน้า Dashboard
+// DASHBOARD COUNTS
 // ======================================================
 
-async function updateDashboardStats() {
-  try {
-    const { count: productCount, error: productError } =
-      await supabaseClient
-        .from('products')
-        .select('*', {
-          count: 'exact',
-          head: true
-        });
+function updateDashboardStats() {
+  if ($('productCount')) {
+    $('productCount').textContent = products.length;
+  }
 
-    if (productError) throw productError;
+  if ($('activeProductCount')) {
+    $('activeProductCount').textContent =
+      products.filter(product => product.is_active).length;
+  }
 
-    const { count: activeCount, error: activeError } =
-      await supabaseClient
-        .from('products')
-        .select('*', {
-          count: 'exact',
-          head: true
-        })
-        .eq('is_active', true);
+  if ($('orderCount')) {
+    $('orderCount').textContent = orders.length;
+  }
 
-    if (activeError) throw activeError;
-
-    const { count: orderCount, error: orderError } =
-      await supabaseClient
-        .from('orders')
-        .select('*', {
-          count: 'exact',
-          head: true
-        });
-
-    if (orderError) throw orderError;
-
-    const pendingCount = orders.filter(order =>
-      ['pending', 'awaiting_payment', 'payment_review']
-        .includes(order.order_status)
-    ).length;
-
-    if ($('totalProducts')) {
-      $('totalProducts').textContent = productCount || 0;
-    }
-
-    if ($('activeProducts')) {
-      $('activeProducts').textContent = activeCount || 0;
-    }
-
-    if ($('totalOrders')) {
-      $('totalOrders').textContent = orderCount || 0;
-    }
-
-    if ($('pendingOrders')) {
-      $('pendingOrders').textContent = pendingCount;
-    }
-
-  } catch (error) {
-    console.error('Dashboard stats:', error);
+  if ($('pendingOrderCount')) {
+    $('pendingOrderCount').textContent =
+      orders.filter(order =>
+        [
+          'pending',
+          'awaiting_payment',
+          'payment_review'
+        ].includes(order.order_status)
+      ).length;
   }
 }
 
 // ======================================================
-// เริ่มต้นระบบ
+// EVENT LISTENERS
 // ======================================================
 
-async function initAdminDashboard() {
-  const allowed = await checkAdmin();
+function setupEventListeners() {
+  $('addProductButton').addEventListener(
+    'click',
+    () => openProductModal()
+  );
 
-  if (!allowed) return;
+  $('closeProductButton').addEventListener(
+    'click',
+    closeProductModal
+  );
 
-  try {
-    await loadCategories();
-    await loadProducts();
-    await loadOrders();
+  $('cancelButton').addEventListener(
+    'click',
+    closeProductModal
+  );
 
-    createOrderModal();
+  $('productForm').addEventListener(
+    'submit',
+    saveProduct
+  );
 
-    if ($('productForm')) {
-      $('productForm').addEventListener(
-        'submit',
-        saveProduct
-      );
+  $('logoutButton').addEventListener(
+    'click',
+    logoutAdmin
+  );
+
+  $('productImage').addEventListener(
+    'change',
+    event => {
+      const file = event.target.files?.[0];
+
+      if (!file) return;
+
+      const preview = $('imagePreview');
+
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
     }
+  );
 
-    if ($('addProductButton')) {
-      $('addProductButton').addEventListener(
-        'click',
-        () => openProductModal()
+  $('closeCustomRequestButton').addEventListener(
+    'click',
+    closeCustomRequestModal
+  );
+
+  $('closeCustomRequestButton2').addEventListener(
+    'click',
+    closeCustomRequestModal
+  );
+
+  $('customRequestForm').addEventListener(
+    'submit',
+    saveCustomRequest
+  );
+
+  $('categoryFilter').addEventListener(
+    'click',
+    event => {
+      const button = event.target.closest(
+        'button[data-category]'
       );
-    }
 
-    if ($('closeProductModal')) {
-      $('closeProductModal').addEventListener(
-        'click',
-        closeProductModal
+      if (button) {
+        filterProducts(button.dataset.category);
+      }
+    }
+  );
+
+  $('productTable').addEventListener(
+    'click',
+    event => {
+      const button = event.target.closest(
+        'button[data-action]'
       );
-    }
-
-    if ($('categoryFilter')) {
-      $('categoryFilter').addEventListener(
-        'click',
-        event => {
-          const button = event.target.closest(
-            '[data-category]'
-          );
-
-          if (button) {
-            filterProducts(button.dataset.category);
-          }
-        }
-      );
-    }
-
-    document.addEventListener('click', event => {
-      const button = event.target.closest('[data-action]');
 
       if (!button) return;
 
-      const id = button.dataset.id;
-      const action = button.dataset.action;
+      const { action, id } = button.dataset;
 
       if (action === 'edit-product') {
         const product = products.find(item =>
           String(item.id) === String(id)
         );
 
-        if (product) openProductModal(product);
-      }
+        if (product) {
+          openProductModal(product);
+        }
 
-      if (action === 'toggle-product') {
+      } else if (action === 'toggle-product') {
         toggleProduct(id);
-      }
 
-      if (action === 'delete-product') {
+      } else if (action === 'delete-product') {
         deleteProduct(id);
       }
+    }
+  );
 
-      if (action === 'view-order') {
-        viewOrder(id);
+  $('orderTable').addEventListener(
+    'click',
+    event => {
+      const button = event.target.closest(
+        'button[data-action="view-order"]'
+      );
+
+      if (button) {
+        viewOrder(button.dataset.id);
+      }
+    }
+  );
+
+  $('customRequestTable').addEventListener(
+    'click',
+    event => {
+      const button = event.target.closest(
+        'button[data-action="view-custom"]'
+      );
+
+      if (button) {
+        viewCustomRequest(button.dataset.id);
+      }
+    }
+  );
+}
+
+// ======================================================
+// INITIALIZE
+// ======================================================
+
+async function initializeDashboard() {
+  const allowed = await checkAdmin();
+
+  if (!allowed) return;
+
+  createOrderModal();
+
+  setupEventListeners();
+
+  try {
+    await loadCategories();
+
+    const results = await Promise.allSettled([
+      loadProducts(),
+      loadOrders(),
+      loadCustomRequests()
+    ]);
+
+    results.forEach((result, index) => {
+      if (result.status === 'rejected') {
+        console.error(
+          'Dashboard data load failed:',
+          index,
+          result.reason
+        );
       }
     });
 
-    if ($('logoutButton')) {
-      $('logoutButton').addEventListener(
-        'click',
-        logoutAdmin
-      );
-    }
-
   } catch (error) {
-    console.error('Dashboard initialization:', error);
+    console.error(
+      'Dashboard initialization:',
+      error
+    );
 
     showMessage(
-      'โหลดข้อมูลหน้าแอดมินไม่สำเร็จ: ' + error.message,
+      'โหลดข้อมูลแดชบอร์ดไม่สำเร็จ: ' +
+      error.message,
       'error'
     );
   }
@@ -1266,5 +1710,5 @@ async function initAdminDashboard() {
 
 document.addEventListener(
   'DOMContentLoaded',
-  initAdminDashboard
+  initializeDashboard
 );
