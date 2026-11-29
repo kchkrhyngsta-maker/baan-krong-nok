@@ -3,463 +3,444 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบจัดการร้าน | บ้านกรงนก</title>
-  <meta name="description" content="ระบบจัดการสินค้าและคำสั่งซื้อ บ้านกรงนก">
-
+  <title>จัดการร้านค้า | บ้านกรงนก</title>
+  <meta name="description" content="ระบบจัดการร้านบ้านกรงนก">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       font-family: 'Kanit', sans-serif;
-      background: #f4f7f2;
-      color: #294c35;
-      line-height: 1.6;
+      background: #f5f7f6;
+      color: #26352e;
     }
-
     button, input, select, textarea {
       font: inherit;
     }
-
     button {
       cursor: pointer;
-      border: 0;
-      border-radius: 8px;
-      padding: 9px 15px;
-      background: #315f3d;
-      color: #fff;
     }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #d5dfd4;
-      border-radius: 8px;
-      background: #fff;
-      color: #294c35;
-    }
-
-    textarea {
-      resize: vertical;
-    }
-
-    label {
-      display: block;
-      margin: 12px 0 5px;
-      font-weight: 500;
-    }
-
     .topbar {
-      background: #315f3d;
-      color: #fff;
-      padding: 16px 5%;
+      background: #245b43;
+      color: white;
+      padding: 18px 5%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 15px;
       flex-wrap: wrap;
     }
-
-    .topbar h1 {
-      font-size: 21px;
-    }
-
-    .topbar p {
-      font-size: 13px;
-      opacity: .9;
-    }
-
-    .logout-button {
-      background: #fff;
-      color: #315f3d;
+    .brand h1 {
+      font-size: 23px;
       font-weight: 600;
     }
-
-    .container {
-      width: min(1200px, 94%);
-      margin: 25px auto;
+    .brand p {
+      font-size: 13px;
+      opacity: .85;
     }
-
-    .welcome {
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-actions a,
+    .top-actions button {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.5);
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .container {
+      width: min(1200px, 92%);
+      margin: 28px auto;
+    }
+    .page-heading {
       margin-bottom: 22px;
     }
-
-    .welcome h2 {
-      font-size: 23px;
+    .page-heading h2 {
+      font-size: 25px;
+      color: #245b43;
     }
-
-    .welcome p {
-      color: #718174;
+    .page-heading p {
+      color: #718078;
       font-size: 14px;
     }
-
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
+      gap: 16px;
       margin-bottom: 25px;
     }
-
-    .stat-card, .section {
-      background: #fff;
-      border: 1px solid #e4ebe1;
-      border-radius: 12px;
-    }
-
     .stat-card {
+      background: white;
+      border-radius: 14px;
       padding: 20px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.04);
+      border: 1px solid #e9efeb;
     }
-
-    .stat-card p {
-      color: #778477;
-      font-size: 13px;
+    .stat-card span {
+      display: block;
+      color: #77847c;
+      font-size: 14px;
     }
-
-    .stat-card h3 {
-      font-size: 27px;
+    .stat-card strong {
+      display: block;
+      font-size: 30px;
+      color: #245b43;
       margin-top: 5px;
     }
-
-    .section {
-      padding: 20px;
-      margin-bottom: 22px;
+    .panel {
+      background: white;
+      border: 1px solid #e8eee9;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.035);
     }
-
-    .section-heading {
+    .panel-heading {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .panel-heading h3 {
+      color: #245b43;
+      font-size: 19px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: #245b43;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #194832;
+    }
+    .btn-secondary {
+      background: #edf2ee;
+      color: #345544;
+    }
+    .btn-danger {
+      background: #ffe9e7;
+      color: #b52f27;
+    }
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 12px;
+      margin: 2px;
+    }
+    .filters {
+      display: flex;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 15px;
     }
-
-    .section-heading h2 {
-      font-size: 19px;
+    .filters input,
+    .filters select {
+      min-width: 180px;
+      flex: 1;
     }
-
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d9e2dc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: white;
+      color: #26352e;
+      outline: none;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #4b9270;
+      box-shadow: 0 0 0 3px rgba(75,146,112,.12);
+    }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
     .table-wrap {
       width: 100%;
       overflow-x: auto;
     }
-
     table {
       width: 100%;
       border-collapse: collapse;
       min-width: 650px;
     }
-
     th, td {
       padding: 12px 10px;
-      border-bottom: 1px solid #edf0eb;
       text-align: left;
-      vertical-align: middle;
+      border-bottom: 1px solid #edf1ee;
       font-size: 13px;
+      vertical-align: middle;
     }
-
     th {
-      background: #f5f8f3;
-      font-weight: 600;
+      color: #597064;
+      background: #f7faf8;
+      font-weight: 500;
       white-space: nowrap;
     }
-
-    td small {
-      color: #788678;
+    td {
+      color: #3d4c43;
     }
-
-    .btn-secondary {
-      background: #e8efe6;
-      color: #315f3d;
+    .product-thumb {
+      width: 55px;
+      height: 55px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f0f3f1;
     }
-
-    .btn-danger {
-      background: #b84b4b;
+    .status {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: #edf2ee;
+      color: #42634f;
+      white-space: nowrap;
     }
-
-    .btn-small {
-      padding: 6px 10px;
-      margin: 2px;
-      font-size: 12px;
+    .status-active {
+      background: #e4f5e9;
+      color: #247343;
     }
-
-    .filter-area {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 15px;
+    .status-pending {
+      background: #fff2d9;
+      color: #94620b;
     }
-
-    .filter-area button {
-      background: #e8efe6;
-      color: #315f3d;
+    .status-complete {
+      background: #e2f3eb;
+      color: #247343;
     }
-
-    .filter-area button.active {
-      background: #315f3d;
-      color: #fff;
-    }
-
     .message {
       display: none;
       padding: 12px 15px;
-      margin-bottom: 18px;
       border-radius: 8px;
-      background: #e8f5e9;
-      color: #276238;
+      margin-bottom: 18px;
+      font-size: 14px;
     }
-
+    .message.success {
+      display: block;
+      background: #e7f6eb;
+      color: #246c3e;
+    }
     .message.error {
-      background: #ffebee;
-      color: #a33;
+      display: block;
+      background: #ffeded;
+      color: #a32b2b;
     }
-
     .modal {
       display: none;
       position: fixed;
-      inset: 0;
       z-index: 1000;
+      inset: 0;
       background: rgba(0,0,0,.55);
-      overflow-y: auto;
       padding: 20px;
+      overflow-y: auto;
+    }
+    .modal.show {
+      display: flex;
       align-items: flex-start;
       justify-content: center;
     }
-
     .modal-content {
       width: min(650px, 100%);
-      margin: 25px auto;
-      padding: 23px;
-      background: #fff;
-      border-radius: 13px;
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      margin: auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,.2);
     }
-
     .modal-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
       gap: 12px;
-      margin-bottom: 15px;
     }
-
-    .modal-header h2 {
+    .modal-header h3 {
+      color: #245b43;
       font-size: 20px;
     }
-
-    .close-button {
-      background: #f0f2ef;
-      color: #294c35;
+    .close-modal {
+      border: none;
+      background: #edf2ee;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
       font-size: 20px;
-      padding: 4px 12px;
+      color: #345544;
     }
-
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0 15px;
+      gap: 14px;
     }
-
-    .full-width {
-      grid-column: 1/-1;
+    .form-group {
+      margin-bottom: 14px;
     }
-
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #52675b;
+    }
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 15px 0;
+      gap: 9px;
+      margin: 12px 0;
+      font-size: 14px;
     }
-
     .checkbox-row input {
       width: auto;
     }
-
     .image-preview {
-      display: none;
-      width: 150px;
-      height: 150px;
+      width: 120px;
+      height: 120px;
       object-fit: cover;
-      border-radius: 9px;
+      border-radius: 10px;
       margin-top: 10px;
+      display: none;
+      background: #f0f3f1;
     }
-
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      flex-wrap: wrap;
       margin-top: 20px;
+      flex-wrap: wrap;
     }
-
-    .detail-box {
-      background: #f7f9f5;
-      padding: 13px;
-      border-radius: 8px;
-      margin: 12px 0;
-      overflow-wrap: anywhere;
-    }
-
-    .order-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid #e5e9e3;
-      padding: 12px 0;
-    }
-
-    .order-item img {
-      width: 65px;
-      height: 65px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .order-item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .order-item-total {
-      white-space: nowrap;
-      font-weight: 600;
-    }
-
-    .notice {
-      padding: 12px;
-      background: #fff6df;
-      color: #795c18;
-      border-radius: 8px;
-      font-size: 13px;
-      margin: 12px 0;
-    }
-
-    .empty-message {
+    .empty-note {
+      color: #8a9690;
       text-align: center;
-      padding: 25px;
-      color: #899389;
+      padding: 22px;
     }
-
-    footer {
+    .footer {
       text-align: center;
-      padding: 25px;
-      color: #849084;
+      color: #89958e;
       font-size: 12px;
+      padding: 25px 10px;
     }
-
-    @media(max-width:750px) {
+    @media (max-width: 800px) {
       .stats {
         grid-template-columns: repeat(2, 1fr);
       }
-
+    }
+    @media (max-width: 520px) {
+      .container {
+        width: 94%;
+        margin: 18px auto;
+      }
+      .stats {
+        gap: 10px;
+      }
+      .stat-card {
+        padding: 14px;
+      }
+      .stat-card strong {
+        font-size: 25px;
+      }
+      .panel {
+        padding: 15px;
+      }
       .form-grid {
         grid-template-columns: 1fr;
       }
-
-      .full-width {
+      .form-group.full {
         grid-column: auto;
       }
-    }
-
-    @media(max-width:400px) {
-      .stats {
-        gap: 8px;
+      .topbar {
+        padding: 15px 4%;
       }
-
-      .stat-card {
-        padding: 13px;
-      }
-
-      .stat-card h3 {
-        font-size: 22px;
-      }
-
-      .section {
-        padding: 13px;
+      .brand h1 {
+        font-size: 20px;
       }
     }
   </style>
 </head>
-
 <body>
-
   <header class="topbar">
-    <div>
+    <div class="brand">
       <h1>🐦 บ้านกรงนก</h1>
-      <p>Baan Krong Nok | ระบบจัดการร้านค้า</p>
+      <p>Baan Krong Nok — ระบบจัดการร้านค้า</p>
     </div>
-
-    <button type="button" class="logout-button" id="logoutButton">
-      ออกจากระบบ
-    </button>
+    <div class="top-actions">
+      <a href="index.html">ดูหน้าเว็บไซต์</a>
+      <button type="button" id="logoutButton">ออกจากระบบ</button>
+    </div>
   </header>
-
   <main class="container">
-
-    <div id="pageMessage" class="message" role="status"></div>
-
-    <section class="welcome">
+    <div class="page-heading">
       <h2>แดชบอร์ดผู้ดูแลระบบ</h2>
-      <p>จัดการสินค้า คำสั่งซื้อ และคำขอสั่งทำพิเศษ</p>
-    </section>
-
+      <p>จัดการสินค้า คำสั่งซื้อ และงานสั่งทำของร้านบ้านกรงนก</p>
+    </div>
+    <div id="pageMessage" class="message"></div>
+    <!-- สรุปข้อมูล -->
     <section class="stats">
-
       <div class="stat-card">
-        <p>สินค้าทั้งหมด</p>
-        <h3 id="productCount">0</h3>
+        <span>สินค้าทั้งหมด</span>
+        <strong id="productCount">0</strong>
       </div>
-
       <div class="stat-card">
-        <p>สินค้าเปิดขาย</p>
-        <h3 id="activeProductCount">0</h3>
+        <span>สินค้าที่เปิดขาย</span>
+        <strong id="activeProductCount">0</strong>
       </div>
-
       <div class="stat-card">
-        <p>คำสั่งซื้อทั้งหมด</p>
-        <h3 id="orderCount">0</h3>
+        <span>คำสั่งซื้อทั้งหมด</span>
+        <strong id="orderCount">0</strong>
       </div>
-
       <div class="stat-card">
-        <p>คำสั่งซื้อที่รอดำเนินการ</p>
-        <h3 id="pendingOrderCount">0</h3>
+        <span>คำสั่งซื้อที่รอดำเนินการ</span>
+        <strong id="pendingOrderCount">0</strong>
       </div>
-
     </section>
-
     <!-- จัดการสินค้า -->
-    <section class="section">
-
-      <div class="section-heading">
-        <h2>📦 จัดการสินค้า</h2>
-
-        <button type="button" id="addProductButton">
+    <section class="panel">
+      <div class="panel-heading">
+        <h3>📦 จัดการสินค้า</h3>
+        <button type="button" class="btn btn-primary" id="addProductButton">
           + เพิ่มสินค้า
         </button>
       </div>
-
-      <div id="categoryFilter" class="filter-area"></div>
-
-      <p style="margin-bottom:12px;color:#788678;font-size:13px">
-        หมวดหมู่สินค้า: กรงนกสวยงาม, ซี่ดอกกรงนก,
-        ส่วนประกอบกรงนก และสะพานกรงนก
-      </p>
-
+      <div class="filters">
+        <input
+          type="search"
+          id="productSearch"
+          placeholder="ค้นหาชื่อสินค้า..."
+        >
+        <select id="categoryFilter">
+          <option value="">ทุกหมวดหมู่</option>
+        </select>
+        <select id="productStatusFilter">
+          <option value="">ทุกสถานะ</option>
+          <option value="true">เปิดขาย</option>
+          <option value="false">ปิดขาย</option>
+        </select>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>รูปภาพ</th>
+              <th>รูปสินค้า</th>
               <th>ชื่อสินค้า</th>
               <th>หมวดหมู่</th>
               <th>ราคา</th>
@@ -467,286 +448,286 @@
               <th>จัดการ</th>
             </tr>
           </thead>
-
           <tbody id="productTable">
             <tr>
-              <td colspan="6" class="empty-message">
-                กำลังโหลดสินค้า...
-              </td>
+              <td colspan="6" class="empty-note">กำลังโหลดสินค้า...</td>
             </tr>
           </tbody>
         </table>
       </div>
-
     </section>
-
     <!-- จัดการคำสั่งซื้อ -->
-    <section class="section">
-
-      <div class="section-heading">
-        <h2>🛒 จัดการคำสั่งซื้อ</h2>
+    <section class="panel">
+      <div class="panel-heading">
+        <h3>🧾 จัดการคำสั่งซื้อ</h3>
       </div>
-
+      <div class="filters">
+        <input
+          type="search"
+          id="orderSearch"
+          placeholder="ค้นหาเลขคำสั่งซื้อหรือชื่อลูกค้า..."
+        >
+        <select id="orderStatusFilter">
+          <option value="">ทุกสถานะคำสั่งซื้อ</option>
+          <option value="pending">รอตรวจสอบ</option>
+          <option value="awaiting_payment">รอชำระเงิน</option>
+          <option value="payment_review">รอตรวจสอบการชำระเงิน</option>
+          <option value="paid">ชำระเงินแล้ว</option>
+          <option value="processing">กำลังดำเนินการ</option>
+          <option value="shipped">จัดส่งแล้ว</option>
+          <option value="completed">เสร็จสมบูรณ์</option>
+          <option value="cancelled">ยกเลิก</option>
+        </select>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>เลขที่คำสั่งซื้อ</th>
-              <th>ลูกค้า</th>
-              <th>วันที่</th>
+              <th>เลขคำสั่งซื้อ</th>
+              <th>ชื่อลูกค้า</th>
               <th>ยอดรวม</th>
-              <th>สถานะ / รายละเอียด</th>
+              <th>วันที่สั่งซื้อ</th>
+              <th>สถานะ</th>
             </tr>
           </thead>
-
           <tbody id="orderTable">
             <tr>
-              <td colspan="5" class="empty-message">
-                กำลังโหลดคำสั่งซื้อ...
-              </td>
+              <td colspan="5" class="empty-note">กำลังโหลดคำสั่งซื้อ...</td>
             </tr>
           </tbody>
         </table>
       </div>
-
     </section>
-
-    <!-- คำขอสั่งทำพิเศษ -->
-    <section class="section">
-
-      <div class="section-heading">
-        <h2>📝 คำขอสั่งทำพิเศษ</h2>
+    <!-- คำขอสั่งทำ -->
+    <section class="panel">
+      <div class="panel-heading">
+        <h3>🛠️ คำขอสั่งทำตามแบบลูกค้า</h3>
       </div>
-
+      <div class="filters">
+        <input
+          type="search"
+          id="customRequestSearch"
+          placeholder="ค้นหาชื่อลูกค้าหรือเลขคำขอ..."
+        >
+        <select id="customRequestStatusFilter">
+          <option value="">ทุกสถานะ</option>
+          <option value="pending">รอตรวจสอบ</option>
+          <option value="reviewing">กำลังตรวจสอบ</option>
+          <option value="quoted">เสนอราคาแล้ว</option>
+          <option value="accepted">ลูกค้ายอมรับราคา</option>
+          <option value="rejected">ไม่รับงาน</option>
+          <option value="completed">เสร็จสมบูรณ์</option>
+          <option value="cancelled">ยกเลิก</option>
+        </select>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>เลขที่คำขอ</th>
+              <th>เลขคำขอ</th>
               <th>ชื่อลูกค้า</th>
               <th>ประเภทงาน</th>
               <th>จำนวน</th>
               <th>สถานะ</th>
-              <th>รายละเอียด</th>
+              <th>จัดการ</th>
             </tr>
           </thead>
-
           <tbody id="customRequestTable">
             <tr>
-              <td colspan="6" class="empty-message">
-                กำลังโหลดคำขอสั่งทำ...
-              </td>
+              <td colspan="6" class="empty-note">กำลังโหลดคำขอสั่งทำ...</td>
             </tr>
           </tbody>
         </table>
       </div>
-
     </section>
-
   </main>
-
-  <footer>
-    บ้านกรงนก | Baan Krong Nok
+  <footer class="footer">
+    © บ้านกรงนก (Baan Krong Nok) — ระบบจัดการร้านค้า
   </footer>
-
-  <!-- หน้าต่างจัดการสินค้า -->
+  <!-- หน้าต่างเพิ่มและแก้ไขสินค้า -->
   <div class="modal" id="productModal">
-
     <div class="modal-content">
-
       <div class="modal-header">
-        <h2>จัดการข้อมูลสินค้า</h2>
-
-        <button
-          type="button"
-          class="close-button"
-          id="closeProductButton"
-          aria-label="ปิด"
-        >×</button>
+        <h3 id="productModalTitle">เพิ่มสินค้าใหม่</h3>
+        <button type="button" class="close-modal" id="closeProductButton">×</button>
       </div>
-
       <form id="productForm">
-
         <input type="hidden" id="productId">
-
         <div class="form-grid">
-
-          <div>
+          <div class="form-group">
             <label for="productName">ชื่อสินค้า *</label>
             <input type="text" id="productName" required>
           </div>
-
-          <div>
+          <div class="form-group">
             <label for="productNameEn">ชื่อภาษาอังกฤษ</label>
             <input type="text" id="productNameEn">
           </div>
-
-          <div class="full-width">
+          <div class="form-group full">
             <label for="productCategory">หมวดหมู่สินค้า *</label>
-
             <select id="productCategory" required>
-              <option value="">กำลังโหลดหมวดหมู่...</option>
+              <option value="">เลือกหมวดหมู่สินค้า</option>
             </select>
           </div>
-
-          <div class="full-width">
+          <div class="form-group full">
             <label for="productDescription">รายละเอียดสินค้า</label>
-            <textarea id="productDescription" rows="4"></textarea>
+            <textarea id="productDescription"></textarea>
           </div>
-
-          <div>
+          <div class="form-group">
             <label for="productPrice">ราคา (บาท)</label>
             <input
               type="number"
               id="productPrice"
               min="0"
               step="0.01"
-              placeholder="เว้นว่างหากยังไม่กำหนดราคา"
+              placeholder="เว้นว่างหากต้องสอบถามราคา"
             >
           </div>
-
-          <div>
+          <div class="form-group">
             <label for="productStock">จำนวนสินค้า</label>
             <input type="number" id="productStock" min="0" value="0">
           </div>
-
-          <div>
-            <label for="fulfillmentType">ประเภทการจำหน่าย</label>
-
+          <div class="form-group">
+            <label for="fulfillmentType">รูปแบบสินค้า</label>
             <select id="fulfillmentType">
               <option value="preorder">พรีออเดอร์</option>
               <option value="ready_stock">สินค้าพร้อมส่ง</option>
-              <option value="custom">สั่งทำพิเศษ</option>
+              <option value="custom">สั่งทำตามแบบ</option>
             </select>
           </div>
-
-          <div>
+          <div class="form-group">
             <label for="productionDays">ระยะเวลาผลิต (วัน)</label>
-            <input type="number" id="productionDays" min="1">
+            <input type="number" id="productionDays" min="0" placeholder="ระบุเมื่อทราบ">
           </div>
-
-          <div class="full-width">
+          <div class="form-group full">
             <label for="productImage">รูปภาพสินค้า</label>
-
-            <input
-              type="file"
-              id="productImage"
-              accept="image/*"
-            >
-
+            <input type="file" id="productImage" accept="image/*">
             <img
               id="imagePreview"
               class="image-preview"
-              alt="ตัวอย่างรูปภาพสินค้า"
+              alt="ตัวอย่างรูปสินค้า"
             >
           </div>
-
         </div>
-
         <label class="checkbox-row">
           <input type="checkbox" id="productActive" checked>
           เปิดแสดงสินค้าบนเว็บไซต์
         </label>
-
         <div class="modal-actions">
-
-          <button
-            type="button"
-            class="btn-secondary"
-            id="cancelButton"
-          >
+          <button type="button" class="btn btn-secondary" id="cancelButton">
             ยกเลิก
           </button>
-
-          <button type="submit" id="saveProductButton">
+          <button type="submit" class="btn btn-primary" id="saveProductButton">
             บันทึกสินค้า
           </button>
-
         </div>
-
       </form>
-
     </div>
   </div>
-
-  <!-- หน้าต่างคำขอสั่งทำพิเศษ -->
+  <!-- หน้าต่างจัดการคำขอสั่งทำ -->
   <div class="modal" id="customRequestModal">
-
     <div class="modal-content">
-
       <div class="modal-header">
-        <h2>รายละเอียดคำขอสั่งทำ</h2>
-
-        <button
-          type="button"
-          class="close-button"
-          id="closeCustomRequestButton"
-          aria-label="ปิด"
-        >×</button>
+        <h3>รายละเอียดคำขอสั่งทำ</h3>
+        <button type="button" class="close-modal" id="closeCustomRequestButton">×</button>
       </div>
-
       <form id="customRequestForm">
-
         <input type="hidden" id="customRequestId">
-
-        <div id="customRequestDetails" class="detail-box">
-          กำลังโหลดข้อมูล...
+        <div id="customRequestDetails" class="form-group">
+          กำลังโหลดรายละเอียด...
         </div>
-
-        <label for="customQuotedPrice">
-          ราคาที่เสนอ (บาท)
-        </label>
-
-        <input
-          type="number"
-          id="customQuotedPrice"
-          min="0"
-          step="0.01"
-        >
-
-        <label for="customRequestStatus">
-          สถานะคำขอ
-        </label>
-
-        <select id="customRequestStatus">
-          <option value="pending">รอตรวจสอบ</option>
-          <option value="reviewing">กำลังพิจารณา</option>
-          <option value="quoted">เสนอราคาแล้ว</option>
-          <option value="accepted">ลูกค้ายืนยันแล้ว</option>
-          <option value="rejected">ปฏิเสธ</option>
-          <option value="completed">ดำเนินการสำเร็จ</option>
-          <option value="cancelled">ยกเลิก</option>
-        </select>
-
-        <label for="customAdminNote">
-          หมายเหตุผู้ดูแล
-        </label>
-
-        <textarea id="customAdminNote" rows="3"></textarea>
-
+        <div class="form-group">
+          <label for="customQuotedPrice">ราคาที่เสนอ (บาท)</label>
+          <input
+            type="number"
+            id="customQuotedPrice"
+            min="0"
+            step="0.01"
+          >
+        </div>
+        <div class="form-group">
+          <label for="customRequestStatus">สถานะคำขอ</label>
+          <select id="customRequestStatus">
+            <option value="pending">รอตรวจสอบ</option>
+            <option value="reviewing">กำลังตรวจสอบ</option>
+            <option value="quoted">เสนอราคาแล้ว</option>
+            <option value="accepted">ลูกค้ายอมรับราคา</option>
+            <option value="rejected">ไม่รับงาน</option>
+            <option value="completed">เสร็จสมบูรณ์</option>
+            <option value="cancelled">ยกเลิก</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="customAdminNote">หมายเหตุจากร้าน</label>
+          <textarea id="customAdminNote"></textarea>
+        </div>
         <div class="modal-actions">
-
           <button
             type="button"
-            class="btn-secondary"
-            id="closeCustomRequestButton2"
+            class="btn btn-secondary"
+            id="cancelCustomRequestButton"
           >
             ปิด
           </button>
-
-          <button type="submit" id="saveCustomRequestButton">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="saveCustomRequestButton"
+          >
             บันทึกข้อมูล
           </button>
-
         </div>
-
       </form>
-
     </div>
   </div>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin-dashboard.js?v=20261128-6"></script>
-
+  <script src="admin-dashboard.js?v=20261129-1"></script>
+  <script>
+    // เปิดและปิดหน้าต่างสินค้า
+    document.addEventListener('DOMContentLoaded', function () {
+      const productModal = document.getElementById('productModal');
+      const customModal = document.getElementById('customRequestModal');
+      function closeModal(modal) {
+        if (modal) modal.classList.remove('show');
+      }
+      document.getElementById('addProductButton')?.addEventListener('click', function () {
+        document.getElementById('productForm')?.reset();
+        document.getElementById('productId').value = '';
+        document.getElementById('productModalTitle').textContent = 'เพิ่มสินค้าใหม่';
+        document.getElementById('productActive').checked = true;
+        document.getElementById('imagePreview').style.display = 'none';
+        productModal.classList.add('show');
+      });
+      document.getElementById('closeProductButton')?.addEventListener('click', function () {
+        closeModal(productModal);
+      });
+      document.getElementById('cancelButton')?.addEventListener('click', function () {
+        closeModal(productModal);
+      });
+      document.getElementById('closeCustomRequestButton')?.addEventListener('click', function () {
+        closeModal(customModal);
+      });
+      document.getElementById('cancelCustomRequestButton')?.addEventListener('click', function () {
+        closeModal(customModal);
+      });
+      // แสดงตัวอย่างรูปภาพที่เลือก
+      document.getElementById('productImage')?.addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById('imagePreview');
+        if (file) {
+          preview.src = URL.createObjectURL(file);
+          preview.style.display = 'block';
+        } else {
+          preview.removeAttribute('src');
+          preview.style.display = 'none';
+        }
+      });
+      // คลิกพื้นหลังเพื่อปิดหน้าต่าง
+      [productModal, customModal].forEach(function (modal) {
+        modal?.addEventListener('click', function (event) {
+          if (event.target === modal) closeModal(modal);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
