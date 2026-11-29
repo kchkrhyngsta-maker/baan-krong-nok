@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ตะกร้าสินค้า | บ้านกรงนก</title>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: 'Kanit', sans-serif;
       background: #FAFCF7;
       color: #294C35;
       line-height: 1.7;
     }
+
     header {
       background: #fff;
       padding: 14px 5%;
@@ -26,35 +29,43 @@
       gap: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,.06);
     }
+
     .brand {
       font-size: 21px;
       font-weight: 600;
     }
+
     .brand a {
       color: #294C35;
       text-decoration: none;
     }
+
     .back-link {
       color: #39734A;
       text-decoration: none;
     }
+
     main {
       max-width: 900px;
       margin: 35px auto;
       padding: 0 16px;
     }
+
     h1 {
       font-size: 27px;
       margin-bottom: 8px;
     }
+
     .subtitle {
       color: #718273;
       margin-bottom: 22px;
     }
+
     .cart-list {
       display: grid;
       gap: 14px;
     }
+
     .cart-item {
       background: #fff;
       border-radius: 12px;
@@ -64,6 +75,7 @@
       align-items: center;
       box-shadow: 0 2px 8px rgba(0,0,0,.05);
     }
+
     .cart-item img {
       width: 105px;
       height: 105px;
@@ -71,24 +83,29 @@
       border-radius: 9px;
       background: #f1f4ef;
     }
+
     .item-info {
       flex: 1;
       min-width: 0;
     }
+
     .item-info h3 {
       font-size: 17px;
       margin-bottom: 5px;
     }
+
     .price {
       color: #39734A;
       font-weight: 600;
     }
+
     .quantity {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-top: 9px;
     }
+
     .quantity button {
       width: 32px;
       height: 32px;
@@ -99,6 +116,7 @@
       font-size: 18px;
       cursor: pointer;
     }
+
     .remove {
       border: none;
       background: none;
@@ -107,6 +125,7 @@
       margin-top: 7px;
       font-family: inherit;
     }
+
     .summary {
       background: #fff;
       border-radius: 12px;
@@ -114,18 +133,21 @@
       margin-top: 20px;
       box-shadow: 0 2px 8px rgba(0,0,0,.05);
     }
+
     .summary-row {
       display: flex;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
     }
+
     .total {
       border-top: 1px solid #e5ebe3;
       padding-top: 13px;
       font-size: 20px;
       font-weight: 600;
     }
+
     .notice {
       background: #f1f7ee;
       padding: 12px;
@@ -134,6 +156,7 @@
       font-size: 14px;
       margin-top: 15px;
     }
+
     .checkout-btn {
       display: block;
       width: 100%;
@@ -147,76 +170,114 @@
       margin-top: 18px;
       cursor: pointer;
     }
+
+    .checkout-btn:hover:not(:disabled) {
+      background: #285b38;
+    }
+
     .checkout-btn:disabled {
       background: #aab8aa;
       cursor: not-allowed;
     }
+
     .empty {
       background: #fff;
       padding: 40px 20px;
       text-align: center;
       border-radius: 12px;
     }
+
     .empty a {
       display: inline-block;
       margin-top: 15px;
       color: #39734A;
     }
+
     footer {
       text-align: center;
       padding: 25px 10px;
       color: #718273;
       font-size: 14px;
     }
+
     @media (max-width: 520px) {
       .cart-item {
         align-items: flex-start;
       }
+
       .cart-item img {
         width: 85px;
         height: 85px;
       }
+
       .item-info h3 {
         font-size: 15px;
       }
     }
   </style>
 </head>
+
 <body>
+
 <header>
   <div class="brand">
     <a href="index.html">🐦 บ้านกรงนก</a>
   </div>
-  <a class="back-link" href="products.html">← เลือกซื้อสินค้าต่อ</a>
+
+  <a class="back-link" href="products.html">
+    ← เลือกซื้อสินค้าต่อ
+  </a>
 </header>
+
 <main>
   <h1>🛒 ตะกร้าสินค้า</h1>
   <p class="subtitle">รายการสินค้าที่คุณเลือกจากบ้านกรงนก</p>
+
   <div id="cart-list" class="cart-list"></div>
   <div id="cart-summary"></div>
 </main>
+
 <footer>
   © บ้านกรงนก | Baan Krong Nok
 </footer>
+
 <script>
   const CART_KEY = 'baanKrongNokCart';
+
   function getCart() {
     try {
-      return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      const cart = JSON.parse(localStorage.getItem(CART_KEY));
+      return Array.isArray(cart) ? cart : [];
     } catch {
       return [];
     }
   }
+
   function saveCart(cart) {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }
+
   function formatPrice(price) {
     return Number(price).toLocaleString('th-TH') + ' บาท';
   }
+
+  function hasValidPrice(item) {
+    return item.price !== null &&
+      item.price !== undefined &&
+      item.price !== '' &&
+      Number.isFinite(Number(item.price)) &&
+      Number(item.price) > 0;
+  }
+
+  function getProductId(item) {
+    return item.product_id || item.id || null;
+  }
+
   function renderCart() {
     const cart = getCart();
     const list = document.getElementById('cart-list');
     const summary = document.getElementById('cart-summary');
+
     if (cart.length === 0) {
       list.innerHTML = `
         <div class="empty">
@@ -225,91 +286,159 @@
           <a href="products.html">เลือกชมสินค้า</a>
         </div>
       `;
+
       summary.innerHTML = '';
       return;
     }
+
     let total = 0;
+
     list.innerHTML = cart.map((item, index) => {
       const quantity = Math.max(1, Number(item.quantity) || 1);
-      const hasPrice = item.price !== null &&
-                       item.price !== undefined &&
-                       item.price !== '' &&
-                       Number.isFinite(Number(item.price));
-      const price = hasPrice ? Number(item.price) : null;
+      const price = hasValidPrice(item) ? Number(item.price) : null;
+
       if (price !== null) {
         total += price * quantity;
       }
+
       return `
         <div class="cart-item">
           <img
-            src="${escapeHTML(item.image_url || '')}"
+            src="${escapeHTML(item.image_url || item.image || '')}"
             alt="${escapeHTML(item.name || 'สินค้า')}"
             onerror="this.style.display='none'"
           >
+
           <div class="item-info">
             <h3>${escapeHTML(item.name || 'สินค้า')}</h3>
+
             <div class="price">
               ${price === null ? 'รอสอบถามราคา' : formatPrice(price)}
             </div>
+
             <div class="quantity">
-              <button type="button" onclick="changeQuantity(${index}, -1)">−</button>
+              <button type="button"
+                onclick="changeQuantity(${index}, -1)">−</button>
+
               <span>${quantity}</span>
-              <button type="button" onclick="changeQuantity(${index}, 1)">+</button>
+
+              <button type="button"
+                onclick="changeQuantity(${index}, 1)">+</button>
             </div>
-            <button class="remove" type="button" onclick="removeItem(${index})">
+
+            <button class="remove" type="button"
+              onclick="removeItem(${index})">
               ลบสินค้า
             </button>
           </div>
         </div>
       `;
     }).join('');
-    const hasUnpriced = cart.some(item =>
-      item.price === null ||
-      item.price === undefined ||
-      item.price === '' ||
-      !Number.isFinite(Number(item.price))
-    );
+
+    const hasUnpriced = cart.some(item => !hasValidPrice(item));
+    const hasMissingId = cart.some(item => !getProductId(item));
+    const canCheckout = !hasUnpriced && !hasMissingId;
+
+    let buttonMessage = 'ดำเนินการสั่งซื้อ';
+
+    if (hasUnpriced) {
+      buttonMessage = 'กรุณาสอบถามราคาสินค้าก่อนสั่งซื้อ';
+    } else if (hasMissingId) {
+      buttonMessage = 'ไม่พบรหัสสินค้า กรุณาเลือกสินค้าใหม่';
+    }
+
     summary.innerHTML = `
       <div class="summary">
+
         <div class="summary-row">
           <span>จำนวนรายการสินค้า</span>
-          <strong>${cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0)} ชิ้น</strong>
+          <strong>
+            ${cart.reduce((sum, item) =>
+              sum + Math.max(1, Number(item.quantity) || 1), 0)} ชิ้น
+          </strong>
         </div>
+
         <div class="summary-row total">
           <span>ยอดรวมสินค้าที่มีราคา</span>
           <strong>${formatPrice(total)}</strong>
         </div>
+
         ${hasUnpriced ? `
           <div class="notice">
-            มีสินค้าบางรายการที่ยังไม่กำหนดราคา กรุณาติดต่อร้านเพื่อสอบถามราคาก่อนสั่งซื้อ
+            มีสินค้าบางรายการที่ยังไม่กำหนดราคา
+            กรุณาติดต่อร้านเพื่อสอบถามราคาก่อนสั่งซื้อ
           </div>
         ` : ''}
+
+        ${hasMissingId ? `
+          <div class="notice">
+            พบสินค้าที่ไม่มีรหัสสินค้า กรุณานำสินค้าออกจากตะกร้า
+            แล้วเลือกสินค้าใหม่อีกครั้ง
+          </div>
+        ` : ''}
+
         <div class="notice">
           สินค้าของร้านเป็นสินค้าพรีออเดอร์หรือสั่งทำตามรายการ
           ระยะเวลาผลิตและรายละเอียดการสั่งซื้อจะต้องได้รับการยืนยันจากร้านก่อนชำระเงิน
+          ร้านจะแจ้งค่าจัดส่งและยอดชำระที่ถูกต้องก่อนให้ลูกค้าชำระเงิน
         </div>
-        <button class="checkout-btn" type="button" disabled>
-          ขั้นตอนสั่งซื้อจะเปิดให้ใช้งานในขั้นตอนถัดไป
+
+        <button
+          id="checkout-btn"
+          class="checkout-btn"
+          type="button"
+          ${canCheckout ? '' : 'disabled'}
+          onclick="goToCheckout()">
+          ${buttonMessage}
         </button>
+
       </div>
     `;
   }
+
   function changeQuantity(index, amount) {
     const cart = getCart();
+
     if (!cart[index]) return;
+
     cart[index].quantity = Math.max(
       1,
       (Number(cart[index].quantity) || 1) + amount
     );
+
     saveCart(cart);
     renderCart();
   }
+
   function removeItem(index) {
     const cart = getCart();
+
     cart.splice(index, 1);
+
     saveCart(cart);
     renderCart();
   }
+
+  function goToCheckout() {
+    const cart = getCart();
+
+    if (cart.length === 0) {
+      alert('กรุณาเลือกสินค้าก่อนสั่งซื้อ');
+      return;
+    }
+
+    const invalidItem = cart.some(item =>
+      !hasValidPrice(item) || !getProductId(item)
+    );
+
+    if (invalidItem) {
+      alert('กรุณาตรวจสอบราคาและข้อมูลสินค้าก่อนสั่งซื้อ');
+      return;
+    }
+
+    window.location.href = 'checkout.html';
+  }
+
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
       '&': '&amp;',
@@ -319,7 +448,9 @@
       "'": '&#039;'
     })[char]);
   }
+
   renderCart();
 </script>
+
 </body>
 </html>
