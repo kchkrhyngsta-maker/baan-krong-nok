@@ -4,66 +4,112 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>บ้านกรงนก | Baan Krong Nok</title>
+  <meta name="description" content="บ้านกรงนก จำหน่ายกรงนกสวยงามทำมือ ซี่ดอกกรงนก สะพานกรงนก และส่วนประกอบกรงนก พร้อมบริการรับสั่งทำตามแบบ">
+  
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: 'Kanit', sans-serif;
       background: #FAFCF7;
       color: #294C35;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       padding: 25px;
     }
+
     .container {
       width: 100%;
-      max-width: 750px;
+      max-width: 850px;
+      margin: 30px auto;
       background: white;
       padding: 45px 30px;
       border-radius: 22px;
       text-align: center;
       box-shadow: 0 5px 25px rgba(41, 76, 53, 0.10);
     }
-    /* โลโก้รูปวงกลม */
+
     .logo {
       width: 150px;
       height: 150px;
       object-fit: cover;
       border-radius: 50%;
       border: 4px solid #EDF4E9;
-      margin-bottom: 20px;
+      margin: 0 auto 20px;
       display: block;
-      margin-left: auto;
-      margin-right: auto;
     }
+
     h1 {
       font-size: 34px;
       margin-bottom: 5px;
       color: #294C35;
     }
+
     .english-name {
       font-size: 19px;
       color: #39764A;
       margin-bottom: 25px;
     }
+
     .description {
       font-size: 17px;
       line-height: 2;
       color: #555;
       margin-bottom: 18px;
     }
+
+    .section-title {
+      font-size: 23px;
+      color: #294C35;
+      margin: 28px 0 15px;
+    }
+
+    .category-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+
+    .category-item {
+      background: #F3F8F0;
+      border: 1px solid #E2ECDD;
+      border-radius: 15px;
+      padding: 20px 12px;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .category-number {
+      font-size: 14px;
+      color: #6B9272;
+      margin-bottom: 5px;
+    }
+
+    .category-name {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: #294C35;
+    }
+
     .product-info {
       font-size: 16px;
       line-height: 2;
       color: #555;
-      margin-bottom: 28px;
+      margin: 20px 0 28px;
+      background: #FAFCF7;
+      padding: 18px;
+      border-radius: 14px;
     }
+
     .next-button {
       display: inline-block;
       background: #39764A;
@@ -74,41 +120,102 @@
       font-size: 18px;
       transition: 0.3s;
     }
+
     .next-button:hover {
       background: #28613B;
       transform: translateY(-2px);
     }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 13px;
+      color: #888;
+    }
+
     @media (max-width: 600px) {
       .container {
         padding: 35px 20px;
+        margin: 10px auto;
       }
+
       h1 {
         font-size: 28px;
       }
+
       .description {
         font-size: 15px;
+      }
+
+      .category-list {
+        grid-template-columns: 1fr;
+      }
+
+      .category-item {
+        min-height: 85px;
+      }
+
+      .section-title {
+        font-size: 21px;
       }
     }
   </style>
 </head>
+
 <body>
+
   <main class="container">
+
     <img src="Logo.JPG" alt="โลโก้บ้านกรงนก" class="logo">
+
     <h1>บ้านกรงนก</h1>
     <div class="english-name">Baan Krong Nok</div>
+
     <p class="description">
-      ยินดีต้อนรับสู่บ้านกรงนก
+      ยินดีต้อนรับสู่บ้านกรงนก<br>
       ร้านจำหน่ายกรงนกสวยงามทำมือ
-      ซี่ดอกกรงนก และสะพานกรงนก
+      และอุปกรณ์ส่วนประกอบสำหรับกรงนก
     </p>
+
+    <h2 class="section-title">หมวดหมู่สินค้า</h2>
+
+    <div class="category-list">
+
+      <div class="category-item">
+        <div class="category-number">หมวดหมู่ที่ 1</div>
+        <div class="category-name">กรงนกสวยงาม</div>
+      </div>
+
+      <div class="category-item">
+        <div class="category-number">หมวดหมู่ที่ 2</div>
+        <div class="category-name">ซี่ดอกกรงนก</div>
+      </div>
+
+      <div class="category-item">
+        <div class="category-number">หมวดหมู่ที่ 3</div>
+        <div class="category-name">
+          สะพานกรงนกและ<br>
+          ส่วนประกอบกรงนก
+        </div>
+      </div>
+
+    </div>
+
     <p class="product-info">
-      พร้อมบริการรับสั่งทำกรงนกและส่วนประกอบกรงนก
-      ตามแบบที่ลูกค้าต้องการ สามารถแจ้งขนาด
-      รูปทรง ลวดลาย และรายละเอียดเพิ่มเติมได้
+      <strong>บริการรับสั่งทำตามแบบลูกค้า</strong><br>
+      สามารถแจ้งขนาด รูปทรง ลวดลาย จำนวน
+      และรายละเอียดของกรงนกหรือส่วนประกอบที่ต้องการได้
+      ทางร้านจะตรวจสอบรายละเอียดและแจ้งราคาให้ทราบ
     </p>
+
     <a href="./products.html" class="next-button">
       เลือกชมสินค้า →
     </a>
+
+    <div class="footer">
+      © บ้านกรงนก (Baan Krong Nok)
+    </div>
+
   </main>
+
 </body>
 </html>
