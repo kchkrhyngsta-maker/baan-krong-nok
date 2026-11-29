@@ -137,6 +137,55 @@
       margin-bottom: 20px;
     }
 
+    /* ส่วนกรอกรายละเอียดส่วนประกอบ */
+    .customization-box {
+      display: none;
+      background: #F5F9F2;
+      border: 1px solid #DCE9D8;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+
+    .customization-box h3 {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .customization-description {
+      color: #718273;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #D5E2D1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #294C35;
+      background: white;
+    }
+
+    .form-group textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
     .add-cart-button {
       display: block;
       width: 100%;
@@ -193,6 +242,10 @@
       color: #B3261E;
       font-size: 14px;
       margin-top: 10px;
+    }
+
+    .required {
+      color: #B3261E;
     }
 
     footer {
@@ -274,8 +327,7 @@
   const categories = {
     1: 'กรงนกสวยงาม',
     2: 'ซี่ดอกกรงนก',
-    3: 'ส่วนประกอบกรงนก',
-    4: 'สะพานกรงนก'
+    3: 'ส่วนประกอบกรงนก'
   };
 
   async function loadProduct() {
@@ -319,9 +371,13 @@
       productContent.innerHTML = `
         <div class="message">
           <h2>ไม่สามารถโหลดรายละเอียดสินค้าได้</h2>
-          <p class="error">${escapeHTML(error.message || String(error))}</p>
+          <p class="error">
+            ${escapeHTML(error.message || String(error))}
+          </p>
           <br>
-          <a href="./products.html">กลับไปหน้าสินค้าทั้งหมด</a>
+          <a href="./products.html">
+            กลับไปหน้าสินค้าทั้งหมด
+          </a>
         </div>
       `;
     }
@@ -347,8 +403,10 @@
 
     let production = 'สอบถามระยะเวลาผลิตกับทางร้าน';
 
-    if (product.production_days !== null &&
-        product.production_days !== '') {
+    if (
+      product.production_days !== null &&
+      product.production_days !== ''
+    ) {
       production =
         `ระยะเวลาผลิตประมาณ ${Number(product.production_days)} วัน`;
     }
@@ -359,12 +417,17 @@
           src="${escapeHTML(product.image_url)}"
           alt="${escapeHTML(product.name)}"
           class="product-image"
-          onerror="this.outerHTML='<div class=&quot;no-image&quot;>ไม่สามารถแสดงรูปภาพสินค้าได้</div>'"
+          onerror="this.style.display='none'"
         >
       `
       : `
-        <div class="no-image">ยังไม่มีรูปภาพสินค้า</div>
+        <div class="no-image">
+          ยังไม่มีรูปภาพสินค้า
+        </div>
       `;
+
+    const isComponent =
+      Number(product.category_id) === 3;
 
     productContent.innerHTML = `
       <div class="image-wrapper">
@@ -372,14 +435,18 @@
       </div>
 
       <div class="product-info">
+
         <h2>${escapeHTML(product.name)}</h2>
 
         <p class="category">
-          หมวดหมู่: ${categories[Number(product.category_id)]}
+          หมวดหมู่:
+          ${categories[Number(product.category_id)]}
         </p>
 
         <p class="description">
-          ${escapeHTML(product.description || 'สินค้าจากร้านบ้านกรงนก')}
+          ${escapeHTML(
+            product.description || 'สินค้าจากร้านบ้านกรงนก'
+          )}
         </p>
 
         <p class="price">${price}</p>
@@ -387,6 +454,94 @@
         <span class="preorder">${fulfillmentText}</span>
 
         <p class="production">${production}</p>
+
+        ${isComponent ? `
+          <section class="customization-box" id="customizationBox"
+            style="display:block">
+
+            <h3>รายละเอียดส่วนประกอบกรงนก</h3>
+
+            <p class="customization-description">
+              กรุณาระบุรายละเอียดชิ้นส่วนที่ต้องการ
+              เพื่อให้ร้านตรวจสอบและยืนยันรายการก่อนผลิต
+            </p>
+
+            <div class="form-group">
+              <label for="componentType">
+                ชนิดส่วนประกอบ
+                <span class="required">*</span>
+              </label>
+
+              <select id="componentType" required>
+                <option value="">-- เลือกชนิดส่วนประกอบ --</option>
+                <option value="ขอบกรง">ขอบกรง</option>
+                <option value="วงกรง">วงกรง</option>
+                <option value="โครงกรง">โครงกรง</option>
+                <option value="ชิ้นส่วนตกแต่งกรง">ชิ้นส่วนตกแต่งกรง</option>
+                <option value="อะไหล่กรงนก">อะไหล่กรงนก</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="componentSize">
+                ขนาดที่ต้องการ
+                <span class="required">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="componentSize"
+                maxlength="150"
+                placeholder="เช่น 12 นิ้ว, กว้าง 20 ซม."
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="componentPattern">
+                รูปแบบหรือลวดลาย
+              </label>
+
+              <input
+                type="text"
+                id="componentPattern"
+                maxlength="150"
+                placeholder="เช่น ลายดอก ลายเรียบ หรือตามแบบตัวอย่าง"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="componentQuantity">
+                จำนวนชิ้นที่ต้องการ
+                <span class="required">*</span>
+              </label>
+
+              <input
+                type="number"
+                id="componentQuantity"
+                min="1"
+                max="100"
+                step="1"
+                value="1"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="componentDetails">
+                รายละเอียดเพิ่มเติม
+              </label>
+
+              <textarea
+                id="componentDetails"
+                maxlength="1000"
+                placeholder="ระบุสี วัสดุ หรือรายละเอียดอื่น ๆ ที่ต้องการ"
+              ></textarea>
+            </div>
+
+          </section>
+        ` : ''}
 
         <button
           type="button"
@@ -424,6 +579,7 @@
         >
           โทร 088-973-2402
         </a>
+
       </div>
     `;
 
@@ -432,8 +588,62 @@
       .addEventListener('click', () => addToCart(product));
   }
 
+  function getCustomization(product) {
+    if (Number(product.category_id) !== 3) {
+      return null;
+    }
+
+    const componentType =
+      document.getElementById('componentType').value;
+
+    const componentSize =
+      document.getElementById('componentSize').value.trim();
+
+    const componentPattern =
+      document.getElementById('componentPattern').value.trim();
+
+    const componentQuantity =
+      Number(document.getElementById('componentQuantity').value);
+
+    const componentDetails =
+      document.getElementById('componentDetails').value.trim();
+
+    if (!componentType) {
+      alert('กรุณาเลือกชนิดส่วนประกอบ');
+      return false;
+    }
+
+    if (!componentSize) {
+      alert('กรุณาระบุขนาดที่ต้องการ');
+      return false;
+    }
+
+    if (
+      !Number.isInteger(componentQuantity) ||
+      componentQuantity < 1 ||
+      componentQuantity > 100
+    ) {
+      alert('จำนวนชิ้นต้องอยู่ระหว่าง 1 ถึง 100');
+      return false;
+    }
+
+    return {
+      component_type: componentType,
+      size: componentSize,
+      pattern: componentPattern,
+      component_quantity: componentQuantity,
+      details: componentDetails
+    };
+  }
+
   function addToCart(product) {
     try {
+      const customization = getCustomization(product);
+
+      if (customization === false) {
+        return;
+      }
+
       let cart = [];
 
       try {
@@ -442,23 +652,44 @@
         cart = [];
       }
 
-      const existingItem = cart.find(
-        item => Number(item.id) === Number(product.id)
+      if (!Array.isArray(cart)) {
+        cart = [];
+      }
+
+      const newItem = {
+        id: product.id,
+        product_id: product.id,
+        name: product.name,
+        category_id: Number(product.category_id),
+        price:
+          product.price === null || product.price === ''
+            ? null
+            : Number(product.price),
+        image_url: product.image_url || '',
+        fulfillment_type: product.fulfillment_type || 'preorder',
+        production_days: product.production_days,
+        quantity: 1,
+        customization: customization
+      };
+
+      /*
+        รวมสินค้าเฉพาะเมื่อเป็นสินค้าเดียวกัน
+        และมีรายละเอียดที่ลูกค้าระบุตรงกันเท่านั้น
+      */
+
+      const customizationKey =
+        JSON.stringify(customization);
+
+      const existingItem = cart.find(item =>
+        Number(item.id || item.product_id) === Number(product.id) &&
+        JSON.stringify(item.customization || null) === customizationKey
       );
 
       if (existingItem) {
         existingItem.quantity =
           (Number(existingItem.quantity) || 1) + 1;
       } else {
-        cart.push({
-          id: product.id,
-          name: product.name,
-          price: product.price === null || product.price === ''
-            ? null
-            : Number(product.price),
-          image_url: product.image_url || '',
-          quantity: 1
-        });
+        cart.push(newItem);
       }
 
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
