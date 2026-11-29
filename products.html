@@ -3,26 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>สินค้าทั้งหมด | บ้านกรงนก</title>
+
+  <meta name="description" content="เลือกชมกรงนกสวยงาม ซี่ดอกกรงนก และส่วนประกอบกรงนกจากร้านบ้านกรงนก">
+
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: 'Kanit', sans-serif;
       background: #FAFCF7;
       color: #294C35;
     }
+
     header {
       background: white;
       padding: 20px;
       text-align: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
+
     .logo {
       width: 90px;
       height: 90px;
@@ -30,30 +39,37 @@
       border-radius: 50%;
       border: 3px solid #EDF4E9;
     }
+
     header h1 {
       margin-top: 8px;
       font-size: 27px;
     }
+
     header p {
       color: #39764A;
     }
+
     .container {
       max-width: 1150px;
       margin: auto;
       padding: 30px 20px;
     }
+
     .top-section {
       text-align: center;
       margin-bottom: 25px;
     }
+
     .top-section h2 {
       font-size: 28px;
       margin-bottom: 8px;
     }
+
     .top-section p {
       color: #666;
       line-height: 1.8;
     }
+
     .back-button {
       display: inline-block;
       margin-bottom: 22px;
@@ -61,13 +77,15 @@
       text-decoration: none;
       font-size: 15px;
     }
+
     .category-list {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
+
     .category-button {
       border: 1px solid #39764A;
       background: white;
@@ -77,17 +95,48 @@
       font-family: inherit;
       font-size: 15px;
       cursor: pointer;
+      transition: 0.2s;
     }
+
     .category-button.active,
     .category-button:hover {
       background: #39764A;
       color: white;
     }
+
+    .parts-notice {
+      display: none;
+      background: #F0F7ED;
+      border: 1px solid #DCE9D7;
+      border-left: 4px solid #39764A;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 25px;
+      line-height: 1.9;
+      color: #555;
+    }
+
+    .parts-notice.show {
+      display: block;
+    }
+
+    .parts-notice h3 {
+      color: #294C35;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .parts-notice ul {
+      padding-left: 22px;
+      margin-top: 7px;
+    }
+
     .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 22px;
     }
+
     .product-card {
       background: white;
       border-radius: 16px;
@@ -95,9 +144,11 @@
       box-shadow: 0 3px 15px rgba(0,0,0,0.07);
       transition: 0.2s;
     }
+
     .product-card:hover {
       transform: translateY(-4px);
     }
+
     .product-image {
       width: 100%;
       height: 220px;
@@ -105,25 +156,41 @@
       background: #EDF4E9;
       display: block;
     }
+
+    .no-image {
+      width: 100%;
+      height: 220px;
+      background: #EDF4E9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #7A967E;
+      font-size: 15px;
+    }
+
     .product-info {
       padding: 18px;
     }
+
     .product-info h3 {
       font-size: 18px;
       margin-bottom: 8px;
     }
+
     .description {
       font-size: 14px;
       color: #666;
       line-height: 1.7;
       min-height: 45px;
     }
+
     .price {
       color: #39764A;
       font-size: 20px;
       font-weight: 600;
       margin: 12px 0;
     }
+
     .preorder {
       display: inline-block;
       background: #EDF4E9;
@@ -133,11 +200,13 @@
       font-size: 13px;
       margin-bottom: 12px;
     }
+
     .production {
       font-size: 14px;
       color: #666;
       margin-bottom: 12px;
     }
+
     .detail-button {
       display: block;
       text-align: center;
@@ -148,192 +217,181 @@
       border-radius: 25px;
       margin-top: 5px;
     }
+
     .detail-button:hover {
       background: #28613B;
     }
+
     .message {
       text-align: center;
       padding: 35px 15px;
       color: #666;
       grid-column: 1 / -1;
     }
+
     .error-detail {
       font-size: 13px;
       color: #B3261E;
       margin-top: 10px;
       overflow-wrap: anywhere;
     }
+
     footer {
       text-align: center;
       padding: 22px;
       color: #777;
       font-size: 14px;
     }
+
     @media (max-width: 600px) {
       .top-section h2 {
         font-size: 24px;
       }
+
       .category-button {
         font-size: 13px;
         padding: 9px 14px;
       }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-image,
+      .no-image {
+        height: 160px;
+      }
+
+      .product-info {
+        padding: 12px;
+      }
+
+      .product-info h3 {
+        font-size: 16px;
+      }
+
+      .price {
+        font-size: 17px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
+
 <header>
   <img src="Logo.JPG" alt="โลโก้บ้านกรงนก" class="logo">
   <h1>บ้านกรงนก</h1>
   <p>Baan Krong Nok</p>
 </header>
+
 <main class="container">
+
   <a href="./index.html" class="back-button">
     ← กลับหน้าแรก
   </a>
+
   <section class="top-section">
     <h2>สินค้าทั้งหมด</h2>
     <p>
-      เลือกชมกรงนกสวยงามทำมือ ซี่ดอกกรงนก
-      และสะพานกรงนกจากบ้านกรงนก
+      เลือกชมกรงนกสวยงามทำมือ
+      ซี่ดอกกรงนก และส่วนประกอบกรงนก
+      จากร้านบ้านกรงนก
     </p>
   </section>
+
+  <!-- ตัวเลือกหมวดหมู่สินค้า -->
   <section class="category-list">
+
     <button class="category-button active" data-category="all">
       สินค้าทั้งหมด
     </button>
+
     <button class="category-button" data-category="1">
-      กรงนกสวยงามทำมือ
+      กรงนกสวยงาม
     </button>
+
     <button class="category-button" data-category="2">
       ซี่ดอกกรงนก
     </button>
-    <button class="category-button" data-category="21">
-      สะพานกรงนก
+
+    <button class="category-button" data-category="3">
+      ส่วนประกอบกรงนก
     </button>
+
   </section>
+
+  <!-- คำแนะนำหมวดส่วนประกอบกรงนก -->
+  <section class="parts-notice" id="partsNotice">
+
+    <h3>🛠️ ส่วนประกอบกรงนก</h3>
+
+    ลูกค้าสามารถเลือกชมส่วนประกอบกรงนกที่ร้านมี
+    และสามารถแจ้งรายการที่ต้องการเพิ่มเติมได้ เช่น
+
+    <ul>
+      <li>ขอบกรง</li>
+      <li>วงกรง</li>
+      <li>โครงกรง</li>
+      <li>ชิ้นส่วนตกแต่งกรง</li>
+      <li>อะไหล่หรือส่วนประกอบอื่น ๆ</li>
+    </ul>
+
+    <p style="margin-top:10px;">
+      สามารถแจ้งขนาด จำนวน ลวดลาย และรายละเอียดที่ต้องการ
+      เพื่อให้ทางร้านตรวจสอบและแจ้งราคาให้ทราบ
+    </p>
+
+  </section>
+
+  <!-- แสดงสินค้า -->
   <section class="product-grid" id="productGrid">
-    <div class="message">กำลังโหลดสินค้า...</div>
+
+    <div class="message">
+      กำลังโหลดสินค้า...
+    </div>
+
   </section>
+
 </main>
+
 <footer>
   บ้านกรงนก | Baan Krong Nok
+  <br>
+  ร้านจำหน่ายกรงนกสวยงามและส่วนประกอบกรงนก
 </footer>
+
 <script>
+
   const SUPABASE_URL =
     'https://acfrebknwxuybroilgqu.supabase.co';
+
   const SUPABASE_KEY =
     'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
-  const productGrid = document.getElementById('productGrid');
+
+  const productGrid =
+    document.getElementById('productGrid');
+
   const categoryButtons =
     document.querySelectorAll('.category-button');
+
+  const partsNotice =
+    document.getElementById('partsNotice');
+
   let db = null;
   let allProducts = [];
   let selectedCategory = 'all';
-  async function loadProducts() {
-    productGrid.innerHTML =
-      '<div class="message">กำลังโหลดสินค้า...</div>';
-    try {
-      if (!window.supabase) {
-        throw new Error('ไม่สามารถโหลด Supabase Library ได้');
-      }
-      if (!db) {
-        db = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_KEY
-        );
-      }
-      const { data, error } = await db
-        .from('products')
-        .select('id,name,category_id,description,price,image_url,is_active,fulfillment_type,production_days')
-        .eq('is_active', true)
-        .order('id', { ascending: true });
-      if (error) {
-        throw error;
-      }
-      allProducts = (data || []).filter(product => {
-        // แสดงเฉพาะ 3 หมวดหมู่ของร้าน
-        return [1, 2, 21].includes(
-          Number(product.category_id)
-        );
-      });
-      showProducts();
-    } catch (error) {
-      console.error('ข้อผิดพลาดในการโหลดสินค้า:', error);
-      productGrid.innerHTML = `
-        <div class="message">
-          <h3>ไม่สามารถโหลดสินค้าได้</h3>
-          <p>รายละเอียดข้อผิดพลาด:</p>
-          <p class="error-detail">
-            ${escapeHTML(error.message || String(error))}
-          </p>
-          <button
-            onclick="loadProducts()"
-            class="category-button"
-            style="margin-top:15px"
-          >
-            ลองโหลดอีกครั้ง
-          </button>
-        </div>
-      `;
-    }
-  }
-  function showProducts() {
-    let products = allProducts;
-    if (selectedCategory !== 'all') {
-      products = products.filter(product =>
-        String(product.category_id) === selectedCategory
-      );
-    }
-    if (products.length === 0) {
-      productGrid.innerHTML = `
-        <div class="message">
-          ยังไม่มีสินค้าในหมวดหมู่นี้
-        </div>
-      `;
-      return;
-    }
-    productGrid.innerHTML = products.map(product => {
-      const image = product.image_url || '';
-      const price = product.price !== null &&
-                    product.price !== ''
-        ? '฿' + Number(product.price).toLocaleString('th-TH')
-        : 'สอบถามราคา';
-      const production = product.production_days
-        ? `<p class="production">ระยะเวลาผลิตประมาณ ${Number(product.production_days)} วัน</p>`
-        : '';
-      return `
-        <article class="product-card">
-          ${image ? `
-            <img
-              src="${escapeHTML(image)}"
-              alt="${escapeHTML(product.name)}"
-              class="product-image"
-              onerror="this.style.display='none'"
-            >
-          ` : ''}
-          <div class="product-info">
-            <h3>${escapeHTML(product.name)}</h3>
-            <p class="description">
-              ${escapeHTML(
-                product.description || 'สินค้าจากร้านบ้านกรงนก'
-              )}
-            </p>
-            <p class="price">${price}</p>
-            <span class="preorder">สินค้าพรีออเดอร์</span>
-            ${production}
-            <a
-              href="./product-detail.html?id=${encodeURIComponent(product.id)}"
-              class="detail-button"
-            >
-              ดูรายละเอียดสินค้า
-            </a>
-          </div>
-        </article>
-      `;
-    }).join('');
-  }
+
+  // ป้องกัน HTML ที่มาจากฐานข้อมูล
   function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
       '&': '&amp;',
       '<': '&lt;',
       '>': '&gt;',
@@ -341,17 +399,233 @@
       "'": '&#039;'
     })[char]);
   }
-  categoryButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      categoryButtons.forEach(item =>
-        item.classList.remove('active')
-      );
-      button.classList.add('active');
-      selectedCategory = button.dataset.category;
+
+  // โหลดสินค้า
+  async function loadProducts() {
+
+    productGrid.innerHTML =
+      '<div class="message">กำลังโหลดสินค้า...</div>';
+
+    try {
+
+      if (!window.supabase) {
+        throw new Error(
+          'ไม่สามารถโหลด Supabase Library ได้'
+        );
+      }
+
+      if (!db) {
+        db = window.supabase.createClient(
+          SUPABASE_URL,
+          SUPABASE_KEY
+        );
+      }
+
+      const { data, error } = await db
+        .from('products')
+        .select(`
+          id,
+          name,
+          category_id,
+          description,
+          price,
+          image_url,
+          is_active,
+          fulfillment_type,
+          production_days
+        `)
+        .eq('is_active', true)
+        .in('category_id', [1, 2, 3])
+        .order('id', { ascending: true });
+
+      if (error) {
+        throw error;
+      }
+
+      allProducts = data || [];
+
       showProducts();
+
+    } catch (error) {
+
+      console.error(
+        'ข้อผิดพลาดในการโหลดสินค้า:',
+        error
+      );
+
+      productGrid.innerHTML = `
+        <div class="message">
+
+          <h3>ไม่สามารถโหลดสินค้าได้</h3>
+
+          <p>รายละเอียดข้อผิดพลาด:</p>
+
+          <p class="error-detail">
+            ${escapeHTML(error.message || String(error))}
+          </p>
+
+          <button
+            type="button"
+            onclick="loadProducts()"
+            class="category-button"
+            style="margin-top:15px"
+          >
+            ลองโหลดอีกครั้ง
+          </button>
+
+        </div>
+      `;
+    }
+  }
+
+  // แสดงสินค้า
+  function showProducts() {
+
+    let products = allProducts;
+
+    if (selectedCategory !== 'all') {
+
+      products = products.filter(product =>
+        Number(product.category_id) ===
+        Number(selectedCategory)
+      );
+
+    }
+
+    // แสดงคำแนะนำเฉพาะหมวดส่วนประกอบกรงนก
+    partsNotice.classList.toggle(
+      'show',
+      selectedCategory === '3'
+    );
+
+    if (products.length === 0) {
+
+      productGrid.innerHTML = `
+        <div class="message">
+          <h3>ยังไม่มีสินค้าในหมวดหมู่นี้</h3>
+          <p>กรุณากลับมาชมสินค้าใหม่อีกครั้ง</p>
+        </div>
+      `;
+
+      return;
+    }
+
+    productGrid.innerHTML = products.map(product => {
+
+      const image = product.image_url || '';
+
+      const price =
+        product.price !== null &&
+        product.price !== ''
+          ? '฿' + Number(product.price).toLocaleString('th-TH')
+          : 'สอบถามราคา';
+
+      const production =
+        product.production_days
+          ? `
+            <p class="production">
+              ระยะเวลาผลิตประมาณ
+              ${Number(product.production_days)}
+              วัน
+            </p>
+          `
+          : '';
+
+      const fulfillment =
+        product.fulfillment_type === 'ready_stock'
+          ? 'สินค้าพร้อมส่ง'
+          : product.fulfillment_type === 'custom'
+            ? 'สินค้าสั่งทำ'
+            : 'สินค้าพรีออเดอร์';
+
+      return `
+
+        <article class="product-card">
+
+          ${
+            image
+              ? `
+                <img
+                  src="${escapeHTML(image)}"
+                  alt="${escapeHTML(product.name)}"
+                  class="product-image"
+                  loading="lazy"
+                  onerror="
+                    this.outerHTML =
+                    '<div class=&quot;no-image&quot;>ไม่มีรูปภาพสินค้า</div>'
+                  "
+                >
+              `
+              : `
+                <div class="no-image">
+                  ไม่มีรูปภาพสินค้า
+                </div>
+              `
+          }
+
+          <div class="product-info">
+
+            <h3>
+              ${escapeHTML(product.name)}
+            </h3>
+
+            <p class="description">
+              ${escapeHTML(
+                product.description ||
+                'สินค้าจากร้านบ้านกรงนก'
+              )}
+            </p>
+
+            <p class="price">
+              ${price}
+            </p>
+
+            <span class="preorder">
+              ${fulfillment}
+            </span>
+
+            ${production}
+
+            <a
+              href="./product-detail.html?id=${encodeURIComponent(product.id)}"
+              class="detail-button"
+            >
+              ดูรายละเอียดสินค้า
+            </a>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }).join('');
+
+  }
+
+  // เปลี่ยนหมวดหมู่สินค้า
+  categoryButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      categoryButtons.forEach(item => {
+        item.classList.remove('active');
+      });
+
+      button.classList.add('active');
+
+      selectedCategory = button.dataset.category;
+
+      showProducts();
+
     });
+
   });
+
+  // เริ่มโหลดข้อมูล
   loadProducts();
+
 </script>
+
 </body>
 </html>
