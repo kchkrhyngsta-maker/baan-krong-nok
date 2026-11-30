@@ -94,6 +94,21 @@
     nav a:hover {
       color: #77A65E;
     }
+    /* ปุ่มสมัครสมาชิกในเมนู */
+    nav .account-button {
+      display: inline-block;
+      background: #39764A;
+      color: #fff;
+      padding: 8px 17px;
+      border-radius: 25px;
+      font-weight: 500;
+      text-align: center;
+      transition: .2s;
+    }
+    nav .account-button:hover {
+      background: #285A37;
+      color: #fff;
+    }
     /* HERO */
     .hero {
       background: linear-gradient(135deg, #E6F1E1, #F7FAF2);
@@ -124,10 +139,17 @@
       border-radius: 30px;
       font-weight: 500;
       transition: .2s;
+      margin: 5px;
     }
     .main-button:hover {
       background: #285A37;
       transform: translateY(-2px);
+    }
+    .register-button {
+      background: #6B9560;
+    }
+    .register-button:hover {
+      background: #507D47;
     }
     /* COMMON SECTIONS */
     section {
@@ -309,6 +331,9 @@
       nav a {
         font-size: 14px;
       }
+      nav .account-button {
+        padding: 7px 14px;
+      }
       .hero {
         padding: 48px 5%;
       }
@@ -320,6 +345,9 @@
       }
       .about-box {
         padding: 22px 17px;
+      }
+      .main-button {
+        margin: 6px 3px;
       }
     }
   </style>
@@ -346,6 +374,10 @@
       <a href="#order">วิธีสั่งซื้อ</a>
       <a href="#faq">คำถามที่พบบ่อย</a>
       <a href="#contact">ติดต่อเรา</a>
+      <!-- ปุ่มสมัครสมาชิก -->
+      <a href="account.html" class="account-button">
+        👤 สมัครสมาชิก / เข้าสู่ระบบ
+      </a>
     </nav>
   </header>
   <main>
@@ -359,6 +391,9 @@
         </p>
         <a class="main-button" href="products.html">
           เข้าชมสินค้าทั้งหมด
+        </a>
+        <a class="main-button register-button" href="account.html">
+          👤 สมัครสมาชิก / เข้าสู่ระบบ
         </a>
       </div>
     </section>
@@ -518,10 +553,16 @@
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./service-worker.js')
           .then(function (registration) {
-            console.log('Service Worker พร้อมใช้งาน:', registration.scope);
+            console.log(
+              'Service Worker พร้อมใช้งาน:',
+              registration.scope
+            );
           })
           .catch(function (error) {
-            console.error('ลงทะเบียน Service Worker ไม่สำเร็จ:', error);
+            console.error(
+              'ลงทะเบียน Service Worker ไม่สำเร็จ:',
+              error
+            );
           });
       });
     }
