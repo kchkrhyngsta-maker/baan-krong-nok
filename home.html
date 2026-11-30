@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#39764A">
+  <title>บ้านกรงนก | Baan Krong Nok</title>
+  <meta name="description" content="บ้านกรงนก จำหน่ายกรงนกสวยงาม ซี่ดอก สะพานกรงนก และรับสั่งทำตามแบบ">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./Logo.JPG">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: #FAFCF7;
+      color: #294C35;
+      line-height: 1.7;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    header {
+      background: #fff;
+      padding: 12px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #39764A;
+    }
+    .brand h1 {
+      font-size: 21px;
+      color: #28613B;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #78917D;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      font-size: 14px;
+      color: #365D40;
+    }
+    nav a:hover {
+      color: #39764A;
+    }
+    .member-button {
+      background: #edf5e9;
+      color: #28613B;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .hero {
+      padding: 75px 6%;
+      text-align: center;
+      background: linear-gradient(135deg, #e3f0df, #f7fbf4);
+    }
+    .hero h2 {
+      font-size: clamp(28px, 5vw, 42px);
+      color: #28613B;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #607965;
+      font-size: 16px;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+    .button {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 30px;
+      background: #39764A;
+      color: #fff;
+      font-size: 15px;
+      transition: .2s;
+    }
+    .button:hover {
+      background: #285A37;
+    }
+    .button-outline {
+      background: #fff;
+      color: #39764A;
+      border: 1px solid #39764A;
+    }
+    .button-outline:hover {
+      background: #edf5e9;
+      color: #285A37;
+    }
+    .section {
+      padding: 55px 6%;
+      text-align: center;
+    }
+    .section-title {
+      color: #28613B;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .section-description {
+      color: #718675;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+    .category-grid,
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .category-card,
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e3ebdf;
+      border-radius: 16px;
+      padding: 25px 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    }
+    .category-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .category-card h3,
+    .feature-card h3 {
+      color: #326943;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+    .category-card p,
+    .feature-card p {
+      color: #718675;
+      font-size: 13px;
+    }
+    .category-card:hover {
+      border-color: #75A77B;
+      transform: translateY(-3px);
+      transition: .2s;
+    }
+    .about {
+      background: #edf5e9;
+    }
+    .about-content {
+      max-width: 760px;
+      margin: auto;
+    }
+    .about-content p {
+      color: #58715D;
+      margin-top: 12px;
+    }
+    .order-steps {
+      max-width: 700px;
+      margin: auto;
+      display: grid;
+      gap: 15px;
+    }
+    .step {
+      background: #fff;
+      border: 1px solid #e3ebdf;
+      padding: 17px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .step strong {
+      color: #39764A;
+    }
+    .contact {
+      background: #edf5e9;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .contact-links a {
+      background: #39764A;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 25px;
+      font-size: 14px;
+    }
+    .contact-links a:hover {
+      background: #285A37;
+    }
+    footer {
+      background: #285A37;
+      color: #fff;
+      text-align: center;
+      padding: 25px 12px;
+      font-size: 13px;
+    }
+    .logout-button {
+      border: 1px solid #39764A;
+      background: #fff;
+      color: #39764A;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .logout-button:hover {
+      background: #edf5e9;
+    }
+    @media (max-width: 700px) {
+      header {
+        justify-content: center;
+      }
+      nav {
+        width: 100%;
+        gap: 12px;
+      }
+      nav a {
+        font-size: 13px;
+      }
+      .brand img {
+        width: 58px;
+        height: 58px;
+      }
+      .section {
+        padding: 42px 5%;
+      }
+      .hero {
+        padding: 55px 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./home.html" class="brand">
+      <img src="./Logo.JPG" alt="โลโก้บ้านกรงนก">
+      <div>
+        <h1>บ้านกรงนก</h1>
+        <p>Baan Krong Nok</p>
+      </div>
+    </a>
+<nav>
+  <a href="#home">หน้าแรก</a>
+  <a href="./products.html">สินค้า</a>
+  <a href="#about">เกี่ยวกับร้าน</a>
+  <a href="#order">วิธีสั่งซื้อ</a>
+  <a href="#contact">ติดต่อเรา</a>
+  <a href="./account.html" class="member-button">บัญชีสมาชิก</a>
+  <button type="button" class="logout-button" id="logoutButton">
+    ออกจากระบบ
+  </button>
+</nav>
+  </header>
+  <main>
+<section class="hero" id="home">
+  <h2>ยินดีต้อนรับสู่บ้านกรงนก 🐦</h2>
+  <p>
+    เลือกชมกรงนกสวยงาม งานฝีมือ ซี่ดอกกรงนก
+    สะพานกรงนก และส่วนประกอบกรงนก
+    พร้อมบริการรับสั่งทำตามแบบที่ลูกค้าต้องการ
+  </p>
+  <div class="hero-buttons">
+    <a href="./products.html" class="button">
+      เลือกชมสินค้า
+    </a>
+    <a href="#contact" class="button button-outline">
+      ติดต่อร้านค้า
+    </a>
+  </div>
+</section>
+<section class="section" id="categories">
+  <h2 class="section-title">หมวดหมู่สินค้า</h2>
+  <p class="section-description">
+    เลือกชมสินค้าและส่วนประกอบกรงนกจากบ้านกรงนก
+  </p>
+  <div class="category-grid">
+    <a href="./products.html" class="category-card">
+      <div class="category-icon">🐦</div>
+      <h3>กรงนกสวยงาม</h3>
+      <p>กรงนกหลากหลายรูปแบบและงานฝีมือ</p>
+    </a>
+    <a href="./products.html" class="category-card">
+      <div class="category-icon">🌸</div>
+      <h3>ซี่ดอกกรงนก</h3>
+      <p>ส่วนประกอบตกแต่งกรงนกให้สวยงาม</p>
+    </a>
+    <a href="./products.html" class="category-card">
+      <div class="category-icon">🌿</div>
+      <h3>สะพานกรงนก</h3>
+      <p>ส่วนประกอบสำหรับกรงนก</p>
+    </a>
+    <a href="./products.html" class="category-card">
+      <div class="category-icon">🪵</div>
+      <h3>อะไหล่และส่วนประกอบ</h3>
+      <p>ชิ้นส่วนสำหรับประกอบและซ่อมแซมกรงนก</p>
+    </a>
+    <a href="./products.html" class="category-card">
+      <div class="category-icon">🎨</div>
+      <h3>งานสั่งทำตามแบบ</h3>
+      <p>บริการสั่งทำตามรายละเอียดที่ลูกค้าต้องการ</p>
+    </a>
+  </div>
+  <div style="margin-top:30px">
+    <a href="./products.html" class="button">
+      ดูสินค้าทั้งหมด
+    </a>
+  </div>
+</section>
+<section class="section about" id="about">
+  <div class="about-content">
+    <h2 class="section-title">เกี่ยวกับบ้านกรงนก</h2>
+    <p>
+      บ้านกรงนกเป็นร้านจำหน่ายกรงนกสวยงาม
+      และส่วนประกอบที่เกี่ยวข้องกับกรงนก
+      โดยให้ความสำคัญกับความสวยงามและรายละเอียดของชิ้นงาน
+    </p>
+    <p>
+      นอกจากนี้ยังมีบริการรับสั่งทำกรงนกและชิ้นงานตามแบบ
+      เพื่อให้ลูกค้าสามารถเลือกแบบและรายละเอียดได้ตามความต้องการ
+    </p>
+  </div>
+</section>
+<section class="section" id="features">
+  <h2 class="section-title">บริการของเรา</h2>
+  <p class="section-description">
+    เลือกสินค้าและบริการที่เหมาะกับความต้องการของคุณ
+  </p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="category-icon">🐦</div>
+      <h3>กรงนกสวยงาม</h3>
+      <p>เลือกชมกรงนกหลากหลายรูปแบบ</p>
+    </div>
+    <div class="feature-card">
+      <div class="category-icon">🌸</div>
+      <h3>ชิ้นงานตกแต่ง</h3>
+      <p>ซี่ดอกและส่วนประกอบกรงนก</p>
+    </div>
+    <div class="feature-card">
+      <div class="category-icon">🛠️</div>
+      <h3>อะไหล่กรงนก</h3>
+      <p>ส่วนประกอบสำหรับกรงนก</p>
+    </div>
+    <div class="feature-card">
+      <div class="category-icon">✏️</div>
+      <h3>รับสั่งทำตามแบบ</h3>
+      <p>สอบถามและแจ้งรายละเอียดแบบที่ต้องการได้</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="order">
+  <h2 class="section-title">วิธีสั่งซื้อสินค้า</h2>
+  <p class="section-description">
+    ขั้นตอนง่าย ๆ ในการสั่งซื้อสินค้าจากบ้านกรงนก
+  </p>
+  <div class="order-steps">
+    <div class="step">
+      <strong>ขั้นตอนที่ 1 :</strong>
+      เลือกชมสินค้าผ่านหน้าเว็บไซต์
+    </div>
+    <div class="step">
+      <strong>ขั้นตอนที่ 2 :</strong>
+      ติดต่อร้านเพื่อสอบถามรายละเอียดสินค้า
+    </div>
+    <div class="step">
+      <strong>ขั้นตอนที่ 3 :</strong>
+      แจ้งรายการสินค้าหรือแบบที่ต้องการสั่งทำ
+    </div>
+    <div class="step">
+      <strong>ขั้นตอนที่ 4 :</strong>
+      ติดต่อร้านเพื่อยืนยันรายละเอียดและดำเนินการสั่งซื้อ
+    </div>
+  </div>
+</section>
+<section class="section contact" id="contact">
+  <h2 class="section-title">ติดต่อบ้านกรงนก</h2>
+  <p class="section-description">
+    สนใจสินค้า สอบถามรายละเอียด หรือสั่งทำตามแบบ
+    สามารถติดต่อร้านได้ตามช่องทางด้านล่าง
+  </p>
+  <div class="contact-links">
+    <a href="https://line.me/ti/p/aZASyIlg-H" target="_blank" rel="noopener">
+      ติดต่อทาง LINE
+    </a>
+    <a href="https://www.facebook.com/napawan.chaijinda.9?" target="_blank" rel="noopener">
+      ติดต่อทาง Facebook
+    </a>
+    <a href="tel:0889732402">
+      โทร 088-973-2402
+    </a>
+  </div>
+</section>
+  </main>
+  <footer>
+    🐦 บ้านกรงนก | Baan Krong Nok
+    <br>
+    จำหน่ายกรงนกสวยงามและส่วนประกอบกรงนก
+    <br>
+    © <span id="year"></span> All rights reserved.
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL =
+      'https://acfrebknwxuybroilgqu.supabase.co';
+    const SUPABASE_ANON_KEY =
+      'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+    // ตรวจสอบสมาชิกก่อนแสดงหน้าแรก
+    async function checkLogin() {
+      try {
+        const { data, error } =
+          await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (!data.session) {
+          window.location.replace('./index.html');
+          return;
+        }
+      } catch (error) {
+        console.error('ตรวจสอบสมาชิกไม่สำเร็จ:', error);
+        window.location.replace('./index.html');
+      }
+    }
+    // ออกจากระบบ
+    document.getElementById('logoutButton')
+      .addEventListener('click', async function () {
+        const confirmed = confirm('ต้องการออกจากระบบใช่หรือไม่?');
+        if (!confirmed) return;
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+          alert('ออกจากระบบไม่สำเร็จ: ' + error.message);
+          return;
+        }
+        window.location.replace('./index.html');
+      });
+    // ปีปัจจุบัน
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+    // ตรวจสอบเมื่อเปิดหน้า
+    checkLogin();
+    // ตรวจสอบเมื่อสถานะสมาชิกเปลี่ยน
+    supabaseClient.auth.onAuthStateChange(
+      function (event, session) {
+        if (event === 'SIGNED_OUT' || !session) {
+          window.location.replace('./index.html');
+        }
+      }
+    );
+  </script>
+</body>
+</html>
