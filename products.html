@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#39764A">
   <title>สินค้าทั้งหมด | บ้านกรงนก</title>
+  <link rel="icon" href="./Logo.JPG">
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -19,7 +21,7 @@
     }
     header {
       background: white;
-      padding: 20px;
+      padding: 16px 20px;
       text-align: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
@@ -36,6 +38,31 @@
     }
     header p {
       color: #39764A;
+    }
+    .member-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .member-nav a,
+    .logout-button {
+      display: inline-block;
+      border: 1px solid #39764A;
+      background: white;
+      color: #39764A;
+      padding: 7px 15px;
+      border-radius: 22px;
+      font-family: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .member-nav a:hover,
+    .logout-button:hover {
+      background: #EDF4E9;
     }
     .container {
       max-width: 1150px;
@@ -92,7 +119,6 @@
       line-height: 1.8;
       font-size: 14px;
     }
-    /* กล่องสั่งทำสินค้า */
     .custom-order-section {
       background: white;
       border: 1px solid #DCEBDD;
@@ -258,14 +284,18 @@
 </head>
 <body>
 <header>
-  <img src="Logo.JPG" alt="โลโก้บ้านกรงนก" class="logo">
+  <img src="./Logo.JPG" alt="โลโก้บ้านกรงนก" class="logo">
   <h1>บ้านกรงนก</h1>
   <p>Baan Krong Nok</p>
+  <div class="member-nav">
+    <a href="./home.html">← กลับหน้าแรก</a>
+    <a href="./account.html">บัญชีสมาชิก</a>
+    <button type="button" class="logout-button" id="logoutButton">
+      ออกจากระบบ
+    </button>
+  </div>
 </header>
-<main class="container">
-  <a href="./index.html" class="back-button">
-    ← กลับหน้าแรก
-  </a>
+<main class="container" id="storeContent" hidden>
   <section class="top-section">
     <h2>สินค้าทั้งหมด</h2>
     <p>
@@ -274,18 +304,18 @@
     </p>
   </section>
   <section class="category-list">
-<button class="category-button active" data-category="all">
-  สินค้าทั้งหมด
-</button>
-<button class="category-button" data-category="1">
-  กรงนกสวยงาม
-</button>
-<button class="category-button" data-category="2">
-  ซี่ดอกกรงนก
-</button>
-<button class="category-button" data-category="3">
-  ส่วนประกอบกรงนก
-</button>
+    <button class="category-button active" data-category="all">
+      สินค้าทั้งหมด
+    </button>
+    <button class="category-button" data-category="1">
+      กรงนกสวยงาม
+    </button>
+    <button class="category-button" data-category="2">
+      ซี่ดอกกรงนก
+    </button>
+    <button class="category-button" data-category="3">
+      ส่วนประกอบกรงนก
+    </button>
   </section>
   <div class="category-note" id="categoryNote" hidden>
     <strong>ส่วนประกอบกรงนก</strong><br>
@@ -293,51 +323,32 @@
     เช่น ขอบกรง วงกรง โครงกรง และชิ้นส่วนตกแต่งกรง
     ลูกค้าสามารถแจ้งขนาด จำนวน รูปแบบ และรายละเอียดเพิ่มเติมให้ทางร้านทราบได้
   </div>
-  <!-- ระบบเพิ่มสินค้าแบบสั่งทำ -->
   <section class="custom-order-section">
-<h3>＋ ต้องการสินค้าแบบอื่นที่ไม่มีในร้านใช่ไหม?</h3>
-<p>
-  ลูกค้าสามารถสร้างคำขอสั่งทำสินค้าใหม่ได้
-  โดยระบุรูปแบบ ขนาด จำนวน รายละเอียดที่ต้องการ
-  และแนบภาพตัวอย่างให้ร้านดูได้
-</p>
+    <h3>＋ ต้องการสินค้าแบบอื่นที่ไม่มีในร้านใช่ไหม?</h3>
+    <p>
+      ลูกค้าสามารถสร้างคำขอสั่งทำสินค้าใหม่ได้
+      โดยระบุรูปแบบ ขนาด จำนวน รายละเอียดที่ต้องการ
+      และแนบภาพตัวอย่างให้ร้านดูได้
+    </p>
 <div class="custom-category-list">
   <div class="custom-category-card">
     <h4>🐦 กรงนกสวยงาม</h4>
-    <p>
-      ระบุรูปทรง ขนาด ลวดลาย สี วัสดุ
-      และรูปแบบกรงนกที่ต้องการ
-    </p>
-    <a
-      href="./custom-order.html?category=1"
-      class="custom-order-button"
-    >
+    <p>ระบุรูปทรง ขนาด ลวดลาย สี วัสดุ และรูปแบบกรงนกที่ต้องการ</p>
+    <a href="./custom-order.html?category=1" class="custom-order-button">
       ＋ เพิ่มกรงนกแบบที่ต้องการ
     </a>
   </div>
   <div class="custom-category-card">
     <h4>🌸 ซี่ดอกกรงนก</h4>
-    <p>
-      ระบุรูปแบบซี่ดอก ลวดลาย
-      ขนาด ความยาว และจำนวนที่ต้องการ
-    </p>
-    <a
-      href="./custom-order.html?category=2"
-      class="custom-order-button"
-    >
+    <p>ระบุรูปแบบซี่ดอก ลวดลาย ขนาด ความยาว และจำนวนที่ต้องการ</p>
+    <a href="./custom-order.html?category=2" class="custom-order-button">
       ＋ เพิ่มซี่ดอกแบบที่ต้องการ
     </a>
   </div>
   <div class="custom-category-card">
     <h4>🔧 ส่วนประกอบกรงนก</h4>
-    <p>
-      ระบุชนิดชิ้นส่วน เช่น ขอบกรง วงกรง
-      โครงกรง ขนาด และจำนวน
-    </p>
-    <a
-      href="./custom-order.html?category=3"
-      class="custom-order-button"
-    >
+    <p>ระบุชนิดชิ้นส่วน เช่น ขอบกรง วงกรง โครงกรง ขนาด และจำนวน</p>
+    <a href="./custom-order.html?category=3" class="custom-order-button">
       ＋ เพิ่มส่วนประกอบที่ต้องการ
     </a>
   </div>
@@ -347,6 +358,9 @@
     <div class="message">กำลังโหลดสินค้า...</div>
   </section>
 </main>
+<div id="checkingMessage" class="message">
+  กำลังตรวจสอบสถานะสมาชิก...
+</div>
 <footer>
   บ้านกรงนก | Baan Krong Nok
 </footer>
@@ -355,26 +369,49 @@
     'https://acfrebknwxuybroilgqu.supabase.co';
   const SUPABASE_KEY =
     'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
   const productGrid = document.getElementById('productGrid');
   const categoryNote = document.getElementById('categoryNote');
+  const storeContent = document.getElementById('storeContent');
+  const checkingMessage = document.getElementById('checkingMessage');
   const categoryButtons =
     document.querySelectorAll('.category-button');
-  let db = null;
   let allProducts = [];
   let selectedCategory = 'all';
+  let pageReady = false;
+  // ตรวจสอบสมาชิกก่อนเปิดหน้าสินค้า
+  async function checkLogin() {
+    const { data, error } = await db.auth.getSession();
+    if (error || !data.session) {
+      window.location.replace('./index.html');
+      return false;
+    }
+    storeContent.hidden = false;
+    checkingMessage.hidden = true;
+    pageReady = true;
+    await loadProducts();
+    return true;
+  }
+  // ออกจากระบบ
+  document.getElementById('logoutButton')
+    .addEventListener('click', async function () {
+      if (!confirm('ต้องการออกจากระบบใช่หรือไม่?')) return;
+      const { error } = await db.auth.signOut();
+      if (error) {
+        alert('ออกจากระบบไม่สำเร็จ: ' + error.message);
+        return;
+      }
+      window.location.replace('./index.html');
+    });
+  // โหลดสินค้า
   async function loadProducts() {
+    if (!pageReady) return;
     productGrid.innerHTML =
       '<div class="message">กำลังโหลดสินค้า...</div>';
     try {
-      if (!window.supabase) {
-        throw new Error('ไม่สามารถโหลด Supabase Library ได้');
-      }
-      if (!db) {
-        db = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_KEY
-        );
-      }
       const { data, error } = await db
         .from('products')
         .select(`
@@ -391,9 +428,7 @@
         .eq('is_active', true)
         .in('category_id', [1, 2, 3])
         .order('id', { ascending: true });
-      if (error) {
-        throw error;
-      }
+      if (error) throw error;
       allProducts = data || [];
       showProducts();
     } catch (error) {
@@ -405,17 +440,17 @@
           <p class="error-detail">
             ${escapeHTML(error.message || String(error))}
           </p>
-          <button
-            onclick="loadProducts()"
-            class="category-button"
-            style="margin-top:15px"
-          >
+          <button type="button" id="retryButton"
+            class="category-button" style="margin-top:15px">
             ลองโหลดอีกครั้ง
           </button>
         </div>
       `;
+      document.getElementById('retryButton')
+        ?.addEventListener('click', loadProducts);
     }
   }
+  // แสดงสินค้า
   function showProducts() {
     let products = allProducts;
     if (selectedCategory !== 'all') {
@@ -426,9 +461,7 @@
     categoryNote.hidden = selectedCategory !== '3';
     if (products.length === 0) {
       productGrid.innerHTML = `
-        <div class="message">
-          ยังไม่มีสินค้าในหมวดหมู่นี้
-        </div>
+        <div class="message">ยังไม่มีสินค้าในหมวดหมู่นี้</div>
       `;
       return;
     }
@@ -470,9 +503,7 @@
               )}
             </p>
             <p class="price">${price}</p>
-            <span class="preorder">
-              ${fulfillmentText}
-            </span>
+            <span class="preorder">${fulfillmentText}</span>
             ${production}
             <a
               href="./product-detail.html?id=${encodeURIComponent(product.id)}"
@@ -485,6 +516,7 @@
       `;
     }).join('');
   }
+  // ป้องกันการแสดง HTML ที่ไม่ปลอดภัย
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
       '&': '&amp;',
@@ -494,6 +526,7 @@
       "'": '&#039;'
     })[char]);
   }
+  // เลือกหมวดหมู่สินค้า
   categoryButtons.forEach(button => {
     button.addEventListener('click', () => {
       categoryButtons.forEach(item =>
@@ -504,7 +537,14 @@
       showProducts();
     });
   });
-  loadProducts();
+  // ตรวจสอบสถานะสมาชิกก่อนทำงานอื่น
+  checkLogin();
+  // เมื่อสมาชิกออกจากระบบหรือเซสชันหมดอายุ
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT' || !session) {
+      window.location.replace('./index.html');
+    }
+  });
 </script>
 </body>
 </html>
