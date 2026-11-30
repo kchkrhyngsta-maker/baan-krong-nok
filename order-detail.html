@@ -57,7 +57,8 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    nav a, nav button {
+    nav a,
+    nav button {
       font-family: inherit;
       text-decoration: none;
       border: none;
@@ -224,7 +225,8 @@
       nav {
         width: 100%;
       }
-      nav a, nav button {
+      nav a,
+      nav button {
         flex: 1;
         text-align: center;
       }
@@ -396,6 +398,43 @@
         ? '-'
         : String(value);
   }
+  function formatAddress(value) {
+    if (!value) return 'ไม่มีข้อมูลที่อยู่';
+    let address = value;
+    // รองรับกรณีข้อมูลที่อยู่ถูกเก็บเป็น JSON string
+    if (typeof address === 'string') {
+      try {
+        address = JSON.parse(address);
+      } catch {
+        return address;
+      }
+    }
+    // รองรับกรณีข้อมูลที่อยู่เป็นข้อความธรรมดา
+    if (typeof address !== 'object' || Array.isArray(address)) {
+      return String(address);
+    }
+    const parts = [
+      address.address,
+      address.subdistrict || address[' subdistrict'],
+      address.district,
+      address.province,
+      address.postcode
+    ];
+    const cleaned = parts
+      .filter(value => value !== null && value !== undefined)
+      .map(value => String(value).trim())
+      .filter(value => value !== '');
+    if (cleaned.length === 0) {
+      return 'ไม่มีข้อมูลที่อยู่';
+    }
+    return [
+      cleaned[0],
+      cleaned[1] ? 'ตำบล' + cleaned[1] : '',
+      cleaned[2] ? 'อำเภอ' + cleaned[2] : '',
+      cleaned[3] ? 'จังหวัด' + cleaned[3] : '',
+      cleaned[4]
+    ].filter(Boolean).join(' ');
+  }
   function statusLabel(status) {
     const labels = {
       pending: 'รอตรวจสอบคำสั่งซื้อ',
@@ -449,14 +488,13 @@
       productList.appendChild(row);
     });
   }
-  async function loadOrder(user) {
+  async function loadOrder() {
     const params = new URLSearchParams(window.location.search);
     const orderId = params.get('order_id');
     if (!orderId) {
       showError('ไม่พบรหัสคำสั่งซื้อ กรุณาเปิดรายละเอียดจากหน้าบัญชีของฉัน');
       return;
     }
-    // ดึงคำสั่งซื้อ โดย RLS จะจำกัดให้เห็นเฉพาะรายการของสมาชิก
     const { data: order, error: orderError } = await supabaseClient
       .from('orders')
       .select(`
@@ -491,8 +529,6 @@
       showError('ไม่พบคำสั่งซื้อ หรือคุณไม่มีสิทธิ์ดูคำสั่งซื้อนี้');
       return;
     }
-    // ดึงรายการสินค้าของคำสั่งซื้อนี้
-    // RLS ของ order_items จะตรวจสอบเจ้าของคำสั่งซื้ออีกชั้นหนึ่ง
     const { data: items, error: itemsError } = await supabaseClient
       .from('order_items')
       .select(`
@@ -522,7 +558,8 @@
     setText('customerName', order.customer_name);
     setText('customerPhone', order.phone);
     setText('customerEmail', order.email);
-    setText('shippingAddress', order.shipping_address);
+    // แก้ไขการแสดงที่อยู่จาก JSON Object
+    setText('shippingAddress', formatAddress(order.shipping_address));
     setText('customerNote', order.customer_note);
     setText('shippingCompany', order.shipping_company);
     setText('trackingNumber', order.tracking_number);
@@ -541,7 +578,7 @@
       return;
     }
     document.body.classList.remove('auth-checking');
-    await loadOrder(data.session.user);
+    await loadOrder();
   }
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     const { error } = await supabaseClient.auth.signOut();
