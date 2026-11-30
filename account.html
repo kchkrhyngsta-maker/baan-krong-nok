@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บัญชีของฉัน | บ้านกรงนก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Kanit', sans-serif;
+      background: #f4f8f3;
+      color: #294c35;
+    }
+    header {
+      background: white;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 2px 8px #00000010;
+    }
+    header h1 { margin: 0; font-size: 23px; }
+    header p { margin: 3px 0 0; color: #78917d; }
+    .container {
+      max-width: 480px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px #0000000c;
+    }
+    h2 { margin-top: 0; text-align: center; }
+    label { display: block; margin: 13px 0 5px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d5e1d6;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 9px;
+      background: #39784b;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #e8f1e9;
+      color: #39784b;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .switch {
+      text-align: center;
+      margin-top: 17px;
+      font-size: 14px;
+    }
+    .switch a { color: #39784b; cursor: pointer; }
+    .message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+      font-size: 14px;
+    }
+    .success { display: block; background: #e8f6e9; color: #28633a; }
+    .error { display: block; background: #fff0ed; color: #a33b2b; }
+    #accountPanel { display: none; }
+    .profile-box {
+      background: #f4f8f3;
+      border-radius: 10px;
+      padding: 15px;
+      line-height: 2;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin: 20px;
+      color: #39784b;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐦 บ้านกรงนก</h1>
+    <p>Baan Krong Nok</p>
+  </header>
+  <main class="container">
+    <section class="card" id="authPanel">
+      <h2 id="formTitle">เข้าสู่ระบบสมาชิก</h2>
+  <form id="authForm">
+    <div id="nameField" style="display:none">
+      <label for="fullName">ชื่อ–นามสกุล</label>
+      <input id="fullName" type="text" autocomplete="name">
+    </div>
+    <div id="phoneField" style="display:none">
+      <label for="phone">เบอร์โทรศัพท์</label>
+      <input id="phone" type="tel" autocomplete="tel">
+    </div>
+    <label for="email">อีเมล</label>
+    <input id="email" type="email" required autocomplete="email">
+    <label for="password">รหัสผ่าน</label>
+    <input id="password" type="password" required minlength="6" autocomplete="current-password">
+    <button type="submit" id="submitButton">เข้าสู่ระบบ</button>
+  </form>
+  <div class="switch">
+    <span id="switchText">ยังไม่มีบัญชีสมาชิก?</span>
+    <a id="switchMode">สมัครสมาชิก</a>
+  </div>
+  <div id="message" class="message" role="status"></div>
+</section>
+<section class="card" id="accountPanel">
+  <h2>บัญชีของฉัน 💚</h2>
+  <div class="profile-box">
+    <div><strong>ชื่อ:</strong> <span id="showName">-</span></div>
+    <div><strong>เบอร์โทรศัพท์:</strong> <span id="showPhone">-</span></div>
+    <div><strong>อีเมล:</strong> <span id="showEmail">-</span></div>
+  </div>
+  <p style="text-align:center;color:#78917d">
+    ยินดีต้อนรับสู่สมาชิกบ้านกรงนก
+  </p>
+  <button type="button" onclick="location.href='index.html'">
+    กลับไปเลือกซื้อสินค้า
+  </button>
+  <button type="button" class="secondary" id="logoutButton">
+    ออกจากระบบ
+  </button>
+  <div id="accountMessage" class="message" role="status"></div>
+</section>
+  </main>
+
+← กลับหน้าแรก
+
+  <script>
+    const SUPABASE_URL = 'https://acfrebknwxuybroilgqu.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+    let isRegister = false;
+    const authPanel = document.getElementById('authPanel');
+    const accountPanel = document.getElementById('accountPanel');
+    const message = document.getElementById('message');
+    function showMessage(text, type = 'success') {
+      message.textContent = text;
+      message.className = 'message ' + type;
+    }
+    function showAccountMessage(text, type = 'success') {
+      const box = document.getElementById('accountMessage');
+      box.textContent = text;
+      box.className = 'message ' + type;
+    }
+    function setMode(register) {
+      isRegister = register;
+      document.getElementById('formTitle').textContent =
+        register ? 'สมัครสมาชิก' : 'เข้าสู่ระบบสมาชิก';
+      document.getElementById('nameField').style.display =
+        register ? 'block' : 'none';
+      document.getElementById('phoneField').style.display =
+        register ? 'block' : 'none';
+      document.getElementById('fullName').required = register;
+      document.getElementById('submitButton').textContent =
+        register ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+      document.getElementById('switchText').textContent =
+        register ? 'มีบัญชีสมาชิกอยู่แล้ว?' : 'ยังไม่มีบัญชีสมาชิก?';
+      document.getElementById('switchMode').textContent =
+        register ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
+      document.getElementById('password').autocomplete =
+        register ? 'new-password' : 'current-password';
+      message.className = 'message';
+    }
+    document.getElementById('switchMode').addEventListener('click', () => {
+      setMode(!isRegister);
+    });
+    async function loadCustomerProfile(user) {
+      const { data: customer, error } = await supabaseClient
+        .from('customers')
+        .select('id, full_name, phone, email')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (error) throw error;
+      if (!customer) {
+        const fullName = user.user_metadata?.full_name || '';
+        const phone = user.user_metadata?.phone || '';
+        const { data: newCustomer, error: insertError } =
+          await supabaseClient
+            .from('customers')
+            .insert([{
+              user_id: user.id,
+              full_name: fullName,
+              phone: phone,
+              email: user.email
+            }])
+            .select('id, full_name, phone, email')
+            .single();
+        if (insertError) throw insertError;
+        return newCustomer;
+      }
+      return customer;
+    }
+    async function showLoggedInAccount(user) {
+      try {
+        const customer = await loadCustomerProfile(user);
+        document.getElementById('showName').textContent =
+          customer.full_name || '-';
+        document.getElementById('showPhone').textContent =
+          customer.phone || '-';
+        document.getElementById('showEmail').textContent =
+          customer.email || user.email || '-';
+        authPanel.style.display = 'none';
+        accountPanel.style.display = 'block';
+      } catch (error) {
+        authPanel.style.display = 'block';
+        accountPanel.style.display = 'none';
+        showMessage(
+          'เข้าสู่ระบบแล้ว แต่โหลดข้อมูลสมาชิกไม่สำเร็จ: ' + error.message,
+          'error'
+        );
+      }
+    }
+    document.getElementById('authForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('submitButton');
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      button.disabled = true;
+      button.textContent = 'กำลังดำเนินการ...';
+      try {
+        if (isRegister) {
+          const fullName = document.getElementById('fullName').value.trim();
+          const phone = document.getElementById('phone').value.trim();
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: fullName,
+                phone: phone
+              },
+              emailRedirectTo: location.href.split('?')[0]
+            }
+          });
+          if (error) throw error;
+          if (data.session && data.user) {
+            await showLoggedInAccount(data.user);
+          } else {
+            showMessage(
+              'สมัครสมาชิกแล้วค่ะ กรุณาตรวจสอบอีเมลและกดยืนยัน จากนั้นกลับมาเข้าสู่ระบบ',
+              'success'
+            );
+          }
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+          if (error) throw error;
+          await showLoggedInAccount(data.user);
+        }
+      } catch (error) {
+        showMessage(error.message, 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = isRegister ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+      }
+    });
+    document.getElementById('logoutButton').addEventListener('click', async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        showAccountMessage(error.message, 'error');
+        return;
+      }
+      accountPanel.style.display = 'none';
+      authPanel.style.display = 'block';
+      document.getElementById('authForm').reset();
+      setMode(false);
+      showMessage('ออกจากระบบเรียบร้อยแล้วค่ะ', 'success');
+    });
+    async function checkSession() {
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) {
+        showMessage(error.message, 'error');
+        return;
+      }
+      if (data.session?.user) {
+        await showLoggedInAccount(data.session.user);
+      }
+    }
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session?.user) {
+        showLoggedInAccount(session.user);
+      }
+    });
+    setMode(false);
+    checkSession();
+  </script>
+</body>
+</html>
