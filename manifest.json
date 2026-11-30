@@ -1,11 +1,12 @@
 {
+  "id": "./",
   "name": "บ้านกรงนก | Baan Krong Nok",
   "short_name": "บ้านกรงนก",
-  "description": "ร้านจำหน่ายกรงนกสวยงามและอุปกรณ์กรงนก",
+  "description": "ร้านจำหน่ายกรงนกสวยงาม ซี่ดอกกรงนก อะไหล่ และรับสั่งทำตามแบบ",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f8f4",
-  "theme_color": "#397849",
+  "background_color": "#FAFCF7",
+  "theme_color": "#39764A",
   "lang": "th"
 }
