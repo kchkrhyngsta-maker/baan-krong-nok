@@ -4,21 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>สั่งทำสินค้าตามแบบ | บ้านกรงนก</title>
-
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
     * {
       box-sizing: border-box;
     }
-
     body {
       margin: 0;
       font-family: 'Kanit', sans-serif;
       background: #f4f8f3;
       color: #263b2b;
     }
-
+    body.auth-checking {
+      visibility: hidden;
+    }
     header {
       background: #246b3b;
       color: white;
@@ -29,12 +28,10 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     header a {
       color: white;
       text-decoration: none;
     }
-
     .container {
       max-width: 760px;
       margin: 30px auto;
@@ -43,23 +40,19 @@
       border-radius: 16px;
       box-shadow: 0 4px 18px #0000000d;
     }
-
     h1 {
       color: #246b3b;
       margin-top: 0;
     }
-
     .intro {
       color: #637366;
       line-height: 1.7;
     }
-
     label {
       display: block;
       margin: 17px 0 7px;
       font-weight: 500;
     }
-
     input, select, textarea {
       width: 100%;
       padding: 12px;
@@ -68,29 +61,24 @@
       font: inherit;
       background: white;
     }
-
     input:focus, select:focus, textarea:focus {
       outline: 2px solid #9ac9a5;
       border-color: #287b42;
     }
-
     textarea {
       min-height: 105px;
       resize: vertical;
     }
-
     .hint {
       font-size: 13px;
       color: #758276;
     }
-
     .preview {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 12px;
     }
-
     .preview img {
       width: 95px;
       height: 95px;
@@ -98,7 +86,6 @@
       border-radius: 9px;
       border: 1px solid #ddd;
     }
-
     button {
       width: 100%;
       margin-top: 24px;
@@ -111,12 +98,10 @@
       font-size: 17px;
       cursor: pointer;
     }
-
     button:disabled {
       opacity: .6;
       cursor: wait;
     }
-
     .message {
       display: none;
       padding: 15px;
@@ -125,25 +110,21 @@
       line-height: 1.7;
       overflow-wrap: anywhere;
     }
-
     .success {
       display: block;
       background: #e6f6e9;
       color: #216b35;
     }
-
     .error {
       display: block;
       background: #fff0f0;
       color: #a32929;
     }
-
     footer {
       text-align: center;
       padding: 25px;
       color: #718071;
     }
-
     @media (max-width: 600px) {
       .container {
         margin: 15px;
@@ -152,317 +133,278 @@
     }
   </style>
 </head>
-
-<body>
-
+<body class="auth-checking">
 <header>
   <strong>🐦 บ้านกรงนก | Baan Krong Nok</strong>
   <a href="./products.html">← กลับหน้าสินค้า</a>
 </header>
-
 <main class="container">
-
   <h1>แบบฟอร์มสั่งทำสินค้าตามแบบ</h1>
-
   <p class="intro">
     บ้านกรงนกรับสั่งทำกรงนกสวยงาม ซี่ดอกกรงนก
     และส่วนประกอบกรงนกตามความต้องการของลูกค้า
     สามารถแจ้งรายละเอียดและแนบรูปภาพตัวอย่างได้
     ทางร้านจะติดต่อกลับเพื่อสอบถามรายละเอียดและแจ้งราคา
   </p>
-
   <form id="customOrderForm">
-
-    <label for="productType">ประเภทสินค้าที่ต้องการสั่งทำ *</label>
-    <select id="productType" required>
-      <option value="">-- เลือกประเภทสินค้า --</option>
-      <option value="กรงนกสวยงาม">กรงนกสวยงามทำมือ</option>
-      <option value="ซี่ดอกกรงนก">ซี่ดอกกรงนก</option>
-      <option value="ส่วนประกอบกรงนก">ส่วนประกอบกรงนก</option>
-    </select>
-
-    <label for="customerName">ชื่อผู้สั่งทำ *</label>
-    <input
-      id="customerName"
-      type="text"
-      required
-      maxlength="150"
-      placeholder="กรอกชื่อ-นามสกุล"
-    >
-
-    <label for="phone">เบอร์โทรศัพท์ *</label>
-    <input
-      id="phone"
-      type="tel"
-      required
-      maxlength="30"
-      placeholder="กรอกเบอร์โทรศัพท์"
-    >
-
-    <label for="email">อีเมล</label>
-    <input
-      id="email"
-      type="email"
-      maxlength="150"
-      placeholder="กรอกอีเมล (ถ้ามี)"
-    >
-
-    <label for="contactChannel">ช่องทางที่สะดวกให้ติดต่อกลับ</label>
-    <select id="contactChannel">
-      <option value="">-- เลือกช่องทาง --</option>
-      <option value="โทรศัพท์">โทรศัพท์</option>
-      <option value="LINE">LINE</option>
-      <option value="Facebook">Facebook</option>
-    </select>
-
-    <label for="dimensions">ขนาดที่ต้องการ</label>
-    <input
-      id="dimensions"
-      type="text"
-      maxlength="200"
-      placeholder="เช่น สูง 50 ซม. กว้าง 30 ซม."
-    >
-
-    <label for="shape">รูปทรงหรือรูปแบบ</label>
-    <input
-      id="shape"
-      type="text"
-      maxlength="200"
-      placeholder="เช่น ทรงกลม ทรงเหลี่ยม หรือรูปแบบอื่น"
-    >
-
-    <label for="pattern">ลวดลายที่ต้องการ</label>
-    <input
-      id="pattern"
-      type="text"
-      maxlength="200"
-      placeholder="ระบุลวดลายที่ต้องการ"
-    >
-
-    <label for="quantity">จำนวนที่ต้องการ *</label>
-    <input
-      id="quantity"
-      type="number"
-      min="1"
-      max="100"
-      value="1"
-      required
-    >
-
-    <label for="description">รายละเอียดเพิ่มเติม</label>
-    <textarea
-      id="description"
-      maxlength="3000"
-      placeholder="แจ้งรายละเอียดงานสั่งทำ สี วัสดุ หรือสิ่งที่ต้องการเพิ่มเติม"
-    ></textarea>
-
-    <label for="referenceImages">แนบรูปภาพตัวอย่าง</label>
-
-    <input
-      id="referenceImages"
-      type="file"
-      accept="image/jpeg,image/png,image/webp"
-      multiple
-    >
-
-    <p class="hint">
-      รองรับ JPG, PNG และ WEBP สูงสุด 5 รูป
-      รูปละไม่เกิน 5 MB
-    </p>
-
-    <div class="preview" id="imagePreview"></div>
-
-    <button type="submit" id="submitButton">
-      ส่งคำขอสั่งทำ
-    </button>
-
-    <div
-      id="message"
-      class="message"
-      role="status"
-      aria-live="polite"
-    ></div>
-
+<label for="productType">ประเภทสินค้าที่ต้องการสั่งทำ *</label>
+<select id="productType" required>
+  <option value="">-- เลือกประเภทสินค้า --</option>
+  <option value="กรงนกสวยงาม">กรงนกสวยงามทำมือ</option>
+  <option value="ซี่ดอกกรงนก">ซี่ดอกกรงนก</option>
+  <option value="ส่วนประกอบกรงนก">ส่วนประกอบกรงนก</option>
+</select>
+<label for="customerName">ชื่อผู้สั่งทำ *</label>
+<input
+  id="customerName"
+  type="text"
+  required
+  maxlength="150"
+  placeholder="กรอกชื่อ-นามสกุล"
+>
+<label for="phone">เบอร์โทรศัพท์ *</label>
+<input
+  id="phone"
+  type="tel"
+  required
+  maxlength="30"
+  placeholder="กรอกเบอร์โทรศัพท์"
+>
+<label for="email">อีเมล</label>
+<input
+  id="email"
+  type="email"
+  maxlength="150"
+  placeholder="กรอกอีเมล (ถ้ามี)"
+>
+<label for="contactChannel">ช่องทางที่สะดวกให้ติดต่อกลับ</label>
+<select id="contactChannel">
+  <option value="">-- เลือกช่องทาง --</option>
+  <option value="โทรศัพท์">โทรศัพท์</option>
+  <option value="LINE">LINE</option>
+  <option value="Facebook">Facebook</option>
+</select>
+<label for="dimensions">ขนาดที่ต้องการ</label>
+<input
+  id="dimensions"
+  type="text"
+  maxlength="200"
+  placeholder="เช่น สูง 50 ซม. กว้าง 30 ซม."
+>
+<label for="shape">รูปทรงหรือรูปแบบ</label>
+<input
+  id="shape"
+  type="text"
+  maxlength="200"
+  placeholder="เช่น ทรงกลม ทรงเหลี่ยม หรือรูปแบบอื่น"
+>
+<label for="pattern">ลวดลายที่ต้องการ</label>
+<input
+  id="pattern"
+  type="text"
+  maxlength="200"
+  placeholder="ระบุลวดลายที่ต้องการ"
+>
+<label for="quantity">จำนวนที่ต้องการ *</label>
+<input
+  id="quantity"
+  type="number"
+  min="1"
+  max="100"
+  value="1"
+  required
+>
+<label for="description">รายละเอียดเพิ่มเติม</label>
+<textarea
+  id="description"
+  maxlength="3000"
+  placeholder="แจ้งรายละเอียดงานสั่งทำ สี วัสดุ หรือสิ่งที่ต้องการเพิ่มเติม"
+></textarea>
+<label for="referenceImages">แนบรูปภาพตัวอย่าง</label>
+<input
+  id="referenceImages"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+  multiple
+>
+<p class="hint">
+  รองรับ JPG, PNG และ WEBP สูงสุด 5 รูป
+  รูปละไม่เกิน 5 MB
+</p>
+<div class="preview" id="imagePreview"></div>
+<button type="submit" id="submitButton">
+  ส่งคำขอสั่งทำ
+</button>
+<div
+  id="message"
+  class="message"
+  role="status"
+  aria-live="polite"
+></div>
   </form>
-
 </main>
-
 <footer>
   บ้านกรงนก | Baan Krong Nok
 </footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
   // =========================
   // SUPABASE CONFIGURATION
   // =========================
-
   const SUPABASE_URL =
     'https://acfrebknwxuybroilgqu.supabase.co';
-
   const SUPABASE_KEY =
     'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
-
   const STORAGE_BUCKET = 'custom-order-images 1';
-
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
   );
-
+  // =========================
+  // AUTHENTICATION GUARD
+  // =========================
+  let currentUser = null;
+  let authReady = false;
+  function redirectToLogin() {
+    window.location.replace('./index.html');
+  }
+  async function checkLogin() {
+    try {
+      const { data, error } =
+        await supabaseClient.auth.getSession();
+      if (error || !data.session) {
+        redirectToLogin();
+        return false;
+      }
+      currentUser = data.session.user;
+      authReady = true;
+      document.body.classList.remove('auth-checking');
+      return true;
+    } catch (error) {
+      console.error('ตรวจสอบสมาชิกไม่สำเร็จ:', error);
+      redirectToLogin();
+      return false;
+    }
+  }
+  // ตรวจสอบเมื่อมีการเปลี่ยนแปลงสถานะสมาชิก
+  supabaseClient.auth.onAuthStateChange(
+    (event, session) => {
+      if (event === 'SIGNED_OUT' || !session) {
+        redirectToLogin();
+        return;
+      }
+      currentUser = session.user;
+    }
+  );
   // =========================
   // ELEMENTS
   // =========================
-
   const form = document.getElementById('customOrderForm');
-
   const imageInput =
     document.getElementById('referenceImages');
-
   const preview =
     document.getElementById('imagePreview');
-
   const message =
     document.getElementById('message');
-
   const submitButton =
     document.getElementById('submitButton');
-
   let previewUrls = [];
-
   const allowedTypes = [
     'image/jpeg',
     'image/png',
     'image/webp'
   ];
-
   // =========================
   // CATEGORY FROM URL
   // =========================
-
   const params = new URLSearchParams(
     window.location.search
   );
-
   const category = params.get('category');
-
   const categoryMap = {
     '1': 'กรงนกสวยงาม',
     '2': 'ซี่ดอกกรงนก',
     '3': 'ส่วนประกอบกรงนก'
   };
-
   if (categoryMap[category]) {
     document.getElementById('productType').value =
       categoryMap[category];
   }
-
   // =========================
   // MESSAGE
   // =========================
-
   function showMessage(text, type) {
     message.textContent = text;
     message.className = 'message ' + type;
   }
-
   // =========================
   // CLEAR PREVIEW
   // =========================
-
   function clearPreview() {
     previewUrls.forEach(url => {
       URL.revokeObjectURL(url);
     });
-
     previewUrls = [];
     preview.innerHTML = '';
   }
-
   // =========================
   // VALIDATE IMAGES
   // =========================
-
   function validateImages(files) {
-
     if (files.length > 5) {
       return 'แนบรูปภาพได้ไม่เกิน 5 รูป';
     }
-
     for (const file of files) {
-
       if (!allowedTypes.includes(file.type)) {
         return 'กรุณาเลือกไฟล์ JPG, PNG หรือ WEBP เท่านั้น';
       }
-
       if (file.size > 5 * 1024 * 1024) {
         return 'รูปภาพแต่ละรูปต้องมีขนาดไม่เกิน 5 MB';
       }
     }
-
     return null;
   }
-
   // =========================
   // IMAGE PREVIEW
   // =========================
-
   imageInput.addEventListener('change', () => {
-
     clearPreview();
-
     const files = Array.from(imageInput.files || []);
-
     const validationError = validateImages(files);
-
     if (validationError) {
       alert(validationError);
       imageInput.value = '';
       return;
     }
-
     files.forEach(file => {
-
       const imageUrl = URL.createObjectURL(file);
-
       previewUrls.push(imageUrl);
-
       const img = document.createElement('img');
-
       img.src = imageUrl;
       img.alt = 'ภาพตัวอย่างที่เลือก';
-
       preview.appendChild(img);
     });
-
   });
-
   // =========================
   // FORM SUBMIT
   // =========================
-
   form.addEventListener('submit', async (event) => {
-
     event.preventDefault();
-
+    if (!authReady || !currentUser) {
+      redirectToLogin();
+      return;
+    }
     if (submitButton.disabled) return;
-
     const customerName =
       document.getElementById('customerName').value.trim();
-
     const phone =
       document.getElementById('phone').value.trim();
-
     const productType =
       document.getElementById('productType').value;
-
     const quantity =
       Number(document.getElementById('quantity').value);
-
     const files =
       Array.from(imageInput.files || []);
-
     if (!customerName || !phone || !productType) {
       showMessage(
         'กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน',
@@ -470,7 +412,6 @@
       );
       return;
     }
-
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
       showMessage(
         'จำนวนสินค้าต้องอยู่ระหว่าง 1 ถึง 100',
@@ -478,42 +419,37 @@
       );
       return;
     }
-
     const validationError = validateImages(files);
-
     if (validationError) {
       showMessage(validationError, 'error');
       return;
     }
-
     submitButton.disabled = true;
     submitButton.textContent = 'กำลังส่งคำขอ...';
-
     message.className = 'message';
     message.textContent = '';
-
     const uploadedPaths = [];
-
     try {
-
+      // ตรวจสอบ Session อีกครั้งก่อนส่งข้อมูล
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+      if (sessionError || !sessionData.session) {
+        redirectToLogin();
+        return;
+      }
+      currentUser = sessionData.session.user;
       // =========================
       // UPLOAD IMAGES
       // =========================
-
       const uploadFolder =
         'references/' + crypto.randomUUID();
-
       for (const file of files) {
-
         const extension =
           file.name.split('.').pop().toLowerCase();
-
         const uniqueName =
           crypto.randomUUID() + '.' + extension;
-
         const filePath =
           uploadFolder + '/' + uniqueName;
-
         const { error: uploadError } =
           await supabaseClient.storage
             .from(STORAGE_BUCKET)
@@ -522,69 +458,50 @@
               upsert: false,
               contentType: file.type
             });
-
         if (uploadError) {
           throw uploadError;
         }
-
         uploadedPaths.push(filePath);
       }
-
       // =========================
       // SUBMIT REQUEST
       // =========================
-
       const { data, error } =
         await supabaseClient.rpc(
           'submit_custom_order',
           {
             p_customer_name: customerName,
-
             p_phone: phone,
-
             p_product_type: productType,
-
             p_email:
               document.getElementById('email').value.trim() || null,
-
             p_contact_channel:
               document.getElementById('contactChannel').value || null,
-
             p_dimensions:
               document.getElementById('dimensions').value.trim() || null,
-
             p_shape:
               document.getElementById('shape').value.trim() || null,
-
             p_pattern:
               document.getElementById('pattern').value.trim() || null,
-
             p_quantity: quantity,
-
             p_description:
               document.getElementById('description').value.trim() || null,
-
             p_image_paths: uploadedPaths
           }
         );
-
       if (error) {
         throw error;
       }
-
       const result =
         Array.isArray(data) ? data[0] : data;
-
       if (!result || !result.request_number) {
         throw new Error(
           'ไม่พบหมายเลขคำขอ กรุณาตรวจสอบข้อมูลในระบบ'
         );
       }
-
       // =========================
       // SUCCESS
       // =========================
-
       showMessage(
         'ส่งคำขอสั่งทำสำเร็จแล้วค่ะ 🎉 ' +
         'หมายเลขคำขอของคุณคือ ' +
@@ -593,38 +510,24 @@
         'ทางร้านจะติดต่อกลับเพื่อแจ้งรายละเอียดและราคา',
         'success'
       );
-
       form.reset();
-
       clearPreview();
-
     } catch (error) {
-
       console.error('Custom order error:', error);
-
-      /*
-        ไม่ลบไฟล์อัตโนมัติเมื่อ RPC เกิดข้อผิดพลาด
-        เพราะบางกรณีคำขออาจถูกบันทึกสำเร็จแล้ว
-        แต่การตอบกลับจากเซิร์ฟเวอร์ขัดข้อง
-        ควรตรวจสอบข้อมูลใน Supabase ก่อนลบไฟล์
-      */
-
       showMessage(
         'ส่งคำขอไม่สำเร็จ: ' +
         (error.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่'),
         'error'
       );
-
     } finally {
-
       submitButton.disabled = false;
       submitButton.textContent = 'ส่งคำขอสั่งทำ';
-
     }
-
   });
-
+  // =========================
+  // START PAGE
+  // =========================
+  checkLogin();
 </script>
-
 </body>
 </html>
