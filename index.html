@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>บ้านกรงนก | Baan Krong Nok</title>
-  <meta name="description" content="บ้านกรงนก จำหน่ายกรงนกสวยงาม ซี่ดอกกรงนก อะไหล่กรง และรับสั่งทำกรงนกตามแบบ">
+  <meta name="description" content="บ้านกรงนก จำหน่ายกรงนกสวยงาม ซี่ดอกกรงนก อะไหล่กรง และรับสั่งทำตามแบบ">
   <meta name="theme-color" content="#39764A">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="Logo.JPG">
@@ -341,6 +341,7 @@
     </a>
     <nav aria-label="เมนูหลัก">
       <a href="#home">หน้าแรก</a>
+      <a href="products.html">เข้าชมสินค้า</a>
       <a href="#about">เกี่ยวกับร้าน</a>
       <a href="#order">วิธีสั่งซื้อ</a>
       <a href="#faq">คำถามที่พบบ่อย</a>
@@ -356,8 +357,8 @@
           บ้านกรงนก จำหน่ายกรงนกสวยงาม ซี่ดอกกรงนก
           อะไหล่และส่วนประกอบกรง พร้อมรับสั่งทำตามแบบที่ลูกค้าต้องการ
         </p>
-        <a class="main-button" href="#contact">
-          ติดต่อสอบถามสินค้า
+        <a class="main-button" href="products.html">
+          เข้าชมสินค้าทั้งหมด
         </a>
       </div>
     </section>
@@ -513,7 +514,6 @@
   <script>
     document.getElementById('year').textContent =
       new Date().getFullYear();
-    // ลงทะเบียน Service Worker สำหรับระบบแจ้งเตือน
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./service-worker.js')
