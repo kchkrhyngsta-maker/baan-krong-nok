@@ -20,6 +20,9 @@
       min-height: 100vh;
       line-height: 1.7;
     }
+    body.auth-checking {
+      visibility: hidden;
+    }
     header {
       background: #fff;
       padding: 18px 15px;
@@ -53,22 +56,15 @@
       color: #285b38;
       font-size: 23px;
     }
-    label {
-      display: block;
-      margin: 13px 0 5px;
-      font-size: 14px;
+    .profile-info {
+      background: #f5f8f4;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
     }
-    input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d6e1d4;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 16px;
-      outline: none;
-    }
-    input:focus {
-      border-color: #4d8b5d;
+    .profile-info p {
+      margin: 7px 0;
+      overflow-wrap: anywhere;
     }
     button {
       width: 100%;
@@ -80,7 +76,7 @@
       font-family: inherit;
       font-size: 16px;
       cursor: pointer;
-      margin-top: 18px;
+      margin-top: 12px;
     }
     button:disabled {
       opacity: .6;
@@ -89,56 +85,6 @@
     .secondary-button {
       background: #eaf2e8;
       color: #285b38;
-      margin-top: 10px;
-    }
-    .switch-text {
-      text-align: center;
-      margin-top: 17px;
-      font-size: 14px;
-    }
-    .switch-text a {
-      color: #28723d;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 22px;
-      color: #53735a;
-      text-decoration: none;
-    }
-    .message {
-      display: none;
-      padding: 11px;
-      margin-top: 15px;
-      border-radius: 8px;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-    .success {
-      display: block;
-      background: #e8f6e9;
-      color: #246b35;
-    }
-    .error {
-      display: block;
-      background: #fff0ef;
-      color: #b52c2c;
-    }
-    .profile-info {
-      background: #f5f8f4;
-      padding: 15px;
-      border-radius: 10px;
-      margin-top: 15px;
-    }
-    .profile-info p {
-      margin: 7px 0;
-      overflow-wrap: anywhere;
-    }
-    .hidden {
-      display: none !important;
     }
     .note {
       font-size: 13px;
@@ -146,16 +92,11 @@
       margin-top: 12px;
       text-align: center;
     }
-    /* PUSH NOTIFICATION */
     .push-description {
       text-align: center;
       font-size: 14px;
       color: #718675;
       margin-bottom: 12px;
-    }
-    .push-button {
-      background: #397849;
-      color: #fff;
     }
     .push-status {
       font-size: 13px;
@@ -164,7 +105,6 @@
       text-align: center;
       overflow-wrap: anywhere;
     }
-    /* NOTIFICATION */
     .notification-heading {
       display: flex;
       justify-content: space-between;
@@ -202,13 +142,8 @@
       top: -7px;
       right: -7px;
     }
-    .read-all-button {
-      width: auto;
-      padding: 7px 12px;
-      margin: 0;
-      font-size: 13px;
-      background: #eaf2e8;
-      color: #285b38;
+    .hidden {
+      display: none !important;
     }
     .notification-tools {
       display: flex;
@@ -216,6 +151,14 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 12px;
+    }
+    .read-all-button {
+      width: auto;
+      padding: 7px 12px;
+      margin: 0;
+      font-size: 13px;
+      background: #eaf2e8;
+      color: #285b38;
     }
     .notification-list {
       display: flex;
@@ -248,12 +191,15 @@
       color: #849287;
       margin-top: 8px;
     }
-    .read-button {
-      width: auto;
-      padding: 6px 12px;
-      margin-top: 9px;
-      font-size: 13px;
-      background: #397849;
+    .read-button,
+    .order-button {
+      width: 100%;
+      padding: 9px 12px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .order-button {
+      background: #285b38;
     }
     .empty-notification {
       text-align: center;
@@ -266,6 +212,23 @@
       color: #718675;
       margin-top: 12px;
       text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #53735a;
+      text-decoration: none;
+    }
+    .message {
+      padding: 11px;
+      margin-top: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      background: #fff0ef;
+      color: #b52c2c;
     }
     @media (max-width: 500px) {
       .account-card,
@@ -278,143 +241,42 @@
     }
   </style>
 </head>
-<body>
+<body class="auth-checking">
 <header>
   <div class="logo">🐦 บ้านกรงนก</div>
   <div class="brand">Baan Krong Nok</div>
 </header>
 <main>
-  <!-- LOGIN -->
-  <section class="account-card">
-<div id="loginSection">
-  <h2>เข้าสู่ระบบสมาชิก</h2>
-  <form id="loginForm">
-    <label for="loginEmail">อีเมล</label>
-    <input
-      type="email"
-      id="loginEmail"
-      autocomplete="email"
-      required
-    >
-    <label for="loginPassword">รหัสผ่าน</label>
-    <input
-      type="password"
-      id="loginPassword"
-      autocomplete="current-password"
-      required
-    >
-    <button type="submit" id="loginButton">
-      เข้าสู่ระบบ
-    </button>
-  </form>
-  <div id="loginMessage" class="message"></div>
-  <p class="switch-text">
-    ยังไม่มีบัญชีสมาชิก?
-    <a id="showRegister">สมัครสมาชิก</a>
-  </p>
+  <!-- MEMBER PROFILE -->
+  <section class="account-card" id="profileSection">
+    <h2>ข้อมูลสมาชิก</h2>
+<div class="profile-info">
+  <p><strong>ชื่อ:</strong> <span id="profileName">กำลังโหลด...</span></p>
+  <p><strong>เบอร์โทรศัพท์:</strong> <span id="profilePhone">-</span></p>
+  <p><strong>อีเมล:</strong> <span id="profileEmail">-</span></p>
 </div>
-<!-- REGISTER -->
-<div id="registerSection" class="hidden">
-  <h2>สมัครสมาชิก</h2>
-  <form id="registerForm">
-    <label for="registerName">ชื่อ-นามสกุล</label>
-    <input
-      type="text"
-      id="registerName"
-      autocomplete="name"
-      required
-    >
-    <label for="registerPhone">เบอร์โทรศัพท์</label>
-    <input
-      type="tel"
-      id="registerPhone"
-      autocomplete="tel"
-      required
-    >
-    <label for="registerEmail">อีเมล</label>
-    <input
-      type="email"
-      id="registerEmail"
-      autocomplete="email"
-      required
-    >
-    <label for="registerPassword">รหัสผ่าน</label>
-    <input
-      type="password"
-      id="registerPassword"
-      minlength="6"
-      autocomplete="new-password"
-      required
-    >
-    <button type="submit" id="registerButton">
-      สมัครสมาชิก
-    </button>
-  </form>
-  <div id="registerMessage" class="message"></div>
-  <p class="switch-text">
-    มีบัญชีสมาชิกแล้ว?
-    <a id="showLogin">เข้าสู่ระบบ</a>
-  </p>
-</div>
-<!-- MEMBER PROFILE -->
-<div id="profileSection" class="hidden">
-  <h2>ข้อมูลสมาชิก</h2>
-  <div class="profile-info">
-    <p>
-      <strong>ชื่อ:</strong>
-      <span id="profileName">-</span>
-    </p>
-    <p>
-      <strong>เบอร์โทรศัพท์:</strong>
-      <span id="profilePhone">-</span>
-    </p>
-    <p>
-      <strong>อีเมล:</strong>
-      <span id="profileEmail">-</span>
-    </p>
-  </div>
-  <p class="note">
-    ยินดีต้อนรับสู่สมาชิกบ้านกรงนก
-  </p>
-  <button
-    type="button"
-    class="secondary-button"
-    id="logoutButton"
-  >
-    ออกจากระบบ
-  </button>
-</div>
+<p class="note">ยินดีต้อนรับสู่สมาชิกบ้านกรงนก 💚</p>
+<button type="button" class="secondary-button" id="logoutButton">
+  ออกจากระบบ
+</button>
+<div id="profileMessage" class="message hidden"></div>
   </section>
   <!-- PUSH NOTIFICATION -->
-  <section
-    class="notification-card hidden"
-    id="pushSection"
-  >
-<h2>🔔 รับการแจ้งเตือนจากร้าน</h2>
+  <section class="notification-card" id="pushSection">
+    <h2>🔔 รับการแจ้งเตือนจากร้าน</h2>
 <p class="push-description">
   เปิดรับข่าวสารและข้อความแจ้งเตือนจากร้านบ้านกรงนก
   ผ่านอุปกรณ์ของคุณ
 </p>
-<button
-  type="button"
-  class="push-button"
-  id="enablePushButton"
->
+<button type="button" id="enablePushButton">
   เปิดรับการแจ้งเตือน
 </button>
-<p
-  id="pushStatus"
-  class="push-status"
-  aria-live="polite"
->
+<p id="pushStatus" class="push-status" aria-live="polite">
   กำลังตรวจสอบสถานะ...
 </p>
   </section>
   <!-- IN-APP NOTIFICATIONS -->
-  <section
-    class="notification-card hidden"
-    id="notificationSection"
-  >
+  <section class="notification-card" id="notificationSection">
 <div class="notification-heading">
   <h2>การแจ้งเตือน</h2>
   <button
@@ -423,10 +285,7 @@
     aria-label="การแจ้งเตือน"
   >
     🔔
-    <span
-      id="notificationCount"
-      class="notification-count hidden"
-    >0</span>
+    <span id="notificationCount" class="notification-count hidden">0</span>
   </button>
 </div>
 <div class="notification-tools">
@@ -450,14 +309,11 @@
     กำลังโหลดการแจ้งเตือน...
   </div>
 </div>
-<div
-  id="notificationStatus"
-  class="notification-status"
->
+<div id="notificationStatus" class="notification-status">
   ระบบจะตรวจสอบข้อความใหม่อัตโนมัติ
 </div>
   </section>
-  <a class="back-link" href="index.html">
+  <a class="back-link" href="./home.html">
     ← กลับหน้าแรก
   </a>
 </main>
@@ -480,50 +336,29 @@ const supabaseClient = window.supabase.createClient(
 const VAPID_PUBLIC_KEY =
   'BMIr_IoD50r7zffNpiUbIY-wMNPvyYBBp4JGVlkMaExNkyE3N0js3iua0icbtVxxEyDfmnYgYXogLV8D2lYI_Ls';
 /* =====================================
-   ELEMENTS
+   ELEMENTS AND STATE
 ===================================== */
-const loginSection =
-  document.getElementById('loginSection');
-const registerSection =
-  document.getElementById('registerSection');
-const profileSection =
-  document.getElementById('profileSection');
-const loginMessage =
-  document.getElementById('loginMessage');
-const registerMessage =
-  document.getElementById('registerMessage');
-const notificationSection =
-  document.getElementById('notificationSection');
-const notificationList =
-  document.getElementById('notificationList');
-const notificationCount =
-  document.getElementById('notificationCount');
-const notificationStatus =
-  document.getElementById('notificationStatus');
-const pushSection =
-  document.getElementById('pushSection');
-const enablePushButton =
-  document.getElementById('enablePushButton');
-const pushStatus =
-  document.getElementById('pushStatus');
-let loadingProfile = false;
+const profileName = document.getElementById('profileName');
+const profilePhone = document.getElementById('profilePhone');
+const profileEmail = document.getElementById('profileEmail');
+const profileMessage = document.getElementById('profileMessage');
+const notificationList = document.getElementById('notificationList');
+const notificationCount = document.getElementById('notificationCount');
+const notificationStatus = document.getElementById('notificationStatus');
+const enablePushButton = document.getElementById('enablePushButton');
+const pushStatus = document.getElementById('pushStatus');
 let currentCustomerId = null;
+let currentUserId = null;
 let notificationChannel = null;
 let notificationTimer = null;
+let loadingProfile = false;
 /* =====================================
    MESSAGE
 ===================================== */
-function showMessage(element, message, type) {
-  element.textContent = message;
-  element.className = 'message ' + type;
+function showProfileError(message) {
+  profileMessage.textContent = message;
+  profileMessage.classList.remove('hidden');
 }
-function clearMessage(element) {
-  element.textContent = '';
-  element.className = 'message';
-}
-/* =====================================
-   DATE FORMAT
-===================================== */
 function formatNotificationDate(value) {
   if (!value) return '';
   const date = new Date(value);
@@ -533,21 +368,6 @@ function formatNotificationDate(value) {
     timeStyle: 'short'
   });
 }
-/* =====================================
-   SWITCH LOGIN / REGISTER
-===================================== */
-document.getElementById('showRegister')
-  .addEventListener('click', () => {
-    clearMessage(loginMessage);
-    loginSection.classList.add('hidden');
-    registerSection.classList.remove('hidden');
-  });
-document.getElementById('showLogin')
-  .addEventListener('click', () => {
-    clearMessage(registerMessage);
-    registerSection.classList.add('hidden');
-    loginSection.classList.remove('hidden');
-  });
 /* =====================================
    LOAD OR CREATE CUSTOMER PROFILE
 ===================================== */
@@ -561,12 +381,8 @@ async function loadCustomerProfile(user) {
       .select('*')
       .eq('user_id', user.id)
       .maybeSingle();
-  if (selectError) {
-    throw selectError;
-  }
-  if (existingCustomer) {
-    return existingCustomer;
-  }
+  if (selectError) throw selectError;
+  if (existingCustomer) return existingCustomer;
   const metadata = user.user_metadata || {};
   const customerData = {
     user_id: user.id,
@@ -587,16 +403,10 @@ async function loadCustomerProfile(user) {
         .select('*')
         .eq('user_id', user.id)
         .maybeSingle();
-    if (retryError) {
-      throw retryError;
-    }
-    if (customerAgain) {
-      return customerAgain;
-    }
+    if (retryError) throw retryError;
+    if (customerAgain) return customerAgain;
   }
-  if (insertError) {
-    throw insertError;
-  }
+  if (insertError) throw insertError;
   return newCustomer;
 }
 /* =====================================
@@ -614,9 +424,6 @@ function urlBase64ToUint8Array(base64String) {
     [...rawData].map(char => char.charCodeAt(0))
   );
 }
-/* =====================================
-   CHECK PUSH SUPPORT
-===================================== */
 function isPushSupported() {
   return (
     'serviceWorker' in navigator &&
@@ -674,9 +481,7 @@ async function updatePushStatus() {
 async function savePushSubscription(subscription) {
   const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
-  if (userError) {
-    throw userError;
-  }
+  if (userError) throw userError;
   const user = userData.user;
   if (!user) {
     throw new Error('กรุณาเข้าสู่ระบบใหม่');
@@ -702,9 +507,7 @@ async function savePushSubscription(subscription) {
     }, {
       onConflict: 'endpoint'
     });
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 }
 /* =====================================
    ENABLE PUSH NOTIFICATIONS
@@ -721,8 +524,7 @@ async function enablePushNotifications() {
     return;
   }
   enablePushButton.disabled = true;
-  enablePushButton.textContent =
-    'กำลังเปิดใช้งาน...';
+  enablePushButton.textContent = 'กำลังเปิดใช้งาน...';
   try {
     if (!window.isSecureContext) {
       throw new Error('ระบบแจ้งเตือนต้องใช้งานผ่าน HTTPS');
@@ -732,8 +534,7 @@ async function enablePushNotifications() {
         'คุณปฏิเสธการแจ้งเตือนไว้ กรุณาเปิดสิทธิ์ในการตั้งค่า iPad'
       );
     }
-    const permission =
-      await Notification.requestPermission();
+    const permission = await Notification.requestPermission();
     if (permission !== 'granted') {
       throw new Error('คุณยังไม่ได้อนุญาตการแจ้งเตือน');
     }
@@ -774,7 +575,7 @@ enablePushButton.addEventListener(
   enablePushNotifications
 );
 /* =====================================
-   LOAD NOTIFICATION COUNT
+   NOTIFICATION COUNT
 ===================================== */
 function updateNotificationCount(notifications) {
   const unread = notifications.filter(
@@ -788,6 +589,19 @@ function updateNotificationCount(notifications) {
   );
 }
 /* =====================================
+   OPEN ORDER DETAILS
+===================================== */
+function openOrderDetails(orderId) {
+  if (!orderId) return;
+  const safeOrderId = encodeURIComponent(String(orderId));
+  /*
+    หน้านี้จะสร้างในขั้นตอนถัดไป
+    ใช้ order_id สำหรับค้นหาคำสั่งซื้อ
+  */
+  window.location.href =
+    './order-detail.html?order_id=' + safeOrderId;
+}
+/* =====================================
    DISPLAY NOTIFICATIONS
 ===================================== */
 function displayNotifications(notifications) {
@@ -796,8 +610,7 @@ function displayNotifications(notifications) {
   if (!notifications || notifications.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-notification';
-    empty.textContent =
-      '🔔 ยังไม่มีข้อความแจ้งเตือน';
+    empty.textContent = '🔔 ยังไม่มีข้อความแจ้งเตือน';
     notificationList.appendChild(empty);
     return;
   }
@@ -808,22 +621,30 @@ function displayNotifications(notifications) {
       (item.is_read ? '' : ' unread');
     const title = document.createElement('div');
     title.className = 'notification-title';
-    title.textContent =
-      item.title || 'แจ้งเตือนจากร้าน';
+    title.textContent = item.title || 'แจ้งเตือนจากร้าน';
     const message = document.createElement('div');
     message.className = 'notification-text';
     message.textContent = item.message || '';
     const date = document.createElement('div');
     date.className = 'notification-date';
-    date.textContent =
-      formatNotificationDate(item.created_at);
+    date.textContent = formatNotificationDate(item.created_at);
     card.appendChild(title);
     card.appendChild(message);
     card.appendChild(date);
+    if (item.order_id) {
+      const orderButton = document.createElement('button');
+      orderButton.type = 'button';
+      orderButton.className = 'order-button';
+      orderButton.textContent = 'ดูรายละเอียดคำสั่งซื้อ';
+      orderButton.addEventListener('click', () => {
+        openOrderDetails(item.order_id);
+      });
+      card.appendChild(orderButton);
+    }
     if (!item.is_read) {
       const readButton = document.createElement('button');
       readButton.type = 'button';
-      readButton.className = 'read-button';
+      readButton.className = 'read-button secondary-button';
       readButton.textContent = 'อ่านแล้ว';
       readButton.addEventListener('click', async () => {
         await markNotificationRead(item.id);
@@ -846,13 +667,11 @@ async function loadNotifications() {
   try {
     const { data, error } = await supabaseClient
       .from('customer_notifications')
-      .select('*')
+      .select('id, customer_id, order_id, notification_type, title, message, is_read, created_at')
       .eq('customer_id', currentCustomerId)
       .order('created_at', { ascending: false })
       .limit(50);
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
     displayNotifications(data || []);
     notificationStatus.textContent =
       'อัปเดตล่าสุด ' +
@@ -874,9 +693,7 @@ async function markNotificationRead(notificationId) {
       .update({ is_read: true })
       .eq('id', notificationId)
       .eq('customer_id', currentCustomerId);
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
     await loadNotifications();
   } catch (error) {
     console.error(error);
@@ -898,9 +715,7 @@ document.getElementById('readAllButton')
         .update({ is_read: true })
         .eq('customer_id', currentCustomerId)
         .eq('is_read', false);
-      if (error) {
-        throw error;
-      }
+      if (error) throw error;
       await loadNotifications();
     } catch (error) {
       console.error(error);
@@ -948,179 +763,87 @@ function startNotificationUpdates() {
     });
 }
 /* =====================================
-   DISPLAY PROFILE
+   DISPLAY MEMBER PROFILE
 ===================================== */
 async function showLoggedInAccount(user) {
   if (!user || loadingProfile) return;
   loadingProfile = true;
-  loginSection.classList.add('hidden');
-  registerSection.classList.add('hidden');
-  profileSection.classList.remove('hidden');
-  notificationSection.classList.add('hidden');
-  pushSection.classList.add('hidden');
   try {
     const customer = await loadCustomerProfile(user);
     currentCustomerId = customer.id;
-    document.getElementById('profileName').textContent =
+    currentUserId = user.id;
+    profileName.textContent =
       customer.full_name ||
       user.user_metadata?.full_name ||
       '-';
-    document.getElementById('profilePhone').textContent =
+    profilePhone.textContent =
       customer.phone ||
       user.user_metadata?.phone ||
       '-';
-    document.getElementById('profileEmail').textContent =
+    profileEmail.textContent =
       customer.email ||
       user.email ||
       '-';
-    notificationSection.classList.remove('hidden');
-    pushSection.classList.remove('hidden');
     await updatePushStatus();
     await loadNotifications();
     startNotificationUpdates();
   } catch (error) {
-    profileSection.classList.add('hidden');
-    notificationSection.classList.add('hidden');
-    pushSection.classList.add('hidden');
-    loginSection.classList.remove('hidden');
-    currentCustomerId = null;
-    showMessage(
-      loginMessage,
-      'เข้าสู่ระบบแล้ว แต่โหลดข้อมูลสมาชิกไม่สำเร็จ: ' +
-      error.message,
-      'error'
+    console.error('Profile loading error:', error);
+    showProfileError(
+      'โหลดข้อมูลสมาชิกไม่สำเร็จ: ' + error.message
     );
   } finally {
     loadingProfile = false;
+    document.body.classList.remove('auth-checking');
   }
 }
-/* =====================================
-   LOGIN
-===================================== */
-document.getElementById('loginForm')
-  .addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const button =
-      document.getElementById('loginButton');
-    button.disabled = true;
-    button.textContent = 'กำลังเข้าสู่ระบบ...';
-    clearMessage(loginMessage);
-    const email =
-      document.getElementById('loginEmail').value.trim();
-    const password =
-      document.getElementById('loginPassword').value;
-    try {
-      const { data, error } =
-        await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
-      if (error) throw error;
-      await showLoggedInAccount(data.user);
-    } catch (error) {
-      showMessage(
-        loginMessage,
-        error.message,
-        'error'
-      );
-    } finally {
-      button.disabled = false;
-      button.textContent = 'เข้าสู่ระบบ';
-    }
-  });
-/* =====================================
-   REGISTER
-===================================== */
-document.getElementById('registerForm')
-  .addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const button =
-      document.getElementById('registerButton');
-    button.disabled = true;
-    button.textContent = 'กำลังสมัครสมาชิก...';
-    clearMessage(registerMessage);
-    const fullName =
-      document.getElementById('registerName').value.trim();
-    const phone =
-      document.getElementById('registerPhone').value.trim();
-    const email =
-      document.getElementById('registerEmail').value.trim();
-    const password =
-      document.getElementById('registerPassword').value;
-    try {
-      const { data, error } =
-        await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName,
-              phone: phone
-            },
-            emailRedirectTo: window.location.href
-          }
-        });
-      if (error) throw error;
-      if (data.session && data.user) {
-        await showLoggedInAccount(data.user);
-      } else {
-        showMessage(
-          registerMessage,
-          'สมัครสมาชิกสำเร็จ กรุณาตรวจสอบอีเมลและกดลิงก์ยืนยันก่อนเข้าสู่ระบบ',
-          'success'
-        );
-      }
-    } catch (error) {
-      showMessage(
-        registerMessage,
-        error.message,
-        'error'
-      );
-    } finally {
-      button.disabled = false;
-      button.textContent = 'สมัครสมาชิก';
-    }
-  });
 /* =====================================
    LOGOUT
 ===================================== */
 document.getElementById('logoutButton')
   .addEventListener('click', async () => {
+    const button = document.getElementById('logoutButton');
+    button.disabled = true;
+    button.textContent = 'กำลังออกจากระบบ...';
     stopNotificationUpdates();
-    const { error } =
-      await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
     if (error) {
-      alert(
-        'ออกจากระบบไม่สำเร็จ: ' +
-        error.message
-      );
+      alert('ออกจากระบบไม่สำเร็จ: ' + error.message);
+      button.disabled = false;
+      button.textContent = 'ออกจากระบบ';
       return;
     }
     currentCustomerId = null;
-    notificationSection.classList.add('hidden');
-    pushSection.classList.add('hidden');
-    profileSection.classList.add('hidden');
-    registerSection.classList.add('hidden');
-    loginSection.classList.remove('hidden');
-    document.getElementById('loginForm').reset();
-    clearMessage(loginMessage);
+    currentUserId = null;
+    window.location.replace('./index.html');
   });
+/* =====================================
+   AUTH STATE CHANGE
+===================================== */
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT' || !session) {
+    stopNotificationUpdates();
+    currentCustomerId = null;
+    currentUserId = null;
+    window.location.replace('./index.html');
+  }
+});
 /* =====================================
    CHECK CURRENT SESSION
 ===================================== */
 async function checkCurrentSession() {
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-  if (error) {
-    showMessage(
-      loginMessage,
-      error.message,
-      'error'
-    );
-    return;
-  }
-  if (data.session?.user) {
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (!data.session?.user) {
+      window.location.replace('./index.html');
+      return;
+    }
     await showLoggedInAccount(data.session.user);
+  } catch (error) {
+    console.error('Session error:', error);
+    window.location.replace('./index.html');
   }
 }
 checkCurrentSession();
