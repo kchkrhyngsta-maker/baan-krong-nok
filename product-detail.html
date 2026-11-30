@@ -18,6 +18,9 @@
       color: #294C35;
       line-height: 1.7;
     }
+    body.auth-checking {
+      visibility: hidden;
+    }
     header {
       background: white;
       padding: 20px;
@@ -306,7 +309,7 @@
     }
   </style>
 </head>
-<body>
+<body class="auth-checking">
 <header>
   <img src="./Logo.JPG" alt="โลโก้บ้านกรงนก" class="logo">
   <h1>บ้านกรงนก</h1>
@@ -336,7 +339,44 @@
     SUPABASE_URL,
     SUPABASE_KEY
   );
-  // ต้องตรงกับชื่อ bucket ใน Supabase ทุกตัวอักษร
+  // =========================================
+  // AUTHENTICATION GUARD
+  // =========================================
+  let currentUser = null;
+  let authReady = false;
+  function redirectToLogin() {
+    window.location.replace('./index.html');
+  }
+  async function checkLogin() {
+    try {
+      const { data, error } =
+        await db.auth.getSession();
+      if (error || !data.session) {
+        redirectToLogin();
+        return false;
+      }
+      currentUser = data.session.user;
+      authReady = true;
+      document.body.classList.remove('auth-checking');
+      return true;
+    } catch (error) {
+      console.error('ตรวจสอบสมาชิกไม่สำเร็จ:', error);
+      redirectToLogin();
+      return false;
+    }
+  }
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT') {
+      redirectToLogin();
+      return;
+    }
+    if (session) {
+      currentUser = session.user;
+    }
+  });
+  // =========================================
+  // SETTINGS
+  // =========================================
   const STORAGE_BUCKET = 'custom-order-images 1';
   const CART_KEY = 'baanKrongNokCart';
   const MAX_IMAGES = 5;
@@ -631,25 +671,23 @@
 function getImageUploadForm() {
 return `
 ภาพตัวอย่างแบบที่ต้องการ
-
-    <div class="upload-area">
-      <p>
-        แนบภาพกรงนก ลวดลาย หรือแบบร่างที่ต้องการ
-        สูงสุด 5 ภาพ ภาพละไม่เกิน 5 MB
-      </p>
-      <label class="upload-label">
-        📷 เลือกภาพจากอุปกรณ์
-        <input
-          type="file"
-          id="referenceImages"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-        >
-      </label>
-      <div id="imagePreview" class="image-preview"></div>
-      <p id="uploadStatus" class="upload-status"
-         aria-live="polite"></p>
-    </div>
+  <div class="upload-area">
+    <p>
+      แนบภาพกรงนก ลวดลาย หรือแบบร่างที่ต้องการ
+      สูงสุด 5 ภาพ ภาพละไม่เกิน 5 MB
+    </p>
+    <label class="upload-label">
+      📷 เลือกภาพจากอุปกรณ์
+      <input
+        type="file"
+        id="referenceImages"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+      >
+    </label>
+    <div id="imagePreview" class="image-preview"></div>
+    <p id="uploadStatus" class="upload-status"
+       aria-live="polite"></p>
   </div>
 `;
 
@@ -919,7 +957,6 @@ try {
     const uniqueName =
       crypto.randomUUID() + '-' +
       getSafeFileName(item.file.name);
-    // โฟลเดอร์ references ต้องตรงกับ Storage policy
     const filePath =
       `references/${product.id}/${uniqueName}`;
     const { error } = await db.storage
@@ -942,15 +979,17 @@ try {
   }
   return uploadedImages;
 } catch (error) {
-  // หากอัปโหลดบางภาพสำเร็จแต่ภาพถัดไปล้มเหลว
-  // พยายามลบภาพที่อัปโหลดไปแล้ว เพื่อลดไฟล์ค้าง
+  // พยายามลบภาพที่อัปโหลดไปแล้ว หากมีภาพใดภาพหนึ่งล้มเหลว
   if (uploadedImages.length > 0) {
     const paths = uploadedImages.map(item => item.path);
     const { error: removeError } = await db.storage
       .from(STORAGE_BUCKET)
       .remove(paths);
     if (removeError) {
-      console.error('ลบไฟล์ที่อัปโหลดไม่สำเร็จ:', removeError);
+      console.error(
+        'ลบไฟล์ที่อัปโหลดไม่สำเร็จ:',
+        removeError
+      );
     }
   }
   throw error;
@@ -966,6 +1005,19 @@ async function addToCart(product) {
 
 const button = document.getElementById('addCartButton');
 try {
+  // ตรวจสอบสมาชิกก่อนเพิ่มสินค้าลงตะกร้า
+  if (!authReady || !currentUser) {
+    redirectToLogin();
+    return;
+  }
+  // ตรวจสอบ Session ซ้ำก่อนดำเนินการ
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+  if (sessionError || !sessionData.session) {
+    redirectToLogin();
+    return;
+  }
+  currentUser = sessionData.session.user;
   const customization = getCustomization(product);
   if (customization === false) {
     return;
@@ -987,7 +1039,8 @@ try {
         ? null
         : Number(product.price),
     image_url: product.image_url || '',
-    fulfillment_type: product.fulfillment_type || 'preorder',
+    fulfillment_type:
+      product.fulfillment_type || 'preorder',
     production_days: product.production_days,
     quantity: 1,
     customization: customization,
@@ -1050,10 +1103,18 @@ try {
 }
 
 // =========================================
-// START
+// START PAGE AFTER AUTHENTICATION
 // =========================================
 
-loadProduct();
+async function startPage() {
+
+const loggedIn = await checkLogin();
+if (!loggedIn) return;
+await loadProduct();
+
+}
+
+startPage();
 
 </script>
 </body>
