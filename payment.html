@@ -216,7 +216,9 @@
   <div class="card">
     <h2>แจ้งชำระเงิน</h2>
     <form id="paymentForm">
-      <label for="paidAmount">จำนวนเงินที่โอน (บาท)</label>
+      <label for="paidAmount">
+        จำนวนเงินที่โอน (บาท)
+      </label>
       <input
         type="number"
         id="paidAmount"
@@ -225,7 +227,9 @@
         required
         placeholder="กรอกจำนวนเงินที่โอน"
       >
-      <label for="slipFile">แนบหลักฐานการโอนเงิน</label>
+      <label for="slipFile">
+        แนบหลักฐานการโอนเงิน
+      </label>
       <input
         type="file"
         id="slipFile"
@@ -267,13 +271,29 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 const PAYMENT_BUCKET = 'payment-slips 1';
+/* =====================================
+   URL PARAMETERS
+===================================== */
 const params = new URLSearchParams(window.location.search);
 const orderId = params.get('order_id');
-const paymentToken = params.get('token');
+let paymentToken = params.get('token');
 let currentOrder = null;
 let currentUser = null;
 let authReady = false;
 let submittingPayment = false;
+/*
+  ลบ Token ออกจาก URL หลังอ่านค่าแล้ว
+  เพื่อไม่ให้ค้างอยู่ในแถบ URL และประวัติการเปิดหน้า
+*/
+if (paymentToken) {
+  const cleanUrl = new URL(window.location.href);
+  cleanUrl.searchParams.delete('token');
+  window.history.replaceState(
+    {},
+    document.title,
+    cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+  );
+}
 /* =====================================
    AUTHENTICATION GUARD
 ===================================== */
@@ -344,28 +364,75 @@ function escapeHTML(value) {
   })[char]);
 }
 /* =====================================
+   GET PAYMENT TOKEN
+===================================== */
+async function getPaymentToken() {
+  /*
+    กรณีเปิดจากลิงก์เดิม
+    ที่มี order_id และ token
+  */
+  if (paymentToken) {
+    return paymentToken;
+  }
+  /*
+    กรณีเปิดจากการแจ้งเตือน
+    ที่มีเฉพาะ order_id
+    ให้ Supabase ตรวจสอบว่า
+    คำสั่งซื้อนี้เป็นของบัญชีที่ล็อกอินอยู่
+  */
+  const { data, error } = await supabaseClient.rpc(
+    'get_my_order_payment_access',
+    {
+      p_order_id: Number(orderId)
+    }
+  );
+  if (error) {
+    console.error('Payment access error:', error);
+    throw new Error(
+      'ไม่สามารถเข้าถึงข้อมูลการชำระเงินได้ กรุณาตรวจสอบบัญชีสมาชิก'
+    );
+  }
+  if (!data) {
+    throw new Error(
+      'ไม่พบข้อมูลการยืนยันสิทธิ์การชำระเงิน'
+    );
+  }
+  paymentToken = data;
+  return paymentToken;
+}
+/* =====================================
    LOAD ORDER
 ===================================== */
 async function loadOrder() {
-  if (!orderId || !paymentToken) {
+  if (
+    !orderId ||
+    !/^[1-9]\d*$/.test(orderId)
+  ) {
     throw new Error(
-      'ไม่พบข้อมูลคำสั่งซื้อ กรุณาเปิดลิงก์จากหน้าสั่งซื้อ'
+      'ไม่พบหมายเลขคำสั่งซื้อ กรุณาตรวจสอบลิงก์อีกครั้ง'
     );
   }
+  /*
+    ขอ Token ตามสิทธิ์ของบัญชีสมาชิก
+    หรือใช้ Token จากลิงก์เดิม
+  */
+  const verifiedToken = await getPaymentToken();
   const { data, error } = await supabaseClient.rpc(
     'get_public_order_for_payment',
     {
-      p_order_id: orderId,
-      p_payment_token: paymentToken
+      p_order_id: Number(orderId),
+      p_payment_token: verifiedToken
     }
   );
   if (error) throw error;
   if (!data || !data.success) {
-    throw new Error('ไม่สามารถตรวจสอบคำสั่งซื้อได้');
+    throw new Error(
+      'ไม่สามารถตรวจสอบคำสั่งซื้อได้'
+    );
   }
   currentOrder = data;
   document.getElementById('orderNumber').textContent =
-    data.order_number;
+    data.order_number || '-';
   document.getElementById('subtotal').textContent =
     formatPrice(data.subtotal);
   document.getElementById('shippingFee').textContent =
@@ -376,6 +443,7 @@ async function loadOrder() {
     formatPrice(data.total_amount);
   document.getElementById('paidAmount').value =
     Number(data.total_amount).toFixed(2);
+  /* แสดงรายการสินค้า */
   const itemsHTML = (data.items || []).map(item => `
     <div class="item">
       <strong>${escapeHTML(item.product_name)}</strong>
@@ -386,10 +454,15 @@ async function loadOrder() {
       </div>
     </div>
   `).join('');
-  document.getElementById('orderItems').innerHTML = itemsHTML;
-  const statusBox = document.getElementById('statusMessage');
-  const paymentSection = document.getElementById('paymentSection');
-  const waitingSection = document.getElementById('waitingSection');
+  document.getElementById('orderItems').innerHTML =
+    itemsHTML;
+  /* ตรวจสอบสถานะคำสั่งซื้อ */
+  const statusBox =
+    document.getElementById('statusMessage');
+  const paymentSection =
+    document.getElementById('paymentSection');
+  const waitingSection =
+    document.getElementById('waitingSection');
   if (data.order_status === 'awaiting_payment') {
     statusBox.textContent =
       'ร้านยืนยันค่าจัดส่งและยอดชำระแล้ว สามารถชำระเงินและส่งสลิปได้';
@@ -407,13 +480,15 @@ async function loadOrder() {
         : 'คำสั่งซื้อของคุณอยู่ในขั้นตอนดำเนินการ';
     waitingSection.classList.remove('hidden');
   } else if (data.order_status === 'cancelled') {
-    statusBox.textContent = 'คำสั่งซื้อนี้ถูกยกเลิกแล้ว';
+    statusBox.textContent =
+      'คำสั่งซื้อนี้ถูกยกเลิกแล้ว';
   } else {
     statusBox.textContent =
       'กรุณารอร้านตรวจสอบคำสั่งซื้อและยืนยันค่าจัดส่งก่อนชำระเงิน';
   }
   document.getElementById('loading').classList.add('hidden');
-  document.getElementById('pageContent').classList.remove('hidden');
+  document.getElementById('pageContent')
+    .classList.remove('hidden');
 }
 /* =====================================
    SUBMIT PAYMENT SLIP
@@ -427,7 +502,8 @@ document.getElementById('paymentForm').addEventListener(
       return;
     }
     if (submittingPayment) return;
-    const button = document.getElementById('submitButton');
+    const button =
+      document.getElementById('submitButton');
     const amount = Number(
       document.getElementById('paidAmount').value
     );
@@ -455,7 +531,10 @@ document.getElementById('paymentForm').addEventListener(
       return;
     }
     if (!file) {
-      showFormMessage('กรุณาเลือกไฟล์สลิป', 'error');
+      showFormMessage(
+        'กรุณาเลือกไฟล์สลิป',
+        'error'
+      );
       return;
     }
     const allowedTypes = [
@@ -481,14 +560,21 @@ document.getElementById('paymentForm').addEventListener(
     button.disabled = true;
     button.textContent = 'กำลังส่งข้อมูล...';
     try {
-      /* ตรวจสอบ session ล่าสุดก่อนส่งข้อมูล */
-      const { data: sessionData, error: sessionError } =
-        await supabaseClient.auth.getSession();
+      /* ตรวจสอบ Session ล่าสุด */
+      const {
+        data: sessionData,
+        error: sessionError
+      } = await supabaseClient.auth.getSession();
       if (sessionError || !sessionData.session) {
         redirectToLogin();
         return;
       }
       currentUser = sessionData.session.user;
+      /*
+        ตรวจสอบสิทธิ์อีกครั้งก่อนส่งสลิป
+        โดยไม่เชื่อ Token จาก URL เพียงอย่างเดียว
+      */
+      const verifiedToken = await getPaymentToken();
       const extension =
         file.name.split('.').pop().toLowerCase();
       const safeName =
@@ -496,7 +582,7 @@ document.getElementById('paymentForm').addEventListener(
         Math.random().toString(36).slice(2) +
         '.' + extension;
       const filePath =
-        orderId + '/' + paymentToken + '/' + safeName;
+        orderId + '/' + verifiedToken + '/' + safeName;
       /* อัปโหลดสลิป */
       const { error: uploadError } =
         await supabaseClient.storage
@@ -508,19 +594,23 @@ document.getElementById('paymentForm').addEventListener(
           });
       if (uploadError) throw uploadError;
       /* บันทึกข้อมูลการชำระเงิน */
-      const { data, error: submitError } =
-        await supabaseClient.rpc(
-          'submit_public_payment',
-          {
-            p_order_id: Number(orderId),
-            p_payment_token: paymentToken,
-            p_amount: amount,
-            p_slip_path: filePath
-          }
-        );
+      const {
+        data,
+        error: submitError
+      } = await supabaseClient.rpc(
+        'submit_public_payment',
+        {
+          p_order_id: Number(orderId),
+          p_payment_token: verifiedToken,
+          p_amount: amount,
+          p_slip_path: filePath
+        }
+      );
       if (submitError) throw submitError;
       if (!data || !data.success) {
-        throw new Error('ไม่สามารถส่งหลักฐานได้');
+        throw new Error(
+          'ไม่สามารถส่งหลักฐานได้'
+        );
       }
       document.getElementById('paymentSection')
         .classList.add('hidden');
@@ -533,13 +623,17 @@ document.getElementById('paymentForm').addEventListener(
         'success'
       );
     } catch (error) {
-      console.error('Payment submission error:', error);
+      console.error(
+        'Payment submission error:',
+        error
+      );
       showFormMessage(
         error.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่',
         'error'
       );
       button.disabled = false;
-      button.textContent = 'ส่งหลักฐานการชำระเงิน';
+      button.textContent =
+        'ส่งหลักฐานการชำระเงิน';
       submittingPayment = false;
     }
   }
@@ -553,10 +647,15 @@ async function initializePayment() {
   try {
     await loadOrder();
   } catch (error) {
-    console.error('Load order error:', error);
-    document.getElementById('loading').classList.add('hidden');
+    console.error(
+      'Load order error:',
+      error
+    );
+    document.getElementById('loading')
+      .classList.add('hidden');
     showError(
-      error.message || 'ไม่สามารถโหลดข้อมูลคำสั่งซื้อได้'
+      error.message ||
+      'ไม่สามารถโหลดข้อมูลคำสั่งซื้อได้'
     );
   }
 }
