@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ทดสอบระบบชำระเงิน | บ้านกรงนก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: #f4f8f4;
+      color: #26382b;
+      padding: 18px;
+    }
+    .container {
+      max-width: 520px;
+      margin: 45px auto;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.06);
+    }
+    h1 {
+      color: #287044;
+      text-align: center;
+      font-size: 25px;
+    }
+    p {
+      line-height: 1.7;
+      color: #718174;
+      margin: 12px 0;
+    }
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd9ce;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #287044;
+      color: white;
+      font: inherit;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .note {
+      background: #fff6dc;
+      color: #805d10;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-top: 18px;
+    }
+    .error {
+      color: #a12626;
+      margin-top: 12px;
+      display: none;
+    }
+    a {
+      color: #287044;
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>🐦 บ้านกรงนก</h1>
+      <h1>ทดสอบหน้าชำระเงิน</h1>
+  <p>
+    กรอกหมายเลขคำสั่งซื้อเพื่อทดสอบการเปิดหน้า
+    ชำระเงินโดยไม่ต้องใส่ Token ใน URL
+  </p>
+  <form id="testForm">
+    <label for="orderId">หมายเลขคำสั่งซื้อ (Order ID)</label>
+    <input
+      type="number"
+      id="orderId"
+      min="1"
+      step="1"
+      required
+      placeholder="เช่น 123"
+    >
+    <button type="submit">
+      เปิดหน้าชำระเงิน
+    </button>
+  </form>
+  <div id="error" class="error"></div>
+  <div class="note">
+    <strong>หมายเหตุ</strong><br>
+    ต้องเข้าสู่ระบบด้วยบัญชีลูกค้าที่เป็นเจ้าของคำสั่งซื้อนั้น
+    หากใช้บัญชีอื่น ระบบจะไม่อนุญาตให้เข้าถึงข้อมูล
+  </div>
+  <a href="./home.html">← กลับไปหน้าร้าน</a>
+</section>
+  </main>
+  <script>
+    document.getElementById('testForm').addEventListener(
+      'submit',
+      function(event) {
+        event.preventDefault();
+        const orderId =
+          document.getElementById('orderId').value.trim();
+        const errorBox =
+          document.getElementById('error');
+        if (!/^[1-9]\d*$/.test(orderId)) {
+          errorBox.textContent =
+            'กรุณากรอกหมายเลขคำสั่งซื้อให้ถูกต้อง';
+          errorBox.style.display = 'block';
+          return;
+        }
+        window.location.href =
+          './payment.html?order_id=' +
+          encodeURIComponent(orderId);
+      }
+    );
+  </script>
+</body>
+</html>
