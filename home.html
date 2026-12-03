@@ -1,1 +1,31 @@
-There was an error committing your changes: A file with the same name already exists. Please choose a different name and try again.
+// ตรวจสอบสมาชิกก่อนอนุญาตให้เข้าร้าน
+async function checkLogin() {
+const { data, error } = await supabaseClient.auth.getSession();
+
+if (error || !data.session) {
+window.location.replace(’./index.html’);
+return false;
+}
+
+return true;
+}
+
+// ปุ่มออกจากระบบ
+async function logout() {
+const { error } = await supabaseClient.auth.signOut();
+
+if (error) {
+alert(‘ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง’);
+return;
+}
+
+window.location.replace(’./index.html’);
+}
+
+// เริ่มต้นหน้าเว็บหลังตรวจสอบสมาชิก
+(async function startStore() {
+const loggedIn = await checkLogin();
+if (!loggedIn) return;
+
+await initializeHomePage();
+})();
