@@ -1,239 +1,132 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>เข้าสู่ระบบ | บ้านกรงนก</title>
-  <meta name="theme-color" content="#39764A">
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 25px 15px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Kanit', sans-serif;
-      background: linear-gradient(135deg, #e5f0e2, #f8fbf5);
-      color: #294c35;
-    }
-    .container {
-      width: 100%;
-      max-width: 440px;
-      background: white;
-      padding: 30px;
-      border-radius: 22px;
-      box-shadow: 0 8px 30px rgba(35, 80, 48, .12);
-    }
-    .logo {
-      width: 105px;
-      height: 105px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      border: 4px solid #39764a;
-      overflow: hidden;
-      background: #e5f0e2;
-    }
-    .logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    h1 {
-      text-align: center;
-      margin: 0;
-      color: #28613b;
-      font-size: 27px;
-    }
-    .subtitle {
-      text-align: center;
-      color: #718775;
-      margin: 3px 0 25px;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-    .tabs button {
-      flex: 1;
-      padding: 11px;
-      border: 1px solid #d5e4d4;
-      border-radius: 10px;
-      background: #f5f9f3;
-      color: #39764a;
-      font-family: inherit;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .tabs button.active {
-      background: #39764a;
-      color: white;
-    }
-    label {
-      display: block;
-      margin: 13px 0 5px;
-      font-weight: 500;
-    }
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #d5e1d5;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 16px;
-      outline: none;
-    }
-    input:focus { border-color: #39764a; }
-    .submit {
-      width: 100%;
-      margin-top: 22px;
-      padding: 13px;
-      border: 0;
-      border-radius: 11px;
-      background: #39764a;
-      color: white;
-      font-family: inherit;
-      font-size: 17px;
-      cursor: pointer;
-    }
-    .submit:disabled { opacity: .6; cursor: wait; }
-    .message {
-      display: none;
-      padding: 12px;
-      border-radius: 9px;
-      margin-top: 15px;
-      font-size: 14px;
-    }
-    .message.error { display: block; background: #fff0f0; color: #a52b2b; }
-    .message.success { display: block; background: #edf8ed; color: #28613b; }
-    .hidden { display: none; }
-    .footer {
-      text-align: center;
-      font-size: 13px;
-      color: #819183;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เข้าสู่ระบบ | บ้านกรงนก</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e5f0e2,#f8fbf5);font-family:'Kanit',sans-serif;color:#294c35}
+.container{width:100%;max-width:430px;background:white;padding:30px;border-radius:22px;box-shadow:0 8px 30px #2350301f}
+.logo{width:105px;height:105px;margin:auto auto 12px;border-radius:50%;border:4px solid #39764a;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{text-align:center;color:#28613b;margin:0}
+.subtitle{text-align:center;color:#718775;margin:3px 0 25px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;padding:11px;border:1px solid #d5e4d4;border-radius:10px;background:#f5f9f3;color:#39764a;font:inherit;cursor:pointer}
+.tabs button.active{background:#39764a;color:white}
+label{display:block;margin:13px 0 5px}
+input{width:100%;padding:13px;border:1px solid #d5e1d5;border-radius:10px;font:inherit;font-size:16px}
+input:focus{outline:2px solid #a8c9a5}
+.submit{width:100%;margin-top:22px;padding:13px;border:0;border-radius:11px;background:#39764a;color:white;font:inherit;font-size:17px;cursor:pointer}
+.submit:disabled{opacity:.6}
+.hidden{display:none}
+.message{display:none;padding:12px;border-radius:9px;margin-top:15px;font-size:14px}
+.message.error{display:block;background:#fff0f0;color:#a52b2b}
+.message.success{display:block;background:#edf8ed;color:#28613b}
+.footer{text-align:center;font-size:13px;color:#819183;margin-top:20px}
+</style>
 </head>
 <body>
-  <main class="container">
-    <div class="logo">
-      <img src="Logo.JPG" alt="โลโก้บ้านกรงนก">
+<main class="container">
+  <div class="logo"><img src="Logo.JPG" alt="โลโก้บ้านกรงนก"></div>
+  <h1>บ้านกรงนก</h1>
+  <p class="subtitle">Baan Krong Nok</p>
+  <div class="tabs">
+    <button type="button" id="loginTab" class="active">เข้าสู่ระบบ</button>
+    <button type="button" id="registerTab">สมัครสมาชิก</button>
+  </div>
+  <form id="authForm">
+    <div id="nameField" class="hidden">
+      <label for="fullName">ชื่อ-นามสกุล</label>
+      <input id="fullName" type="text" autocomplete="name" placeholder="กรอกชื่อ-นามสกุล">
     </div>
-<h1>บ้านกรงนก</h1>
-<p class="subtitle">Baan Krong Nok</p>
-<div class="tabs">
-  <button type="button" id="loginTab" class="active">เข้าสู่ระบบ</button>
-  <button type="button" id="registerTab">สมัครสมาชิก</button>
-</div>
-<form id="authForm">
-  <div id="nameField" class="hidden">
-    <label for="fullName">ชื่อ-นามสกุล</label>
-    <input id="fullName" type="text" autocomplete="name" placeholder="กรอกชื่อ-นามสกุล">
-  </div>
-  <div id="phoneField" class="hidden">
-    <label for="phone">เบอร์โทรศัพท์</label>
-    <input id="phone" type="tel" autocomplete="tel" placeholder="กรอกเบอร์โทรศัพท์">
-  </div>
-  <label for="email">อีเมล</label>
-  <input id="email" type="email" autocomplete="email" required placeholder="กรอกอีเมล">
-  <label for="password">รหัสผ่าน</label>
-  <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="กรอกรหัสผ่านอย่างน้อย 6 ตัว">
-  <button type="submit" class="submit" id="submitButton">เข้าสู่ระบบ</button>
-  <div id="message" class="message" role="status" aria-live="polite"></div>
-</form>
-<p class="footer">© บ้านกรงนก | Baan Krong Nok</p>
-  </main>
+    <div id="phoneField" class="hidden">
+      <label for="phone">เบอร์โทรศัพท์</label>
+      <input id="phone" type="tel" autocomplete="tel" placeholder="กรอกเบอร์โทรศัพท์">
+    </div>
+<label for="email">อีเมล</label>
+<input id="email" type="email" autocomplete="email" required placeholder="กรอกอีเมล">
+<label for="password">รหัสผ่าน</label>
+<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="รหัสผ่านอย่างน้อย 6 ตัว">
+<button type="submit" class="submit" id="submitButton">เข้าสู่ระบบ</button>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+  </form>
+  <p class="footer">© บ้านกรงนก | Baan Krong Nok</p>
+</main>
 <script>
-const SUPABASE_URL = 'https://acfrebknwxuybroilgqu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-let mode = 'login';
-const loginTab = document.getElementById('loginTab');
-const registerTab = document.getElementById('registerTab');
-const nameField = document.getElementById('nameField');
-const phoneField = document.getElementById('phoneField');
-const fullName = document.getElementById('fullName');
-const phone = document.getElementById('phone');
-const email = document.getElementById('email');
-const password = document.getElementById('password');
-const submitButton = document.getElementById('submitButton');
-const message = document.getElementById('message');
-function showMessage(text, type) {
-  message.textContent = text;
-  message.className = 'message ' + type;
+const SUPABASE_URL='https://acfrebknwxuybroilgqu.supabase.co';
+const SUPABASE_KEY='sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let mode='login';
+const $=id=>document.getElementById(id);
+function showMessage(text,type){
+  $('message').textContent=text;
+  $('message').className='message '+type;
 }
-function setMode(newMode) {
-  mode = newMode;
-  message.className = 'message';
-  const registering = mode === 'register';
-  loginTab.classList.toggle('active', !registering);
-  registerTab.classList.toggle('active', registering);
-  nameField.classList.toggle('hidden', !registering);
-  phoneField.classList.toggle('hidden', !registering);
-  fullName.required = registering;
-  phone.required = registering;
-  submitButton.textContent = registering ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
-  password.autocomplete = registering ? 'new-password' : 'current-password';
+function setMode(value){
+  mode=value;
+  const registering=value==='register';
+  $('loginTab').classList.toggle('active',!registering);
+  $('registerTab').classList.toggle('active',registering);
+  $('nameField').classList.toggle('hidden',!registering);
+  $('phoneField').classList.toggle('hidden',!registering);
+  $('fullName').required=registering;
+  $('phone').required=registering;
+  $('submitButton').textContent=registering?'สมัครสมาชิก':'เข้าสู่ระบบ';
+  $('message').className='message';
+  $('password').autocomplete=registering?'new-password':'current-password';
 }
-loginTab.addEventListener('click', () => setMode('login'));
-registerTab.addEventListener('click', () => setMode('register'));
-document.getElementById('authForm').addEventListener('submit', async (event) => {
+$('loginTab').addEventListener('click',()=>setMode('login'));
+$('registerTab').addEventListener('click',()=>setMode('register'));
+$('authForm').addEventListener('submit',async event=>{
   event.preventDefault();
-  const emailValue = email.value.trim();
-  const passwordValue = password.value;
-  submitButton.disabled = true;
-  submitButton.textContent = 'กำลังดำเนินการ...';
-  message.className = 'message';
-  try {
-    if (mode === 'login') {
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: emailValue,
-        password: passwordValue
-      });
-      if (error) throw error;
-      if (!data.session) throw new Error('ไม่พบเซสชัน กรุณาลองเข้าสู่ระบบอีกครั้ง');
-      showMessage('เข้าสู่ระบบสำเร็จ กำลังเข้าสู่ร้านค้า...', 'success');
+  const email=$('email').value.trim();
+  const password=$('password').value;
+  const button=$('submitButton');
+  button.disabled=true;
+  button.textContent='กำลังดำเนินการ...';
+  $('message').className='message';
+  try{
+    if(mode==='login'){
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      if(!data.session) throw new Error('ไม่พบเซสชัน กรุณาลองเข้าสู่ระบบอีกครั้ง');
+      showMessage('เข้าสู่ระบบสำเร็จ กำลังเข้าสู่ร้านค้า...','success');
       window.location.replace('./home.html');
       return;
     }
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: emailValue,
-      password: passwordValue,
-      options: {
-        data: {
-          full_name: fullName.value.trim(),
-          phone: phone.value.trim()
+    const {data,error}=await supabaseClient.auth.signUp({
+      email,
+      password,
+      options:{
+        data:{
+          full_name:$('fullName').value.trim(),
+          phone:$('phone').value.trim()
         }
       }
     });
-    if (error) throw error;
-    if (data.session) {
-      showMessage('สมัครสมาชิกสำเร็จ กำลังเข้าสู่ร้านค้า...', 'success');
+    if(error) throw error;
+    if(data.session){
+      showMessage('สมัครสมาชิกสำเร็จ กำลังเข้าสู่ร้านค้า...','success');
       window.location.replace('./home.html');
       return;
     }
-    showMessage('สมัครสมาชิกเรียบร้อยแล้ว กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชีก่อนเข้าสู่ระบบ', 'success');
+    showMessage('สมัครสมาชิกแล้ว กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชีก่อนเข้าสู่ระบบ','success');
     setMode('login');
-  } catch (error) {
+  }catch(error){
     console.error(error);
-    showMessage(error.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง', 'error');
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = mode === 'register' ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+    showMessage(error.message||'เกิดข้อผิดพลาด กรุณาลองใหม่','error');
+  }finally{
+    button.disabled=false;
+    button.textContent=mode==='register'?'สมัครสมาชิก':'เข้าสู่ระบบ';
   }
 });
-// หากมีเซสชันอยู่แล้ว ให้ไปหน้าร้าน
-(async function checkExistingSession() {
-  const { data, error } = await supabaseClient.auth.getSession();
-  if (!error && data.session) {
+(async()=>{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(!error && data.session){
     window.location.replace('./home.html');
   }
 })();
