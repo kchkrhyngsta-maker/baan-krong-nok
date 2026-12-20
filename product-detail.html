@@ -3,1119 +3,785 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>รายละเอียดสินค้า | บ้านกรงนก</title>
+  <meta name="description" content="รายละเอียดสินค้าและกรงนกจากบ้านกรงนก">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: 'Kanit', sans-serif;
       background: #FAFCF7;
       color: #294C35;
-      line-height: 1.7;
     }
-    body.auth-checking {
-      visibility: hidden;
+
+    a {
+      text-decoration: none;
+      color: inherit;
     }
+
     header {
       background: white;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .logo {
-      width: 90px;
-      height: 90px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 3px solid #EDF4E9;
-    }
-    header h1 {
-      margin-top: 8px;
-      font-size: 27px;
-    }
-    header p {
-      color: #39764A;
-    }
-    .container {
-      max-width: 1000px;
+
+    .header-inner {
+      max-width: 1200px;
       margin: auto;
-      padding: 30px 20px;
-    }
-    .navigation {
+      padding: 12px 20px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 25px;
+      gap: 20px;
       flex-wrap: wrap;
     }
-    .navigation a {
-      color: #39764A;
-      text-decoration: none;
-      font-weight: 500;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
+
+    .brand img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      color: #285A37;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #718575;
+    }
+
+    nav {
+      display: flex;
+      gap: 17px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 14px;
+      color: #294C35;
+    }
+
+    nav a:hover {
+      color: #39764A;
+      font-weight: 600;
+    }
+
+    .breadcrumb {
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 20px;
+      font-size: 13px;
+      color: #718575;
+    }
+
+    .breadcrumb a {
+      color: #39764A;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 10px 20px 50px;
+    }
+
     .product-detail {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 35px;
+      gap: 40px;
       background: white;
       padding: 25px;
       border-radius: 18px;
-      box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
     }
-    .product-image {
+
+    .image-section {
       width: 100%;
-      height: 380px;
-      object-fit: cover;
-      border-radius: 14px;
-      background: #EDF4E9;
-      display: block;
     }
-    .no-image {
-      height: 380px;
+
+    .main-image {
+      width: 100%;
+      height: 430px;
+      background: #F0F5EE;
+      border-radius: 14px;
       display: flex;
-      align-items: center;
       justify-content: center;
-      background: #EDF4E9;
-      border-radius: 14px;
-      color: #777;
+      align-items: center;
+      overflow: hidden;
     }
-    .product-info h2 {
-      font-size: 27px;
-      margin-bottom: 10px;
+
+    .main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
-    .category {
+
+    .image-placeholder {
+      color: #8BA18D;
+      font-size: 15px;
+    }
+
+    .info-section {
+      padding: 10px 0;
+    }
+
+    .category-label {
+      display: inline-block;
+      background: #EAF3E8;
       color: #39764A;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 13px;
       margin-bottom: 15px;
     }
-    .description {
-      color: #666;
-      line-height: 1.9;
-      margin-bottom: 18px;
-      white-space: pre-line;
+
+    .product-name {
+      font-size: 29px;
+      font-weight: 600;
+      color: #285A37;
+      line-height: 1.5;
+      margin-bottom: 15px;
     }
-    .price {
-      color: #39764A;
+
+    .product-price {
       font-size: 28px;
       font-weight: 600;
-      margin: 15px 0;
-    }
-    .preorder {
-      display: inline-block;
-      background: #EDF4E9;
       color: #39764A;
-      padding: 7px 15px;
-      border-radius: 20px;
-      margin-bottom: 15px;
-      font-size: 14px;
-    }
-    .production {
-      color: #666;
       margin-bottom: 20px;
     }
-    .customization-box {
-      background: #F5F9F2;
-      border: 1px solid #DCE9D8;
-      border-radius: 12px;
-      padding: 18px;
+
+    .divider {
+      height: 1px;
+      background: #E6EEE5;
       margin: 20px 0;
     }
-    .customization-box h3 {
-      font-size: 19px;
-      margin-bottom: 5px;
+
+    .description-title {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 8px;
     }
-    .customization-description {
-      color: #718273;
-      font-size: 13px;
-      margin-bottom: 15px;
+
+    .description {
+      font-size: 14px;
+      color: #718575;
+      line-height: 1.9;
+      white-space: pre-line;
     }
-    .form-group {
-      margin-bottom: 13px;
+
+    .extra-info {
+      margin-top: 20px;
+      background: #F5F9F3;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 2;
     }
-    .form-group label {
+
+    .quantity-section {
+      margin-top: 22px;
+    }
+
+    .quantity-section label {
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: 9px;
+      font-size: 14px;
       font-weight: 500;
     }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #D5E2D1;
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity-control button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #DCE7DC;
+      background: #F5F9F3;
+      color: #285A37;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .quantity-control input {
+      width: 65px;
+      height: 38px;
+      text-align: center;
+      border: 1px solid #DCE7DC;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
       color: #294C35;
-      background: white;
     }
-    .form-group textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-    .required {
-      color: #B3261E;
-    }
-    .form-note {
-      background: #FFF8E8;
-      color: #765B24;
-      padding: 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      margin-top: 12px;
-    }
-    .upload-area {
-      border: 2px dashed #A9C5A5;
-      border-radius: 12px;
-      padding: 16px;
-      background: white;
-      text-align: center;
-    }
-    .upload-area p {
-      font-size: 13px;
-      color: #718273;
-      margin-bottom: 10px;
-    }
-    .upload-label {
-      display: inline-block;
-      background: #39764A;
-      color: white;
-      padding: 10px 18px;
-      border-radius: 22px;
-      cursor: pointer;
-    }
-    .upload-label input {
-      display: none;
-    }
-    .image-preview {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 15px;
-      text-align: left;
-    }
-    .preview-item {
-      border: 1px solid #DCE9D8;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #FAFCF7;
-      min-width: 0;
-    }
-    .preview-item img {
-      width: 100%;
-      height: 115px;
-      object-fit: cover;
-      display: block;
-    }
-    .preview-name {
-      font-size: 11px;
-      padding: 5px;
-      overflow-wrap: anywhere;
-    }
-    .remove-image {
-      display: block;
-      width: 100%;
-      border: none;
-      padding: 7px;
-      color: white;
-      background: #B3261E;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .upload-status {
-      color: #39764A;
-      font-size: 13px;
-      margin-top: 10px;
-    }
-    .add-cart-button {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 25px;
-      margin: 15px 0;
-      color: white;
-      background: #39764A;
-      font-family: inherit;
-      font-size: 17px;
-      cursor: pointer;
-    }
-    .add-cart-button:hover {
-      background: #285A38;
-    }
-    .add-cart-button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .contact-title {
+
+    .button-group {
+      display: flex;
+      gap: 12px;
       margin-top: 25px;
-      margin-bottom: 12px;
-      font-size: 19px;
+      flex-wrap: wrap;
     }
-    .contact-help {
-      color: #718273;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-    .contact-button {
-      display: block;
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
       text-align: center;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 25px;
-      margin-bottom: 12px;
-      color: white;
+      flex: 1;
+      min-width: 140px;
+      transition: 0.2s;
+    }
+
+    .btn-cart {
       background: #39764A;
+      color: white;
     }
-    .facebook {
-      background: #1877F2;
+
+    .btn-cart:hover {
+      background: #285A37;
     }
-    .phone {
-      background: #28613B;
+
+    .btn-back {
+      background: #EAF3E8;
+      color: #285A37;
     }
+
+    .btn-back:hover {
+      background: #DCEBDD;
+    }
+
     .message {
+      background: white;
+      padding: 40px 20px;
       text-align: center;
-      padding: 50px 15px;
-      color: #666;
-      grid-column: 1 / -1;
+      border-radius: 14px;
+      color: #718575;
+      line-height: 2;
     }
-    .error {
-      color: #B3261E;
+
+    .message.error {
+      color: #A94442;
+    }
+
+    .message a {
+      display: inline-block;
+      margin-top: 15px;
+      background: #39764A;
+      color: white;
+      padding: 9px 20px;
+      border-radius: 8px;
+    }
+
+    .contact-strip {
+      background: #EAF3E8;
+      text-align: center;
+      padding: 25px 15px;
       font-size: 14px;
-      margin-top: 10px;
+      line-height: 2;
     }
+
+    .contact-strip a {
+      color: #285A37;
+      font-weight: 500;
+    }
+
     footer {
+      background: #285A37;
+      color: white;
       text-align: center;
-      padding: 22px;
-      color: #777;
-      font-size: 14px;
+      padding: 20px;
+      font-size: 13px;
     }
-    @media (max-width: 700px) {
+
+    @media (max-width: 750px) {
+      .header-inner {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
       .product-detail {
         grid-template-columns: 1fr;
-        padding: 18px;
+        gap: 20px;
+        padding: 15px;
       }
-      .product-image,
-      .no-image {
-        height: 280px;
+
+      .main-image {
+        height: 320px;
       }
-      .product-info h2 {
+
+      .product-name {
         font-size: 23px;
+      }
+
+      .product-price {
+        font-size: 24px;
       }
     }
   </style>
 </head>
-<body class="auth-checking">
+
+<body>
+
 <header>
-  <img src="./Logo.JPG" alt="โลโก้บ้านกรงนก" class="logo">
-  <h1>บ้านกรงนก</h1>
-  <p>Baan Krong Nok</p>
+  <div class="header-inner">
+
+    <a href="home.html" class="brand">
+      <img src="Logo.JPG" alt="โลโก้บ้านกรงนก">
+      <div>
+        <h1>บ้านกรงนก</h1>
+        <p>Baan Krong Nok</p>
+      </div>
+    </a>
+
+    <nav>
+      <a href="home.html">หน้าหลัก</a>
+      <a href="categories.html">หมวดหมู่สินค้า</a>
+      <a href="products.html">สินค้าทั้งหมด</a>
+      <a href="custom-order.html">สั่งทำสินค้า</a>
+      <a href="cart.html">ตะกร้าสินค้า</a>
+      <a href="about-contact.html">ติดต่อเรา</a>
+    </nav>
+
+  </div>
 </header>
+
+<div class="breadcrumb">
+  <a href="home.html">หน้าหลัก</a> /
+  <a href="products.html">สินค้าทั้งหมด</a> /
+  รายละเอียดสินค้า
+</div>
+
 <main class="container">
-  <nav class="navigation">
-    <a href="./products.html">← กลับไปหน้าสินค้าทั้งหมด</a>
-    <a href="./cart.html">🛒 ตะกร้าสินค้า</a>
-  </nav>
-  <section id="productContent" class="product-detail">
+
+  <div id="productContent">
     <div class="message">กำลังโหลดรายละเอียดสินค้า...</div>
-  </section>
+  </div>
+
 </main>
+
+<section class="contact-strip">
+  <strong>บ้านกรงนก | Baan Krong Nok</strong><br>
+  โทรศัพท์: <a href="tel:0889732402">088-973-2402</a><br>
+  LINE:
+  <a href="https://line.me/ti/p/aZASyIlg-H" target="_blank" rel="noopener">ติดต่อผ่าน LINE</a><br>
+  Facebook:
+  <a href="https://www.facebook.com/napawan.chaijinda.9?" target="_blank" rel="noopener">บ้านกรงนก</a><br>
+  เปิดบริการทุกวัน เวลา 08:30–19:00 น.
+</section>
+
 <footer>
-  บ้านกรงนก | Baan Krong Nok
+  © 2026 บ้านกรงนก | Baan Krong Nok
 </footer>
+
 <script>
-  // =========================================
-  // SUPABASE CONFIGURATION
-  // =========================================
-  const SUPABASE_URL =
-    'https://acfrebknwxuybroilgqu.supabase.co';
-  const SUPABASE_KEY =
-    'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
-  const db = window.supabase.createClient(
+  // ตั้งค่าการเชื่อมต่อ Supabase
+  const SUPABASE_URL = 'https://acfrebknwxuybroilgqu.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+
+  const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
   );
-  // =========================================
-  // AUTHENTICATION GUARD
-  // =========================================
-  let currentUser = null;
-  let authReady = false;
-  function redirectToLogin() {
-    window.location.replace('./index.html');
-  }
-  async function checkLogin() {
-    try {
-      const { data, error } =
-        await db.auth.getSession();
-      if (error || !data.session) {
-        redirectToLogin();
-        return false;
-      }
-      currentUser = data.session.user;
-      authReady = true;
-      document.body.classList.remove('auth-checking');
-      return true;
-    } catch (error) {
-      console.error('ตรวจสอบสมาชิกไม่สำเร็จ:', error);
-      redirectToLogin();
-      return false;
-    }
-  }
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_OUT') {
-      redirectToLogin();
-      return;
-    }
-    if (session) {
-      currentUser = session.user;
-    }
-  });
-  // =========================================
-  // SETTINGS
-  // =========================================
-  const STORAGE_BUCKET = 'custom-order-images 1';
+
   const CART_KEY = 'baanKrongNokCart';
-  const MAX_IMAGES = 5;
-  const MAX_FILE_SIZE = 5 * 1024 * 1024;
-  const productContent =
-    document.getElementById('productContent');
-  const params = new URLSearchParams(
-    window.location.search
-  );
-  const productId = params.get('id');
-  const categories = {
-    1: 'กรงนกสวยงาม',
-    2: 'ซี่ดอกกรงนก',
-    3: 'ส่วนประกอบกรงนก'
-  };
-  let selectedImages = [];
-  // =========================================
-  // HELPER FUNCTIONS
-  // =========================================
-  function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#039;'
-    })[char]);
+
+  const productContent = document.getElementById('productContent');
+
+  let currentProduct = null;
+  let currentCategoryName = '';
+
+  const excludedWords = [
+    'ถาดกรงนก',
+    'ถ้วยน้ำ',
+    'ถ้วยอาหาร',
+    'ของเล่น',
+    'อาหารนก'
+  ];
+
+  function isAllowedProduct(product) {
+    const name = String(product.name || '').toLowerCase();
+
+    return !excludedWords.some(word =>
+      name.includes(word.toLowerCase())
+    );
   }
-  function formatPrice(value) {
-    if (
-      value === null ||
-      value === undefined ||
-      value === ''
-    ) {
+
+  // แปลงที่อยู่รูปภาพ
+  function getImageUrl(path) {
+    if (!path) return '';
+
+    const value = String(path).trim();
+
+    if (/^https?:\/\//i.test(value)) {
+      return value;
+    }
+
+    let cleanPath = value.replace(/^\/+/, '');
+
+    cleanPath = cleanPath.replace(
+      /^storage\/v1\/object\/public\/product-images\//,
+      ''
+    );
+
+    cleanPath = cleanPath.replace(
+      /^public\/product-images\//,
+      ''
+    );
+
+    cleanPath = cleanPath.replace(
+      /^product-images\//,
+      ''
+    );
+
+    return `${SUPABASE_URL}/storage/v1/object/public/product-images/${cleanPath
+      .split('/')
+      .map(part => encodeURIComponent(part))
+      .join('/')}`;
+  }
+
+  function formatPrice(price) {
+    const value = Number(price);
+
+    if (!Number.isFinite(value) || value <= 0) {
       return 'สอบถามราคา';
     }
-    return '฿' + Number(value).toLocaleString('th-TH');
+
+    return '฿' + value.toLocaleString('th-TH');
   }
-  function getFileExtension(file) {
-    const extension = file.name.split('.').pop().toLowerCase();
-    if (['jpg', 'jpeg', 'png', 'webp'].includes(extension)) {
-      return extension;
+
+  // อ่านรหัสสินค้าจาก URL
+  function getProductId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('id');
+  }
+
+  // แสดงรายละเอียดสินค้า
+  function displayProduct(product) {
+    currentProduct = product;
+
+    const imagePath = product.image_url || '';
+    const imageUrl = getImageUrl(imagePath);
+
+    const categoryName = currentCategoryName || 'สินค้า';
+
+    productContent.innerHTML = '';
+
+    const layout = document.createElement('section');
+    layout.className = 'product-detail';
+
+    // ส่วนรูปภาพ
+    const imageSection = document.createElement('div');
+    imageSection.className = 'image-section';
+
+    const mainImage = document.createElement('div');
+    mainImage.className = 'main-image';
+
+    if (imageUrl) {
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = product.name || 'รูปภาพสินค้า';
+      img.onerror = function () {
+        mainImage.innerHTML =
+          '<span class="image-placeholder">ไม่พบรูปภาพสินค้า</span>';
+      };
+      mainImage.appendChild(img);
+    } else {
+      mainImage.innerHTML =
+        '<span class="image-placeholder">ยังไม่มีรูปภาพสินค้า</span>';
     }
-    return null;
+
+    imageSection.appendChild(mainImage);
+
+    // ส่วนข้อมูลสินค้า
+    const infoSection = document.createElement('div');
+    infoSection.className = 'info-section';
+
+    const category = document.createElement('span');
+    category.className = 'category-label';
+    category.textContent = categoryName;
+
+    const name = document.createElement('h1');
+    name.className = 'product-name';
+    name.textContent = product.name || 'สินค้าไม่มีชื่อ';
+
+    const price = document.createElement('div');
+    price.className = 'product-price';
+    price.textContent = formatPrice(product.price);
+
+    const divider = document.createElement('div');
+    divider.className = 'divider';
+
+    const descriptionTitle = document.createElement('h3');
+    descriptionTitle.className = 'description-title';
+    descriptionTitle.textContent = 'รายละเอียดสินค้า';
+
+    const description = document.createElement('p');
+    description.className = 'description';
+    description.textContent =
+      product.description || 'ยังไม่มีรายละเอียดสินค้า';
+
+    const extraInfo = document.createElement('div');
+    extraInfo.className = 'extra-info';
+
+    const fulfillment = product.fulfillment_type || '';
+
+    let fulfillmentText = 'รูปแบบสินค้า: สินค้าจากบ้านกรงนก';
+
+    if (fulfillment) {
+      fulfillmentText = 'รูปแบบสินค้า: ' + fulfillment;
+    }
+
+    extraInfo.textContent = fulfillmentText;
+
+    if (product.production_days) {
+      extraInfo.textContent +=
+        '\nระยะเวลาผลิตโดยประมาณ: ' +
+        product.production_days +
+        ' วัน';
+    }
+
+    // เลือกจำนวนสินค้า
+    const quantitySection = document.createElement('div');
+    quantitySection.className = 'quantity-section';
+
+    const quantityLabel = document.createElement('label');
+    quantityLabel.textContent = 'จำนวนสินค้า';
+
+    const quantityControl = document.createElement('div');
+    quantityControl.className = 'quantity-control';
+
+    const minusButton = document.createElement('button');
+    minusButton.type = 'button';
+    minusButton.textContent = '−';
+    minusButton.setAttribute('aria-label', 'ลดจำนวนสินค้า');
+
+    const quantityInput = document.createElement('input');
+    quantityInput.type = 'number';
+    quantityInput.min = '1';
+    quantityInput.max = '99';
+    quantityInput.value = '1';
+
+    const plusButton = document.createElement('button');
+    plusButton.type = 'button';
+    plusButton.textContent = '+';
+    plusButton.setAttribute('aria-label', 'เพิ่มจำนวนสินค้า');
+
+    function getQuantity() {
+      let quantity = parseInt(quantityInput.value, 10);
+
+      if (!Number.isFinite(quantity) || quantity < 1) {
+        quantity = 1;
+      }
+
+      if (quantity > 99) {
+        quantity = 99;
+      }
+
+      quantityInput.value = quantity;
+      return quantity;
+    }
+
+    minusButton.addEventListener('click', () => {
+      quantityInput.value = Math.max(1, getQuantity() - 1);
+    });
+
+    plusButton.addEventListener('click', () => {
+      quantityInput.value = Math.min(99, getQuantity() + 1);
+    });
+
+    quantityInput.addEventListener('change', getQuantity);
+
+    quantityControl.appendChild(minusButton);
+    quantityControl.appendChild(quantityInput);
+    quantityControl.appendChild(plusButton);
+
+    quantitySection.appendChild(quantityLabel);
+    quantitySection.appendChild(quantityControl);
+
+    // ปุ่มดำเนินการ
+    const buttonGroup = document.createElement('div');
+    buttonGroup.className = 'button-group';
+
+    const addButton = document.createElement('button');
+    addButton.className = 'btn btn-cart';
+    addButton.type = 'button';
+    addButton.textContent = 'เพิ่มลงตะกร้า';
+
+    addButton.addEventListener('click', () => {
+      addToCart(product, getQuantity());
+    });
+
+    const backButton = document.createElement('a');
+    backButton.className = 'btn btn-back';
+    backButton.href = 'products.html';
+    backButton.textContent = 'กลับไปเลือกสินค้า';
+
+    buttonGroup.appendChild(addButton);
+    buttonGroup.appendChild(backButton);
+
+    infoSection.appendChild(category);
+    infoSection.appendChild(name);
+    infoSection.appendChild(price);
+    infoSection.appendChild(divider);
+    infoSection.appendChild(descriptionTitle);
+    infoSection.appendChild(description);
+    infoSection.appendChild(extraInfo);
+    infoSection.appendChild(quantitySection);
+    infoSection.appendChild(buttonGroup);
+
+    layout.appendChild(imageSection);
+    layout.appendChild(infoSection);
+
+    productContent.appendChild(layout);
   }
-  function getSafeFileName(fileName) {
-    return fileName
-      .replace(/[^\w.-]/g, '_')
-      .slice(-100);
-  }
-  function getCart() {
+
+  // เพิ่มสินค้าลงตะกร้า
+  function addToCart(product, quantity) {
     try {
-      const cart = JSON.parse(
-        localStorage.getItem(CART_KEY) || '[]'
+      let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+
+      if (!Array.isArray(cart)) {
+        cart = [];
+      }
+
+      const existingItem = cart.find(
+        item => String(item.id) === String(product.id)
       );
-      return Array.isArray(cart) ? cart : [];
+
+      if (existingItem) {
+        existingItem.quantity =
+          Number(existingItem.quantity || 0) + quantity;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image_url: product.image_url || '',
+          quantity: quantity
+        });
+      }
+
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+      const goToCart = confirm(
+        'เพิ่มสินค้า "' + product.name +
+        '" ลงในตะกร้าเรียบร้อยแล้ว\n\nต้องการไปยังหน้าตะกร้าสินค้าหรือไม่?'
+      );
+
+      if (goToCart) {
+        window.location.href = 'cart.html';
+      }
+
     } catch (error) {
-      console.error('อ่านตะกร้าไม่สำเร็จ:', error);
-      return [];
+      console.error('Cart Error:', error);
+
+      alert(
+        'ไม่สามารถเพิ่มสินค้าลงตะกร้าได้ กรุณาลองใหม่อีกครั้ง'
+      );
     }
   }
-  // =========================================
-  // LOAD PRODUCT
-  // =========================================
+
+  // โหลดข้อมูลสินค้า
   async function loadProduct() {
-    try {
-      if (!productId || !/^\d+$/.test(productId)) {
-        throw new Error('ไม่พบรหัสสินค้า');
-      }
-      const { data, error } = await db
-        .from('products')
-        .select(`
-          id,
-          name,
-          category_id,
-          description,
-          price,
-          image_url,
-          is_active,
-          fulfillment_type,
-          production_days
-        `)
-        .eq('id', Number(productId))
-        .eq('is_active', true)
-        .single();
-      if (error) throw error;
-      if (!data) {
-        throw new Error('ไม่พบข้อมูลสินค้า');
-      }
-      if (!categories[Number(data.category_id)]) {
-        throw new Error('ไม่พบหมวดหมู่สินค้านี้');
-      }
-      showProduct(data);
-    } catch (error) {
-      console.error(error);
+    const productId = getProductId();
+
+    if (!productId) {
       productContent.innerHTML = `
-        <div class="message">
-          <h2>ไม่สามารถโหลดรายละเอียดสินค้าได้</h2>
-          <p class="error">
-            ${escapeHTML(error.message)}
-          </p>
+        <div class="message error">
+          ไม่พบรหัสสินค้า<br>
+          กรุณาเลือกสินค้าจากหน้าสินค้าทั้งหมด
           <br>
-          <a href="./products.html">
-            กลับไปหน้าสินค้าทั้งหมด
-          </a>
+          <a href="products.html">กลับไปหน้าสินค้าทั้งหมด</a>
+        </div>
+      `;
+      return;
+    }
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('products')
+        .select('*')
+        .eq('id', productId)
+        .eq('is_active', true)
+        .maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+
+      if (!data || !isAllowedProduct(data)) {
+        productContent.innerHTML = `
+          <div class="message error">
+            ไม่พบสินค้านี้ หรือสินค้าถูกปิดการแสดงผลแล้ว
+            <br>
+            <a href="products.html">กลับไปหน้าสินค้าทั้งหมด</a>
+          </div>
+        `;
+        return;
+      }
+
+      // โหลดชื่อหมวดหมู่จากตาราง categories
+      if (data.category_id) {
+        const { data: categoryData } = await supabaseClient
+          .from('categories')
+          .select('name')
+          .eq('id', data.category_id)
+          .maybeSingle();
+
+        currentCategoryName = categoryData?.name || '';
+      }
+
+      displayProduct(data);
+
+    } catch (error) {
+      console.error('Product Detail Error:', error);
+
+      productContent.innerHTML = `
+        <div class="message error">
+          เกิดข้อผิดพลาดในการโหลดรายละเอียดสินค้า
+          <br>
+          ${String(error.message || 'กรุณาลองใหม่อีกครั้ง')}
+          <br>
+          <a href="products.html">กลับไปหน้าสินค้าทั้งหมด</a>
         </div>
       `;
     }
   }
-  // =========================================
-  // CUSTOMIZATION FORM BY CATEGORY
-  // =========================================
-  function getCustomizationForm(categoryId) {
-    if (categoryId === 1) {
-      return `
-        <h3>รายละเอียดแบบกรงนกที่ต้องการ</h3>
-        <p class="customization-description">
-          สามารถระบุแบบกรงนกตามความต้องการของลูกค้าได้
-        </p>
-        <div class="form-group">
-          <label for="design">
-            รูปแบบกรงนก <span class="required">*</span>
-          </label>
-          <select id="design" required>
-            <option value="">-- เลือกรูปแบบ --</option>
-            <option value="แบบมาตรฐาน">แบบมาตรฐาน</option>
-            <option value="แบบกลม">แบบกลม</option>
-            <option value="แบบเหลี่ยม">แบบเหลี่ยม</option>
-            <option value="แบบโค้ง">แบบโค้ง</option>
-            <option value="แบบตามภาพตัวอย่าง">แบบตามภาพตัวอย่าง</option>
-            <option value="แบบอื่น ๆ">แบบอื่น ๆ</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="size">
-            ขนาดกรงนก <span class="required">*</span>
-          </label>
-          <input id="size" maxlength="200"
-            placeholder="เช่น กว้าง 30 ซม. สูง 45 ซม."
-            required>
-        </div>
-        <div class="form-group">
-          <label for="pattern">ลวดลายที่ต้องการ</label>
-          <input id="pattern" maxlength="200"
-            placeholder="เช่น ลายดอก ลายไทย ลายเรียบ">
-        </div>
-        <div class="form-group">
-          <label for="color">สีที่ต้องการ</label>
-          <input id="color" maxlength="150"
-            placeholder="ระบุสีที่ต้องการ">
-        </div>
-        <div class="form-group">
-          <label for="material">วัสดุหรือรายละเอียดเพิ่มเติม</label>
-          <input id="material" maxlength="200"
-            placeholder="ระบุวัสดุหรือรายละเอียด">
-        </div>
-        ${quantityField()}
-        ${detailsField()}
-      `;
-    }
-    if (categoryId === 2) {
-      return `
-        <h3>รายละเอียดซี่ดอกกรงนกที่ต้องการ</h3>
-        <p class="customization-description">
-          ระบุรูปแบบและขนาดซี่ดอกกรงนกตามที่ต้องการ
-        </p>
-        <div class="form-group">
-          <label for="design">
-            รูปแบบซี่ดอก <span class="required">*</span>
-          </label>
-          <select id="design" required>
-            <option value="">-- เลือกรูปแบบ --</option>
-            <option value="ลายดอก">ลายดอก</option>
-            <option value="ลายเรียบ">ลายเรียบ</option>
-            <option value="ลายโค้ง">ลายโค้ง</option>
-            <option value="ลายตามตัวอย่าง">ลายตามตัวอย่าง</option>
-            <option value="แบบอื่น ๆ">แบบอื่น ๆ</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="size">
-            ขนาดที่ต้องการ <span class="required">*</span>
-          </label>
-          <input id="size" maxlength="200"
-            placeholder="ระบุขนาดและความยาว"
-            required>
-        </div>
-        <div class="form-group">
-          <label for="pattern">รายละเอียดลวดลาย</label>
-          <input id="pattern" maxlength="200"
-            placeholder="ระบุรายละเอียดลวดลาย">
-        </div>
-        <div class="form-group">
-          <label for="color">สีที่ต้องการ</label>
-          <input id="color" maxlength="150"
-            placeholder="ระบุสีที่ต้องการ">
-        </div>
-        <div class="form-group">
-          <label for="material">วัสดุหรือรายละเอียดอื่น ๆ</label>
-          <input id="material" maxlength="200"
-            placeholder="ระบุวัสดุหรือรายละเอียด">
-        </div>
-        ${quantityField()}
-        ${detailsField()}
-      `;
-    }
-    if (categoryId === 3) {
-      return `
-        <h3>รายละเอียดส่วนประกอบกรงนกที่ต้องการ</h3>
-        <p class="customization-description">
-          สามารถระบุชนิดชิ้นส่วน ขนาด และรูปแบบที่ต้องการได้
-        </p>
-        <div class="form-group">
-          <label for="design">
-            ชนิดส่วนประกอบ <span class="required">*</span>
-          </label>
-          <select id="design" required>
-            <option value="">-- เลือกชนิดส่วนประกอบ --</option>
-            <option value="ขอบกรง">ขอบกรง</option>
-            <option value="วงกรง">วงกรง</option>
-            <option value="โครงกรง">โครงกรง</option>
-            <option value="ชิ้นส่วนตกแต่งกรง">ชิ้นส่วนตกแต่งกรง</option>
-            <option value="อะไหล่กรงนก">อะไหล่กรงนก</option>
-            <option value="อื่น ๆ">อื่น ๆ</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="size">
-            ขนาดที่ต้องการ <span class="required">*</span>
-          </label>
-          <input id="size" maxlength="200"
-            placeholder="ระบุขนาดที่ต้องการ"
-            required>
-        </div>
-        <div class="form-group">
-          <label for="pattern">รูปแบบหรือลวดลาย</label>
-          <input id="pattern" maxlength="200"
-            placeholder="ระบุรูปแบบหรือลวดลาย">
-        </div>
-        <div class="form-group">
-          <label for="color">สีที่ต้องการ</label>
-          <input id="color" maxlength="150"
-            placeholder="ระบุสีที่ต้องการ">
-        </div>
-        <div class="form-group">
-          <label for="material">วัสดุหรือรายละเอียดอื่น ๆ</label>
-          <input id="material" maxlength="200"
-            placeholder="ระบุวัสดุหรือรายละเอียด">
-        </div>
-        ${quantityField()}
-        ${detailsField()}
-      `;
-    }
-    return '';
-  }
-  function quantityField() {
-    return `
-      <div class="form-group">
-        <label for="customQuantity">
-          จำนวนที่ต้องการ <span class="required">*</span>
-        </label>
-        <input
-          type="number"
-          id="customQuantity"
-          min="1"
-          max="100"
-          step="1"
-          value="1"
-          required
-        >
-      </div>
-    `;
-  }
-  function detailsField() {
-    return `
-      <div class="form-group">
-        <label for="details">รายละเอียดเพิ่มเติม</label>
-        <textarea
-          id="details"
-          maxlength="1500"
-          placeholder="แจ้งรายละเอียดอื่น ๆ ที่ต้องการให้ทางร้านทราบ"
-        ></textarea>
-  </div>
-`;
 
-}
-
-// =========================================
-// IMAGE UPLOAD FORM
-// =========================================
-
-function getImageUploadForm() {
-return `
-ภาพตัวอย่างแบบที่ต้องการ
-  <div class="upload-area">
-    <p>
-      แนบภาพกรงนก ลวดลาย หรือแบบร่างที่ต้องการ
-      สูงสุด 5 ภาพ ภาพละไม่เกิน 5 MB
-    </p>
-    <label class="upload-label">
-      📷 เลือกภาพจากอุปกรณ์
-      <input
-        type="file"
-        id="referenceImages"
-        accept="image/jpeg,image/png,image/webp"
-        multiple
-      >
-    </label>
-    <div id="imagePreview" class="image-preview"></div>
-    <p id="uploadStatus" class="upload-status"
-       aria-live="polite"></p>
-  </div>
-`;
-
-}
-
-// =========================================
-// DISPLAY PRODUCT
-// =========================================
-
-function showProduct(product) {
-
-clearSelectedImages();
-const categoryId = Number(product.category_id);
-const fulfillmentText =
-  product.fulfillment_type === 'ready_stock'
-    ? 'สินค้าพร้อมจำหน่าย'
-    : product.fulfillment_type === 'custom'
-      ? 'สินค้าสั่งทำตามแบบ'
-      : 'สินค้าพรีออเดอร์';
-let production = 'สอบถามระยะเวลาผลิตกับทางร้าน';
-if (
-  product.production_days !== null &&
-  product.production_days !== ''
-) {
-  production =
-    `ระยะเวลาผลิตประมาณ ${Number(product.production_days)} วัน`;
-}
-const imageHTML = product.image_url
-  ? `
-    <img
-      src="${escapeHTML(product.image_url)}"
-      alt="${escapeHTML(product.name)}"
-      class="product-image"
-    >
-  `
-  : `
-    <div class="no-image">
-      ยังไม่มีรูปภาพสินค้า
-    </div>
-  `;
-productContent.innerHTML = `
-  <div class="image-wrapper">
-    ${imageHTML}
-  </div>
-  <div class="product-info">
-    <h2>${escapeHTML(product.name)}</h2>
-    <p class="category">
-      หมวดหมู่: ${categories[categoryId]}
-    </p>
-    <p class="description">
-      ${escapeHTML(
-        product.description || 'สินค้าจากร้านบ้านกรงนก'
-      )}
-    </p>
-    <p class="price">${formatPrice(product.price)}</p>
-    <span class="preorder">
-      ${escapeHTML(fulfillmentText)}
-    </span>
-    <p class="production">
-      ${escapeHTML(production)}
-    </p>
-    <section class="customization-box">
-      ${getCustomizationForm(categoryId)}
-      ${getImageUploadForm()}
-      <div class="form-note">
-        ร้านจะตรวจสอบแบบและรายละเอียดที่ลูกค้าส่งมา
-        เพื่อยืนยันราคาและระยะเวลาผลิตก่อนดำเนินการ
-      </div>
-    </section>
-    <button
-      type="button"
-      class="add-cart-button"
-      id="addCartButton"
-    >
-      🛒 เพิ่มลงตะกร้า
-    </button>
-    <h3 class="contact-title">
-      สงสัยหรือต้องการสอบถามเพิ่มเติม?
-    </h3>
-    <p class="contact-help">
-      ลูกค้าสามารถติดต่อร้านบ้านกรงนกได้โดยตรง
-      เพื่อสอบถามราคา รายละเอียด หรือส่งแบบเพิ่มเติม
-    </p>
-    <a
-      href="https://line.me/ti/p/aZASyIlg-H"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="contact-button"
-    >
-      ติดต่อผ่าน LINE
-    </a>
-    <a
-      href="https://www.facebook.com/napawan.chaijinda.9?"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="contact-button facebook"
-    >
-      ติดต่อผ่าน Facebook
-    </a>
-    <a
-      href="tel:0889732402"
-      class="contact-button phone"
-    >
-      โทร 088-973-2402
-    </a>
-  </div>
-`;
-document
-  .getElementById('referenceImages')
-  .addEventListener('change', handleImageSelection);
-document
-  .getElementById('addCartButton')
-  .addEventListener('click', () => addToCart(product));
-
-}
-
-// =========================================
-// IMAGE SELECTION AND PREVIEW
-// =========================================
-
-function clearSelectedImages() {
-selectedImages.forEach(item => {
-URL.revokeObjectURL(item.previewURL);
-});
-
-selectedImages = [];
-
-}
-
-function handleImageSelection(event) {
-
-const files = Array.from(event.target.files || []);
-const allowedTypes = [
-  'image/jpeg',
-  'image/png',
-  'image/webp'
-];
-for (const file of files) {
-  if (selectedImages.length >= MAX_IMAGES) {
-    alert('แนบภาพได้สูงสุด 5 ภาพเท่านั้น');
-    break;
-  }
-  if (!allowedTypes.includes(file.type)) {
-    alert(`ไฟล์ ${file.name} ไม่ใช่ JPG, PNG หรือ WEBP`);
-    continue;
-  }
-  if (file.size > MAX_FILE_SIZE) {
-    alert(`ไฟล์ ${file.name} มีขนาดเกิน 5 MB`);
-    continue;
-  }
-  const duplicate = selectedImages.some(
-    item =>
-      item.file.name === file.name &&
-      item.file.size === file.size &&
-      item.file.lastModified === file.lastModified
-  );
-  if (!duplicate) {
-    selectedImages.push({
-      file: file,
-      previewURL: URL.createObjectURL(file)
-    });
-  }
-}
-event.target.value = '';
-renderImagePreview();
-
-}
-
-function renderImagePreview() {
-
-const preview = document.getElementById('imagePreview');
-const status = document.getElementById('uploadStatus');
-if (!preview) return;
-preview.innerHTML = '';
-selectedImages.forEach((item, index) => {
-  const box = document.createElement('div');
-  box.className = 'preview-item';
-  const image = document.createElement('img');
-  image.src = item.previewURL;
-  image.alt = 'ภาพตัวอย่าง ' + (index + 1);
-  const name = document.createElement('div');
-  name.className = 'preview-name';
-  name.textContent = item.file.name;
-  const removeButton = document.createElement('button');
-  removeButton.type = 'button';
-  removeButton.className = 'remove-image';
-  removeButton.textContent = 'ลบภาพนี้';
-  removeButton.addEventListener('click', () => {
-    URL.revokeObjectURL(item.previewURL);
-    selectedImages.splice(index, 1);
-    renderImagePreview();
-  });
-  box.appendChild(image);
-  box.appendChild(name);
-  box.appendChild(removeButton);
-  preview.appendChild(box);
-});
-if (status) {
-  status.textContent =
-    `เลือกภาพแล้ว ${selectedImages.length}/${MAX_IMAGES} ภาพ`;
-}
-
-}
-
-// =========================================
-// GET CUSTOMER CUSTOMIZATION
-// =========================================
-
-function getCustomization(product) {
-
-const design =
-  document.getElementById('design').value;
-const size =
-  document.getElementById('size').value.trim();
-const pattern =
-  document.getElementById('pattern').value.trim();
-const color =
-  document.getElementById('color').value.trim();
-const material =
-  document.getElementById('material').value.trim();
-const quantity =
-  Number(document.getElementById('customQuantity').value);
-const details =
-  document.getElementById('details').value.trim();
-if (!design) {
-  alert('กรุณาเลือกรูปแบบสินค้าที่ต้องการ');
-  return false;
-}
-if (!size) {
-  alert('กรุณาระบุขนาดสินค้าที่ต้องการ');
-  return false;
-}
-if (
-  !Number.isInteger(quantity) ||
-  quantity < 1 ||
-  quantity > 100
-) {
-  alert('จำนวนต้องอยู่ระหว่าง 1 ถึง 100');
-  return false;
-}
-return {
-  category_name: categories[Number(product.category_id)],
-  design: design,
-  size: size,
-  pattern: pattern,
-  color: color,
-  material: material,
-  custom_quantity: quantity,
-  details: details
-};
-
-}
-
-// =========================================
-// UPLOAD IMAGES TO SUPABASE STORAGE
-// =========================================
-
-async function uploadReferenceImages(product) {
-
-const uploadedImages = [];
-try {
-  for (const item of selectedImages) {
-    const extension = getFileExtension(item.file);
-    if (!extension) {
-      throw new Error('พบชนิดไฟล์ภาพที่ไม่รองรับ');
-    }
-    const uniqueName =
-      crypto.randomUUID() + '-' +
-      getSafeFileName(item.file.name);
-    const filePath =
-      `references/${product.id}/${uniqueName}`;
-    const { error } = await db.storage
-      .from(STORAGE_BUCKET)
-      .upload(filePath, item.file, {
-        cacheControl: '3600',
-        upsert: false,
-        contentType: item.file.type
-      });
-    if (error) {
-      throw error;
-    }
-    uploadedImages.push({
-      bucket: STORAGE_BUCKET,
-      path: filePath,
-      file_name: item.file.name,
-      content_type: item.file.type,
-      size: item.file.size
-    });
-  }
-  return uploadedImages;
-} catch (error) {
-  // พยายามลบภาพที่อัปโหลดไปแล้ว หากมีภาพใดภาพหนึ่งล้มเหลว
-  if (uploadedImages.length > 0) {
-    const paths = uploadedImages.map(item => item.path);
-    const { error: removeError } = await db.storage
-      .from(STORAGE_BUCKET)
-      .remove(paths);
-    if (removeError) {
-      console.error(
-        'ลบไฟล์ที่อัปโหลดไม่สำเร็จ:',
-        removeError
-      );
-    }
-  }
-  throw error;
-}
-
-}
-
-// =========================================
-// ADD TO CART
-// =========================================
-
-async function addToCart(product) {
-
-const button = document.getElementById('addCartButton');
-try {
-  // ตรวจสอบสมาชิกก่อนเพิ่มสินค้าลงตะกร้า
-  if (!authReady || !currentUser) {
-    redirectToLogin();
-    return;
-  }
-  // ตรวจสอบ Session ซ้ำก่อนดำเนินการ
-  const { data: sessionData, error: sessionError } =
-    await db.auth.getSession();
-  if (sessionError || !sessionData.session) {
-    redirectToLogin();
-    return;
-  }
-  currentUser = sessionData.session.user;
-  const customization = getCustomization(product);
-  if (customization === false) {
-    return;
-  }
-  button.disabled = true;
-  button.textContent = selectedImages.length > 0
-    ? 'กำลังอัปโหลดภาพตัวอย่าง...'
-    : 'กำลังเพิ่มสินค้าลงตะกร้า...';
-  const referenceImages =
-    await uploadReferenceImages(product);
-  const cart = getCart();
-  const newItem = {
-    id: product.id,
-    product_id: product.id,
-    name: product.name,
-    category_id: Number(product.category_id),
-    price:
-      product.price === null || product.price === ''
-        ? null
-        : Number(product.price),
-    image_url: product.image_url || '',
-    fulfillment_type:
-      product.fulfillment_type || 'preorder',
-    production_days: product.production_days,
-    quantity: 1,
-    customization: customization,
-    reference_images: referenceImages
-  };
-  const customizationKey =
-    JSON.stringify(customization);
-  const imagesKey =
-    JSON.stringify(referenceImages);
-  const existingItem = cart.find(item =>
-    Number(item.id || item.product_id) === Number(product.id) &&
-    JSON.stringify(item.customization || null) === customizationKey &&
-    JSON.stringify(item.reference_images || []) === imagesKey
-  );
-  if (existingItem) {
-    existingItem.quantity =
-      (Number(existingItem.quantity) || 1) + 1;
-  } else {
-    cart.push(newItem);
-  }
-  localStorage.setItem(
-    CART_KEY,
-    JSON.stringify(cart)
-  );
-  clearSelectedImages();
-  const goToCart = confirm(
-    'เพิ่มสินค้าลงตะกร้าเรียบร้อยแล้ว\n' +
-    'บันทึกภาพตัวอย่างเรียบร้อยแล้ว\n\n' +
-    'ต้องการไปที่ตะกร้าสินค้าหรือไม่?'
-  );
-  if (goToCart) {
-    window.location.href = './cart.html';
-  } else {
-    window.location.reload();
-  }
-} catch (error) {
-  console.error('Add to cart error:', error);
-  let message = error.message || 'กรุณาลองใหม่อีกครั้ง';
-  if (
-    error.message &&
-    (
-      error.message.includes('row-level security') ||
-      error.message.includes('violates row-level security')
-    )
-  ) {
-    message =
-      'Supabase ยังไม่อนุญาตให้อัปโหลดภาพ กรุณาตรวจสอบ Storage Policy';
-  }
-  alert(
-    'ไม่สามารถเพิ่มสินค้าลงตะกร้าได้\n\n' +
-    message
-  );
-} finally {
-  if (button && document.body.contains(button)) {
-    button.disabled = false;
-    button.textContent = '🛒 เพิ่มลงตะกร้า';
-  }
-}
-
-}
-
-// =========================================
-// START PAGE AFTER AUTHENTICATION
-// =========================================
-
-async function startPage() {
-
-const loggedIn = await checkLogin();
-if (!loggedIn) return;
-await loadProduct();
-
-}
-
-startPage();
-
+  // เริ่มต้นโหลดสินค้า
+  loadProduct();
 </script>
+
 </body>
 </html>
