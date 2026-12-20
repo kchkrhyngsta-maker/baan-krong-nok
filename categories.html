@@ -1,708 +1,647 @@
 <!DOCTYPE html>
-
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>หมวดหมู่สินค้า | บ้านกรงนก</title>
-<meta name="description" content="เลือกชมหมวดหมู่กรงนกสวยงาม ซี่ดอก อะไหล่กรง และอุปกรณ์สำหรับนก บ้านกรงนก">
+  <title>หมวดหมู่สินค้า | บ้านกรงนก</title>
+  <meta name="description" content="เลือกชมหมวดหมู่กรงนกสวยงาม ซี่ดอก สะพานกรงนก และส่วนประกอบกรงนก บ้านกรงนก">
 
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Kanit', sans-serif;
-    background: #FAFCF7;
-    color: #294C35;
-    line-height: 1.7;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* HEADER */
-header {
-    background: #fff;
-    padding: 12px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 12px rgba(0,0,0,.06);
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand-logo {
-    width: 95px;
-    height: 95px;
-    min-width: 95px;
-    border-radius: 50%;
-    border: 4px solid #39764A;
-    background: #E5F0E2;
-    overflow: hidden;
-}
-
-.brand-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    display: block;
-}
-
-.brand h1 {
-    font-size: 25px;
-    color: #28613B;
-    line-height: 1.3;
-}
-
-.brand p {
-    font-size: 13px;
-    color: #68816D;
-}
-
-/* NAVIGATION */
-nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: #315C3D;
-    font-size: 15px;
-    font-weight: 500;
-    padding: 9px 13px;
-    border-radius: 25px;
-}
-
-nav a:hover,
-nav a.active {
-    background: #E8F2E4;
-    color: #28613B;
-}
-
-/* PAGE BANNER */
-.page-banner {
-    background: linear-gradient(135deg, #E6F1E1, #F7FAF2);
-    padding: 55px 6%;
-    text-align: center;
-}
-
-.page-banner h2 {
-    font-size: clamp(28px, 5vw, 40px);
-    color: #28613B;
-    margin-bottom: 8px;
-}
-
-.page-banner p {
-    color: #58745D;
-    font-size: 16px;
-}
-
-/* BREADCRUMB */
-.breadcrumb {
-    max-width: 1200px;
-    margin: 22px auto;
-    padding: 0 5%;
-    color: #718071;
-    font-size: 14px;
-}
-
-.breadcrumb a {
-    color: #39764A;
-}
-
-/* MAIN */
-main {
-    max-width: 1250px;
-    margin: auto;
-    padding: 20px 5% 65px;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.section-title h2 {
-    font-size: 27px;
-    color: #28613B;
-}
-
-.section-title p {
-    color: #728574;
-    margin-top: 5px;
-}
-
-/* CATEGORY GRID */
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.category-card {
-    display: block;
-    background: #fff;
-    border: 1px solid #E6EDE2;
-    border-radius: 17px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0,0,0,.05);
-    transition: .2s;
-}
-
-.category-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(39,91,54,.13);
-}
-
-/* CATEGORY IMAGE */
-.image-wrap {
-    width: 100%;
-    height: 210px;
-    background: #EDF4E9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.category-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.image-placeholder {
-    color: #78917B;
-    text-align: center;
-    padding: 15px;
-    font-size: 14px;
-}
-
-/* CATEGORY INFO */
-.category-info {
-    padding: 15px;
-}
-
-.category-info h3 {
-    font-size: 17px;
-    color: #315D3B;
-    margin-bottom: 5px;
-}
-
-.category-info p {
-    color: #718071;
-    font-size: 13px;
-    min-height: 44px;
-}
-
-.view-button {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 7px 18px;
-    border-radius: 22px;
-    background: #39764A;
-    color: #fff;
-    font-size: 13px;
-}
-
-/* STATUS */
-.status-message {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 25px;
-    background: #F1F6ED;
-    border-radius: 14px;
-    color: #68816D;
-}
-
-.retry-button {
-    display: block;
-    margin: 12px auto 0;
-    padding: 9px 22px;
-    border: none;
-    border-radius: 25px;
-    background: #39764A;
-    color: #fff;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-/* FOOTER */
-footer {
-    background: #285A37;
-    color: #fff;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-footer p {
-    font-size: 14px;
-}
-
-/* TABLET */
-@media (max-width: 900px) {
-    .category-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+  <style>
+    :root {
+      --green: #39764A;
+      --dark: #285A37;
+      --text: #294C35;
+      --light: #EDF5E9;
+      --bg: #FAFCF7;
+      --white: #FFFFFF;
     }
-}
 
-/* MOBILE */
-@media (max-width: 650px) {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     header {
-        justify-content: center;
-        text-align: center;
+      background: white;
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .brand {
-        justify-content: center;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .brand-logo {
-        width: 85px;
-        height: 85px;
-        min-width: 85px;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      border: 3px solid var(--green);
+      object-fit: contain;
+      background: white;
     }
 
-    .brand h1 {
-        font-size: 22px;
+    .brand-name {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: #66816B;
     }
 
     nav {
-        justify-content: center;
-        gap: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
     }
 
     nav a {
-        font-size: 13px;
-        padding: 8px 10px;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--green);
+      font-weight: 600;
     }
 
     .page-banner {
-        padding: 42px 5%;
+      background: linear-gradient(135deg, #E5F1E1, #F8FBF5);
+      padding: 65px 20px;
+      text-align: center;
+    }
+
+    .page-banner h1 {
+      font-size: 36px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .page-banner p {
+      color: #66816B;
+      font-size: 16px;
+    }
+
+    .breadcrumb {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      padding: 0 5%;
+      font-size: 14px;
+      color: #718575;
+    }
+
+    .breadcrumb a {
+      color: var(--green);
+    }
+
+    main {
+      padding: 35px 5% 65px;
+      max-width: 1350px;
+      margin: auto;
+    }
+
+    .search-box {
+      max-width: 550px;
+      margin: 0 auto 35px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 18px;
+      border: 1px solid #D6E3D3;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      background: white;
+    }
+
+    .search-box input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(57,118,74,.10);
+    }
+
+    .result-count {
+      text-align: center;
+      color: #718575;
+      margin-bottom: 25px;
     }
 
     .category-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
     }
 
-    .image-wrap {
-        height: 145px;
+    .category-card {
+      display: block;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 7px 18px rgba(0,0,0,.11);
+    }
+
+    .category-image {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background: #EDF3E9;
+    }
+
+    .image-placeholder {
+      width: 100%;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #EDF5E9;
+      color: #718575;
     }
 
     .category-info {
-        padding: 11px;
+      padding: 15px;
+      text-align: center;
     }
 
     .category-info h3 {
-        font-size: 15px;
+      font-size: 18px;
+      color: var(--dark);
+      margin-bottom: 5px;
     }
 
     .category-info p {
-        font-size: 12px;
+      font-size: 13px;
+      color: #718575;
+      min-height: 44px;
     }
-}
 
-@media (max-width: 360px) {
-    .category-grid {
+    .view-button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 7px 20px;
+      background: var(--green);
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .view-button:hover {
+      background: var(--dark);
+    }
+
+    .message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 45px 15px;
+      color: #718575;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .contact-strip {
+      background: var(--light);
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    .contact-strip h2 {
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .contact-strip a {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 22px;
+      font-size: 14px;
+    }
+
+    @media(max-width: 1000px) {
+      .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 700px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 10px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .brand-logo {
+        width: 65px;
+        height: 65px;
+      }
+
+      .brand-name {
+        font-size: 19px;
+      }
+
+      .page-banner {
+        padding: 45px 15px;
+      }
+
+      .page-banner h1 {
+        font-size: 28px;
+      }
+
+      main {
+        padding: 30px 4% 45px;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .category-image,
+      .image-placeholder {
+        height: 150px;
+      }
+
+      .category-info {
+        padding: 10px;
+      }
+
+      .category-info h3 {
+        font-size: 16px;
+      }
+    }
+
+    @media(max-width: 380px) {
+      .category-grid {
         grid-template-columns: 1fr;
-    }
-}
-</style>
+      }
 
+      .category-image,
+      .image-placeholder {
+        height: 200px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
 
-<a class="brand" href="index.html">
-
-    <div class="brand-logo">
-        <img
-            src="https://kchkrhyngsta-maker.github.io/baan-krong-nok/Logo.JPG"
-            alt="โลโก้บ้านกรงนก"
-        >
-    </div>
+  <a href="home.html" class="brand">
+    <img src="Logo.JPG" alt="โลโก้บ้านกรงนก" class="brand-logo">
 
     <div>
-        <h1>บ้านกรงนก</h1>
-        <p>Baan Krong Nok</p>
+      <div class="brand-name">บ้านกรงนก</div>
+      <div class="brand-subtitle">Baan Krong Nok</div>
     </div>
+  </a>
 
-</a>
-
-<nav aria-label="เมนูหลัก">
-    <a href="index.html">หน้าแรก</a>
+  <nav>
+    <a href="home.html">หน้าแรก</a>
     <a href="categories.html" class="active">หมวดหมู่สินค้า</a>
-    <a href="featured.html">สินค้าแนะนำ</a>
-    <a href="about.html">เกี่ยวกับร้าน</a>
-    <a href="contact.html">ติดต่อเรา</a>
-</nav>
+    <a href="products.html">สินค้าทั้งหมด</a>
+    <a href="custom-order.html">สั่งทำตามแบบ</a>
+    <a href="cart.html">ตะกร้าสินค้า</a>
+    <a href="checkout.html">ยืนยันการสั่งซื้อ</a>
+    <a href="about-contact.html">เกี่ยวกับร้าน/ติดต่อ</a>
+    <a href="account.html">บัญชีของฉัน</a>
+  </nav>
 
 </header>
 
-<!-- PAGE BANNER -->
-
 <section class="page-banner">
-
-<h2>หมวดหมู่สินค้า</h2>
-
-<p>เลือกชมกรงนกและอุปกรณ์สำหรับนกตามประเภทที่ต้องการ</p>
-
+  <h1>หมวดหมู่สินค้า</h1>
+  <p>เลือกชมกรงนกและส่วนประกอบกรงนกจากบ้านกรงนก</p>
 </section>
 
-<!-- BREADCRUMB -->
-
 <div class="breadcrumb">
-    <a href="index.html">หน้าแรก</a> / หมวดหมู่สินค้า
+  <a href="home.html">หน้าแรก</a> / หมวดหมู่สินค้า
 </div>
-
-<!-- MAIN -->
 
 <main>
 
-<div class="section-title">
-    <h2>เลือกชมหมวดหมู่สินค้าของเรา</h2>
-    <p>มีสินค้าให้เลือกชมหลากหลายประเภทจากบ้านกรงนก</p>
-</div>
+  <div class="search-box">
+    <input
+      type="search"
+      id="searchCategory"
+      placeholder="ค้นหาหมวดหมู่สินค้า..."
+      autocomplete="off"
+    >
+  </div>
 
-<div class="category-grid" id="categoryGrid">
+  <div class="result-count" id="resultCount">
+    กำลังโหลดหมวดหมู่สินค้า...
+  </div>
 
-    <div class="status-message">
-        กำลังโหลดหมวดหมู่สินค้า...
-    </div>
-
-</div>
+  <div class="category-grid" id="categoryGrid">
+    <div class="message">กำลังโหลดหมวดหมู่สินค้า...</div>
+  </div>
 
 </main>
 
-<!-- FOOTER -->
+<section class="contact-strip">
+  <h2>ต้องการสอบถามสินค้าเพิ่มเติม?</h2>
+  <p>
+    ติดต่อบ้านกรงนกผ่าน
+    <a href="https://line.me/ti/p/aZASyIlg-H" target="_blank" rel="noopener">LINE</a>
+    หรือ
+    <a href="tel:0889732402">088-973-2402</a>
+  </p>
+</section>
 
 <footer>
-
-<p>🐦 บ้านกรงนก | Baan Krong Nok</p>
-<p>กรงนกสวยงามและอุปกรณ์สำหรับนก</p>
-<p>© <span id="year"></span> Baan Krong Nok. All Rights Reserved.</p>
-
+  <p>© 2026 บ้านกรงนก | Baan Krong Nok</p>
+  <p>ขอบคุณที่เลือกใช้บริการของเรา</p>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-/* SUPABASE SETTINGS */
-const SUPABASE_URL = 'https://acfrebknwxuybroilgqu.supabase.co';
+// =====================================
+// 1. เชื่อมต่อ Supabase
+// =====================================
 
-const SUPABASE_KEY = 'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+const SUPABASE_URL =
+'https://acfrebknwxuybroilgqu.supabase.co';
 
-const BUCKET_NAME = 'product-images';
-
-const categoryGrid = document.getElementById('categoryGrid');
-
-/* CHECK SUPABASE */
-if (!window.supabase) {
-
-    categoryGrid.innerHTML =
-        '<div class="status-message">ไม่สามารถเชื่อมต่อระบบ Supabase ได้ กรุณาลองใหม่อีกครั้ง</div>';
-
-    throw new Error('Supabase library not loaded');
-
-}
+const SUPABASE_ANON_KEY =
+'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
 
 const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
 );
 
-document.getElementById('year').textContent =
-    new Date().getFullYear();
+// =====================================
+// 2. แปลง URL รูปภาพ
+// =====================================
 
+function getPublicImageUrl(imagePath) {
 
-/* CONVERT IMAGE URL */
-function getImageUrl(imageValue) {
+  if (!imagePath) return '';
 
-    if (!imageValue) {
-        return '';
-    }
+  if (
+    imagePath.startsWith('http://') ||
+    imagePath.startsWith('https://')
+  ) {
+    return imagePath;
+  }
 
-    let imagePath = String(imageValue).trim();
+  const cleanPath = imagePath.replace(/^\/+/, '');
 
-    imagePath = imagePath.replace(/^["']|["']$/g, '');
+  return `${SUPABASE_URL}/storage/v1/object/public/product-images/${cleanPath}`;
+}
 
-    if (!imagePath) {
-        return '';
-    }
+// =====================================
+// 3. ป้องกัน HTML ที่ไม่ปลอดภัย
+// =====================================
 
-    /*
-       กรณีเป็น URL เต็มจาก Supabase
-       แก้ช่องว่างในชื่อไฟล์เป็น %20
-    */
-    if (/^https?:\/\//i.test(imagePath)) {
+function escapeHTML(value) {
 
-        return imagePath.replace(/ /g, '%20');
+  return String(value ?? '').replace(/[&<>"']/g, character => {
 
-    }
+    const entities = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    };
 
-    /*
-       กรณีเป็นชื่อไฟล์หรือพาธ
-    */
-    imagePath = imagePath.replace(/^\/+/, '');
+    return entities[character];
 
-    imagePath = imagePath.replace(
-        /^storage\/v1\/object\/public\/product-images\//,
-        ''
-    );
-
-    imagePath = imagePath.replace(
-        /^product-images\//,
-        ''
-    );
-
-    /*
-       เข้ารหัสแต่ละส่วนของชื่อไฟล์
-       รองรับช่องว่างและอักขระพิเศษ
-    */
-    const encodedPath = imagePath
-        .split('/')
-        .map(function(part) {
-            return encodeURIComponent(part);
-        })
-        .join('/');
-
-    return SUPABASE_URL +
-        '/storage/v1/object/public/' +
-        BUCKET_NAME + '/' +
-        encodedPath;
+  });
 
 }
 
+// =====================================
+// 4. กรองหมวดหมู่ที่ไม่ต้องการ
+// =====================================
 
-/* SHOW ERROR */
-function showError(message) {
+function isAllowedCategory(category) {
 
-    categoryGrid.innerHTML = '';
+  const name = String(category.name || '').toLowerCase();
 
-    const box = document.createElement('div');
+  const excludedWords = [
+    'ถาดกรงนก',
+    'ถ้วยน้ำ',
+    'ถ้วยอาหาร',
+    'ของเล่น',
+    'อาหารนก'
+  ];
 
-    box.className = 'status-message';
-
-    const text = document.createElement('p');
-
-    text.textContent = message;
-
-    const button = document.createElement('button');
-
-    button.className = 'retry-button';
-
-    button.textContent = 'ลองโหลดอีกครั้ง';
-
-    button.onclick = loadCategories;
-
-    box.appendChild(text);
-
-    box.appendChild(button);
-
-    categoryGrid.appendChild(box);
+  return !excludedWords.some(word => name.includes(word));
 
 }
 
+// =====================================
+// 5. แสดงหมวดหมู่สินค้า
+// =====================================
 
-/* CREATE CATEGORY CARD */
-function createCategoryCard(category) {
+let allCategories = [];
 
-    const card = document.createElement('a');
+function renderCategories(categories) {
 
-    card.className = 'category-card';
+  const categoryGrid =
+    document.getElementById('categoryGrid');
 
-    card.href = 'products.html?category=' +
-        encodeURIComponent(category.slug || '');
+  const resultCount =
+    document.getElementById('resultCount');
 
-    const imageWrap = document.createElement('div');
+  if (!categories.length) {
 
-    imageWrap.className = 'image-wrap';
+    categoryGrid.innerHTML = `
+      <div class="message">
+        ไม่พบหมวดหมู่สินค้าที่ค้นหา
+      </div>
+    `;
 
-    const imageUrl = getImageUrl(category.image_url);
+    resultCount.textContent = 'พบ 0 หมวดหมู่';
 
-    if (imageUrl) {
+    return;
+  }
 
-        const image = document.createElement('img');
+  resultCount.textContent =
+    `พบทั้งหมด ${categories.length} หมวดหมู่`;
 
-        image.className = 'category-image';
+  categoryGrid.innerHTML = categories.map(category => {
 
-        image.alt = category.name || 'หมวดหมู่สินค้า';
+    const image = getPublicImageUrl(category.image_url);
 
-        image.loading = 'lazy';
+    const link =
+      `products.html?category=${encodeURIComponent(category.slug || category.id)}`;
 
-        image.src = imageUrl;
+    return `
 
-        image.onerror = function() {
+      <a href="${link}" class="category-card">
 
-            console.error(
-                'โหลดรูปภาพไม่สำเร็จ:',
-                category.name,
-                imageUrl
-            );
+        ${
+          image
+          ? `
+            <img
+              class="category-image"
+              src="${escapeHTML(image)}"
+              alt="${escapeHTML(category.name)}"
+              loading="lazy"
+              onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>ไม่มีรูปภาพ</div>'"
+            >
+          `
+          : `
+            <div class="image-placeholder">
+              ไม่มีรูปภาพ
+            </div>
+          `
+        }
 
-            image.remove();
+        <div class="category-info">
 
-            const placeholder = document.createElement('div');
+          <h3>${escapeHTML(category.name)}</h3>
 
-            placeholder.className = 'image-placeholder';
+          <p>
+            ${escapeHTML(category.description || 'เลือกชมสินค้าในหมวดหมู่นี้')}
+          </p>
 
-            placeholder.textContent = 'ไม่สามารถโหลดรูปภาพได้';
+          <span class="view-button">
+            เลือกชมสินค้า
+          </span>
 
-            imageWrap.appendChild(placeholder);
+        </div>
 
-        };
+      </a>
 
-        imageWrap.appendChild(image);
+    `;
 
-    } else {
-
-        const placeholder = document.createElement('div');
-
-        placeholder.className = 'image-placeholder';
-
-        placeholder.textContent = 'ยังไม่มีรูปภาพ';
-
-        imageWrap.appendChild(placeholder);
-
-    }
-
-    const info = document.createElement('div');
-
-    info.className = 'category-info';
-
-    const title = document.createElement('h3');
-
-    title.textContent = category.name || 'หมวดหมู่สินค้า';
-
-    const description = document.createElement('p');
-
-    description.textContent =
-        category.description || 'เลือกชมสินค้าในหมวดหมู่นี้';
-
-    const button = document.createElement('span');
-
-    button.className = 'view-button';
-
-    button.textContent = 'เลือกชมสินค้า';
-
-    info.appendChild(title);
-
-    info.appendChild(description);
-
-    info.appendChild(button);
-
-    card.appendChild(imageWrap);
-
-    card.appendChild(info);
-
-    return card;
+  }).join('');
 
 }
 
+// =====================================
+// 6. โหลดหมวดหมู่จาก Supabase
+// =====================================
 
-/* LOAD CATEGORIES */
 async function loadCategories() {
 
-    categoryGrid.innerHTML =
-        '<div class="status-message">กำลังโหลดหมวดหมู่สินค้า...</div>';
+  const categoryGrid =
+    document.getElementById('categoryGrid');
 
-    try {
+  const resultCount =
+    document.getElementById('resultCount');
 
-        const { data, error } = await supabaseClient
+  try {
 
-            .from('categories')
+    const { data, error } = await supabaseClient
+      .from('categories')
+      .select('id, name, slug, description, image_url, sort_order, is_active')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true })
+      .order('id', { ascending: true });
 
-            .select('id, name, slug, description, image_url, sort_order, is_active')
+    if (error) throw error;
 
-            .eq('is_active', true)
+    allCategories = (data || []).filter(isAllowedCategory);
 
-            .order('sort_order', { ascending: true })
+    renderCategories(allCategories);
 
-            .order('id', { ascending: true });
+  } catch (error) {
 
+    console.error('โหลดหมวดหมู่ไม่สำเร็จ:', error);
 
-        if (error) {
+    resultCount.textContent = '';
 
-            throw error;
+    categoryGrid.innerHTML = `
+      <div class="message">
+        ไม่สามารถโหลดหมวดหมู่สินค้าได้
+        <br>
+        กรุณาตรวจสอบการเชื่อมต่อ Supabase และสิทธิ์การอ่านข้อมูล
+      </div>
+    `;
 
-        }
-
-
-        if (!data || data.length === 0) {
-
-            showError('ยังไม่มีหมวดหมู่สินค้าในระบบ');
-
-            return;
-
-        }
-
-
-        categoryGrid.innerHTML = '';
-
-
-        data.forEach(function(category) {
-
-            console.log(
-                'ชื่อหมวดหมู่:',
-                category.name
-            );
-
-            console.log(
-                'URL รูปภาพ:',
-                getImageUrl(category.image_url)
-            );
-
-            const card = createCategoryCard(category);
-
-            categoryGrid.appendChild(card);
-
-        });
-
-
-    } catch (error) {
-
-        console.error(
-            'Category loading error:',
-            error
-        );
-
-        showError(
-            'ไม่สามารถโหลดหมวดหมู่ได้: ' +
-            (error.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ')
-        );
-
-    }
+  }
 
 }
 
+// =====================================
+// 7. ค้นหาหมวดหมู่
+// =====================================
 
-/* START */
+document
+  .getElementById('searchCategory')
+  .addEventListener('input', function() {
+
+    const keyword = this.value
+      .trim()
+      .toLowerCase();
+
+    const filtered = allCategories.filter(category => {
+
+      const name = String(category.name || '').toLowerCase();
+
+      const description =
+        String(category.description || '').toLowerCase();
+
+      return name.includes(keyword) ||
+             description.includes(keyword);
+
+    });
+
+    renderCategories(filtered);
+
+  });
+
+// =====================================
+// 8. เริ่มต้นหน้าเว็บ
+// =====================================
+
 loadCategories();
 
 </script>
