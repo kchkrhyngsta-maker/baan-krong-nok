@@ -1,829 +1,1489 @@
 <!DOCTYPE html>
+
 <html lang="th">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ชำระเงิน | บ้านกรงนก</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
 }
 
 body {
-  font-family: 'Kanit', sans-serif;
-  background: #FAFCF7;
-  color: #294C35;
-  padding: 16px;
+
+    font-family: 'Kanit', sans-serif;
+
+    background: #FAFCF7;
+
+    color: #294C35;
+
+    line-height: 1.6;
+
+}
+
+header {
+
+    background: #285A37;
+
+    color: white;
+
+    padding: 17px 5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+.brand {
+
+    font-size: 23px;
+
+    font-weight: 600;
+
+}
+
+nav {
+
+    display: flex;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+}
+
+nav a:hover {
+
+    color: #D5EACD;
+
 }
 
 .container {
-  max-width: 720px;
-  margin: 25px auto;
+
+    max-width: 950px;
+
+    margin: 35px auto;
+
+    padding: 0 16px;
+
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 22px;
+.page-title {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
 }
 
-.header h1 {
-  color: #39764A;
-  font-size: 28px;
+.page-title h1 {
+
+    font-size: 30px;
+
+    color: #285A37;
+
 }
 
-.header p {
-  color: #718174;
+.page-title p {
+
+    color: #66806B;
+
 }
 
 .card {
-  background: white;
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 14px rgba(0,0,0,.05);
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 24px;
+
+    margin-bottom: 22px;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+
 }
 
-h2 {
-  color: #39764A;
-  font-size: 20px;
-  margin-bottom: 14px;
+.card h2 {
+
+    color: #285A37;
+
+    font-size: 21px;
+
+    margin-bottom: 16px;
+
+    border-bottom: 1px solid #E4EDE1;
+
+    padding-bottom: 10px;
+
 }
 
-.row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #edf1ed;
+.order-info {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
 }
 
-.row strong {
-  text-align: right;
+.info-box {
+
+    background: #F4F8F1;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
 }
 
-.total {
-  color: #176b39;
-  font-size: 21px;
-  font-weight: 600;
-  border: none;
+.info-box small {
+
+    color: #708574;
+
 }
 
-.status {
-  background: #fff6dc;
-  color: #805d10;
-  border-radius: 10px;
-  padding: 13px;
-  line-height: 1.7;
-  margin-top: 14px;
+.info-box strong {
+
+    display: block;
+
+    font-size: 16px;
+
+    overflow-wrap: anywhere;
+
 }
 
-.qr {
-  text-align: center;
+.product-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #E9EFE6;
+
 }
 
-.qr img {
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  border: 1px solid #e4eae4;
-  border-radius: 12px;
-  padding: 8px;
-  margin: 10px auto;
+.product-item img {
+
+    width: 70px;
+
+    height: 70px;
+
+    object-fit: cover;
+
+    border-radius: 9px;
+
+    background: #F1F5EE;
+
 }
 
-.amount {
-  color: #176b39;
-  font-size: 27px;
-  font-weight: 600;
-  margin: 10px 0;
+.product-detail {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.product-detail strong {
+
+    display: block;
+
+}
+
+.product-detail small {
+
+    color: #758779;
+
+}
+
+.product-price {
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.total-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 7px 0;
+
+}
+
+.grand-total {
+
+    border-top: 1px solid #DCE8D8;
+
+    margin-top: 10px;
+
+    padding-top: 15px;
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: #285A37;
+
+}
+
+.qr-section {
+
+    text-align: center;
+
+}
+
+.qr-image {
+
+    width: 250px;
+
+    max-width: 100%;
+
+    display: block;
+
+    margin: 15px auto;
+
+    border: 1px solid #E4EDE1;
+
+    border-radius: 12px;
+
+    padding: 8px;
+
+    background: white;
+
+}
+
+.hint {
+
+    color: #708574;
+
+    font-size: 14px;
+
 }
 
 label {
-  display: block;
-  font-weight: 500;
-  margin: 13px 0 7px;
+
+    display: block;
+
+    font-weight: 500;
+
+    margin: 15px 0 6px;
+
 }
 
 input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccd9ce;
-  border-radius: 9px;
-  font-family: inherit;
-  background: white;
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #D7E2D3;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    outline: none;
+
+}
+
+input:focus {
+
+    border-color: #39764A;
+
 }
 
 button {
-  width: 100%;
-  border: none;
-  background: #39764A;
-  color: white;
-  padding: 14px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 16px;
-  margin-top: 18px;
-  cursor: pointer;
+
+    width: 100%;
+
+    border: none;
+
+    padding: 14px;
+
+    margin-top: 20px;
+
+    border-radius: 9px;
+
+    background: #39764A;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+}
+
+button:hover {
+
+    background: #285A37;
+
 }
 
 button:disabled {
-  background: #9aada0;
-  cursor: not-allowed;
+
+    background: #9BAF9E;
+
+    cursor: not-allowed;
+
+}
+
+.status-box {
+
+    padding: 16px;
+
+    border-radius: 10px;
+
+    background: #F1F7ED;
+
+    border: 1px solid #DCEAD6;
+
+    text-align: center;
+
+    margin-top: 15px;
+
+}
+
+.status-box h3 {
+
+    color: #285A37;
+
+    margin-bottom: 5px;
+
 }
 
 .message {
-  padding: 13px;
-  border-radius: 9px;
-  margin-top: 15px;
-  display: none;
-  line-height: 1.6;
+
+    display: none;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-top: 15px;
+
+    font-size: 14px;
+
 }
 
 .error {
-  background: #ffe9e9;
-  color: #a12626;
+
+    display: block;
+
+    background: #FCECEC;
+
+    color: #A52A2A;
+
 }
 
 .success {
-  background: #e6f6eb;
-  color: #176b39;
-}
 
-.muted {
-  color: #718174;
-  font-size: 14px;
-  line-height: 1.7;
-}
+    display: block;
 
-.item {
-  padding: 10px 0;
-  border-bottom: 1px solid #edf1ed;
+    background: #EAF6E8;
+
+    color: #285A37;
+
 }
 
 .hidden {
-  display: none !important;
+
+    display: none !important;
+
 }
 
-a {
-  color: #39764A;
+footer {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: #718675;
+
+    font-size: 14px;
+
 }
 
-@media(max-width:480px) {
-  body {
-    padding: 12px;
-  }
+@media(max-width:600px) {
 
-  .card {
-    padding: 17px;
-  }
+    header {
 
-  .header h1 {
-    font-size: 24px;
-  }
+        flex-direction: column;
+
+    }
+
+    nav {
+
+        justify-content: center;
+
+    }
+
+    .order-info {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .card {
+
+        padding: 18px;
+
+    }
+
+    .product-item img {
+
+        width: 58px;
+
+        height: 58px;
+
+    }
+
+    .product-price {
+
+        font-size: 13px;
+
+    }
+
 }
+
 </style>
+
 </head>
 
 <body>
 
-<div class="container">
+<header>
 
-  <div class="header">
-    <h1>🐦 บ้านกรงนก</h1>
-    <p>Baan Krong Nok</p>
-    <p>ตรวจสอบคำสั่งซื้อและชำระเงิน</p>
-  </div>
+    <div class="brand">🐦 บ้านกรงนก</div>
 
-  <div id="loading" class="card">
-    กำลังตรวจสอบบัญชีสมาชิก...
-  </div>
+    <nav>
 
-  <div id="pageContent" class="hidden">
+        <a href="home.html">หน้าหลัก</a>
 
-    <div class="card">
-      <h2>รายละเอียดคำสั่งซื้อ</h2>
+        <a href="categories.html">หมวดหมู่สินค้า</a>
 
-      <div class="row">
-        <span>เลขคำสั่งซื้อ</span>
-        <strong id="orderNumber">-</strong>
-      </div>
+        <a href="products.html">สินค้าทั้งหมด</a>
 
-      <div id="orderItems"></div>
+        <a href="account.html">บัญชีของฉัน</a>
 
-      <div class="row">
-        <span>ยอดสินค้า</span>
-        <strong id="subtotal">0 บาท</strong>
-      </div>
+    </nav>
 
-      <div class="row">
-        <span>ค่าจัดส่ง</span>
-        <strong id="shippingFee">0 บาท</strong>
-      </div>
+</header>
 
-      <div class="row total">
-        <span>ยอดรวมที่ต้องชำระ</span>
-        <strong id="totalAmount">0 บาท</strong>
-      </div>
+<main class="container">
 
-      <div id="statusMessage" class="status"></div>
-    </div>
+    <div class="page-title">
 
-    <div id="paymentSection" class="hidden">
+        <h1>ชำระเงิน</h1>
 
-      <div class="card qr">
-        <h2>ชำระเงินผ่าน PromptPay</h2>
-
-        <p class="muted">
-          กรุณาสแกน QR Code และตรวจสอบยอดเงินก่อนโอน
-        </p>
-
-        <img
-          src="./promptpay-qr.png"
-          alt="QR Code PromptPay"
-          onerror="this.style.display='none';document.getElementById('qrError').classList.remove('hidden');"
-        >
-
-        <p id="qrError" class="muted hidden">
-          ไม่พบรูป QR Code กรุณาตรวจสอบชื่อไฟล์ใน GitHub
-        </p>
-
-        <p>ยอดเงินที่ต้องโอน</p>
-
-        <div class="amount" id="qrAmount">
-          0 บาท
-        </div>
-
-        <p class="muted">
-          กรุณาตรวจสอบชื่อผู้รับและยอดเงินในแอปธนาคารก่อนยืนยันการโอน
-        </p>
-      </div>
-
-      <div class="card">
-        <h2>แจ้งชำระเงิน</h2>
-
-        <form id="paymentForm">
-
-          <label for="paidAmount">
-            จำนวนเงินที่โอน (บาท)
-          </label>
-
-          <input
-            type="number"
-            id="paidAmount"
-            min="0.01"
-            step="0.01"
-            required
-          >
-
-          <label for="slipFile">
-            แนบหลักฐานการโอนเงิน
-          </label>
-
-          <input
-            type="file"
-            id="slipFile"
-            accept="image/jpeg,image/png,image/webp"
-            required
-          >
-
-          <p class="muted">
-            รองรับ JPG, PNG และ WEBP ขนาดไม่เกิน 5 MB
-          </p>
-
-          <button type="submit" id="submitButton">
-            ส่งหลักฐานการชำระเงิน
-          </button>
-
-        </form>
-
-        <div id="formMessage" class="message"></div>
-      </div>
+        <p>ตรวจสอบคำสั่งซื้อและแจ้งชำระเงิน</p>
 
     </div>
 
-    <div id="waitingSection" class="card hidden">
-      <h2>ขอบคุณค่ะ</h2>
-      <p>
-        ระบบได้รับข้อมูลแล้ว กรุณารอร้านตรวจสอบการชำระเงิน
-      </p>
+    <div id="loading" class="card" style="text-align:center">
+
+        กำลังโหลดข้อมูลคำสั่งซื้อ...
+
     </div>
 
-  </div>
+    <div id="mainContent" class="hidden">
 
-  <div id="errorMessage" class="card message error"></div>
+        <section class="card">
 
-  <p style="text-align:center;margin:20px;">
-    <a href="./home.html">← กลับไปหน้าร้าน</a>
-  </p>
+            <h2>ข้อมูลคำสั่งซื้อ</h2>
 
-</div>
+            <div class="order-info">
+
+                <div class="info-box">
+
+                    <small>เลขที่คำสั่งซื้อ</small>
+
+                    <strong id="orderNumber">-</strong>
+
+                </div>
+
+                <div class="info-box">
+
+                    <small>ชื่อผู้สั่งซื้อ</small>
+
+                    <strong id="customerName">-</strong>
+
+                </div>
+
+                <div class="info-box">
+
+                    <small>เบอร์โทรศัพท์</small>
+
+                    <strong id="customerPhone">-</strong>
+
+                </div>
+
+                <div class="info-box">
+
+                    <small>สถานะคำสั่งซื้อ</small>
+
+                    <strong id="orderStatus">-</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>รายการสินค้า</h2>
+
+            <div id="productList"></div>
+
+            <div class="total-row">
+
+                <span>รวมค่าสินค้า</span>
+
+                <strong id="subtotal">0.00 บาท</strong>
+
+            </div>
+
+            <div class="total-row">
+
+                <span>ค่าจัดส่ง</span>
+
+                <strong id="shippingFee">0.00 บาท</strong>
+
+            </div>
+
+            <div class="total-row grand-total">
+
+                <span>ยอดชำระทั้งหมด</span>
+
+                <span id="totalAmount">0.00 บาท</span>
+
+            </div>
+
+        </section>
+
+        <section id="paymentSection" class="card hidden">
+
+            <h2>ชำระเงินผ่านพร้อมเพย์</h2>
+
+            <div class="qr-section">
+
+                <p>สแกน QR Code เพื่อชำระเงิน</p>
+
+                <img
+
+                    src="./promptpay-qr.png"
+
+                    alt="QR Code พร้อมเพย์"
+
+                    class="qr-image"
+
+                    onerror="this.style.display='none'; document.getElementById('qrError').classList.remove('hidden');"
+
+                >
+
+                <p id="qrError" class="hint hidden">
+
+                    ไม่พบไฟล์ promptpay-qr.png กรุณาตรวจสอบไฟล์ QR Code
+
+                </p>
+
+                <p class="hint">
+
+                    กรุณาตรวจสอบยอดเงินก่อนยืนยันการชำระเงิน
+
+                </p>
+
+            </div>
+
+            <form id="paymentForm">
+
+                <label for="paidAmount">
+
+                    จำนวนเงินที่โอน (บาท)
+
+                </label>
+
+                <input
+
+                    type="number"
+
+                    id="paidAmount"
+
+                    min="0.01"
+
+                    step="0.01"
+
+                    placeholder="กรอกจำนวนเงิน"
+
+                    required
+
+                >
+
+                <label for="slipFile">
+
+                    แนบหลักฐานการโอนเงิน
+
+                </label>
+
+                <input
+
+                    type="file"
+
+                    id="slipFile"
+
+                    accept="image/jpeg,image/png,image/webp"
+
+                    required
+
+                >
+
+                <p class="hint">
+
+                    รองรับ JPG, PNG และ WEBP ขนาดไม่เกิน 5 MB
+
+                </p>
+
+                <div id="message" class="message"></div>
+
+                <button type="submit" id="submitButton">
+
+                    ยืนยันการชำระเงิน
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <section id="waitingSection" class="card hidden">
+
+            <div class="status-box">
+
+                <h3>ส่งข้อมูลเรียบร้อยแล้ว</h3>
+
+                <p>
+
+                    ระบบได้รับข้อมูลการแจ้งชำระเงินของคุณแล้ว
+
+                </p>
+
+                <p>
+
+                    กรุณารอร้านตรวจสอบหลักฐานการชำระเงิน
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="cancelSection" class="card hidden">
+
+            <div class="status-box">
+
+                <h3>คำสั่งซื้อนี้ถูกยกเลิก</h3>
+
+                <p>กรุณาติดต่อร้านหากต้องการสอบถามรายละเอียด</p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    บ้านกรงนก | Baan Krong Nok
+
+    <br>
+
+    กรงนกสวยงามและอุปกรณ์กรงนก
+
+</footer>
 
 <script>
 
-/* =====================================
-   SUPABASE CONFIGURATION
-===================================== */
+/* ===================================
+
+   SUPABASE CONFIG
+
+=================================== */
 
 const SUPABASE_URL =
-  'https://acfrebknwxuybroilgqu.supabase.co';
+
+    'https://acfrebknwxuybroilgqu.supabase.co';
 
 const SUPABASE_KEY =
-  'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+
+    'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+
+const PAYMENT_BUCKET = 'payment-slips 1';
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+
+    SUPABASE_URL,
+
+    SUPABASE_KEY
+
 );
 
-/* ชื่อ Bucket จริง */
-const PAYMENT_BUCKET = 'payment-slips';
+/* ===================================
 
-/* =====================================
-   VARIABLES
-===================================== */
+   GLOBAL VARIABLES
 
-const params = new URLSearchParams(location.search);
+=================================== */
+
+let currentUser = null;
+
+let currentOrder = null;
+
+let paymentToken = null;
+
+const params = new URLSearchParams(window.location.search);
 
 const orderId = params.get('order_id');
 
-let paymentToken = params.get('token');
-let currentOrder = null;
-let currentUser = null;
-let authReady = false;
-let submittingPayment = false;
+/* ===================================
 
-/* =====================================
-   AUTHENTICATION
-===================================== */
+   ELEMENTS
 
-function redirectToLogin() {
-  location.replace('./index.html');
+=================================== */
+
+const loading = document.getElementById('loading');
+
+const mainContent = document.getElementById('mainContent');
+
+const paymentSection = document.getElementById('paymentSection');
+
+const waitingSection = document.getElementById('waitingSection');
+
+const cancelSection = document.getElementById('cancelSection');
+
+const paymentForm = document.getElementById('paymentForm');
+
+const submitButton = document.getElementById('submitButton');
+
+const messageBox = document.getElementById('message');
+
+/* ===================================
+
+   FORMAT MONEY
+
+=================================== */
+
+function formatMoney(value) {
+
+    return Number(value || 0).toLocaleString('th-TH', {
+
+        minimumFractionDigits: 2,
+
+        maximumFractionDigits: 2
+
+    }) + ' บาท';
+
 }
+
+/* ===================================
+
+   SHOW MESSAGE
+
+=================================== */
+
+function showMessage(message, type) {
+
+    messageBox.textContent = message;
+
+    messageBox.className = 'message ' + type;
+
+}
+
+/* ===================================
+
+   STATUS TEXT
+
+=================================== */
+
+function getStatusText(status) {
+
+    const statuses = {
+
+        pending: 'รอร้านตรวจสอบคำสั่งซื้อ',
+
+        awaiting_payment: 'รอชำระเงิน',
+
+        payment_review: 'รอตรวจสอบการชำระเงิน',
+
+        paid: 'ชำระเงินแล้ว',
+
+        processing: 'กำลังดำเนินการ',
+
+        shipped: 'จัดส่งแล้ว',
+
+        completed: 'สำเร็จ',
+
+        cancelled: 'ยกเลิก'
+
+    };
+
+    return statuses[status] || status;
+
+}
+
+/* ===================================
+
+   CHECK LOGIN
+
+=================================== */
 
 async function checkLogin() {
 
-  const { data, error } =
-    await supabaseClient.auth.getSession();
+    const { data, error } =
 
-  if (error || !data.session) {
-    redirectToLogin();
-    return false;
-  }
+        await supabaseClient.auth.getUser();
 
-  currentUser = data.session.user;
-  authReady = true;
+    if (error || !data.user) {
 
-  return true;
-}
+        window.location.href = 'index.html';
 
-supabaseClient.auth.onAuthStateChange(
-  (event, session) => {
+        return false;
 
-    if (event === 'SIGNED_OUT' || !session) {
-      redirectToLogin();
-      return;
     }
 
-    currentUser = session.user;
-  }
-);
+    currentUser = data.user;
 
-/* =====================================
-   HELPER FUNCTIONS
-===================================== */
+    return true;
 
-function formatPrice(value) {
-
-  return Number(value || 0).toLocaleString('th-TH', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }) + ' บาท';
 }
 
-function escapeHTML(value) {
+/* ===================================
 
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;'
-  })[char]);
-}
-
-function showError(message) {
-
-  const box = document.getElementById('errorMessage');
-
-  box.textContent = message;
-  box.style.display = 'block';
-}
-
-function showFormMessage(message, type) {
-
-  const box = document.getElementById('formMessage');
-
-  box.textContent = message;
-  box.className = 'message ' + type;
-  box.style.display = 'block';
-}
-
-/* =====================================
    GET PAYMENT TOKEN
-===================================== */
+
+=================================== */
 
 async function getPaymentToken() {
 
-  if (paymentToken) {
-    return paymentToken;
-  }
+    const { data, error } = await supabaseClient.rpc(
 
-  const { data, error } = await supabaseClient.rpc(
-    'get_my_order_payment_access',
-    {
-      p_order_id: Number(orderId)
-    }
-  );
+        'get_my_order_payment_access',
 
-  if (error) throw error;
+        {
 
-  if (!data) {
-    throw new Error(
-      'ไม่พบสิทธิ์เข้าถึงคำสั่งซื้อ'
+            p_order_id: Number(orderId)
+
+        }
+
     );
-  }
 
-  paymentToken = data;
+    if (error) {
 
-  return paymentToken;
+        throw new Error(error.message);
+
+    }
+
+    if (!data) {
+
+        throw new Error('ไม่สามารถตรวจสอบสิทธิ์การชำระเงินได้');
+
+    }
+
+    return data;
+
 }
 
-/* =====================================
+/* ===================================
+
    LOAD ORDER
-===================================== */
+
+=================================== */
 
 async function loadOrder() {
 
-  if (!orderId || !/^[1-9]\d*$/.test(orderId)) {
-    throw new Error('ไม่พบหมายเลขคำสั่งซื้อ');
-  }
+    const { data, error } = await supabaseClient.rpc(
 
-  const token = await getPaymentToken();
+        'get_public_order_for_payment',
 
-  const { data, error } = await supabaseClient.rpc(
-    'get_public_order_for_payment',
-    {
-      p_order_id: Number(orderId),
-      p_payment_token: token
+        {
+
+            p_order_id: Number(orderId),
+
+            p_payment_token: paymentToken
+
+        }
+
+    );
+
+    if (error) {
+
+        throw new Error(error.message);
+
     }
-  );
 
-  if (error) throw error;
+    if (!data || !data.success) {
 
-  if (!data || !data.success) {
-    throw new Error('ไม่สามารถตรวจสอบคำสั่งซื้อได้');
-  }
+        throw new Error('ไม่พบข้อมูลคำสั่งซื้อ');
 
-  currentOrder = data;
+    }
 
-  document.getElementById('orderNumber').textContent =
-    data.order_number || '-';
+    currentOrder = data;
 
-  document.getElementById('subtotal').textContent =
-    formatPrice(data.subtotal);
+    renderOrder();
 
-  document.getElementById('shippingFee').textContent =
-    formatPrice(data.shipping_fee);
-
-  document.getElementById('totalAmount').textContent =
-    formatPrice(data.total_amount);
-
-  document.getElementById('qrAmount').textContent =
-    formatPrice(data.total_amount);
-
-  document.getElementById('paidAmount').value =
-    Number(data.total_amount).toFixed(2);
-
-  const itemsHTML = (data.items || []).map(item => `
-    <div class="item">
-      <strong>${escapeHTML(item.product_name)}</strong>
-      <div class="muted">
-        ${formatPrice(item.unit_price)}
-        × ${Number(item.quantity)}
-        = ${formatPrice(item.subtotal)}
-      </div>
-    </div>
-  `).join('');
-
-  document.getElementById('orderItems').innerHTML =
-    itemsHTML;
-
-  const statusBox =
-    document.getElementById('statusMessage');
-
-  const paymentSection =
-    document.getElementById('paymentSection');
-
-  const waitingSection =
-    document.getElementById('waitingSection');
-
-  if (data.order_status === 'awaiting_payment') {
-
-    statusBox.textContent =
-      'ร้านยืนยันยอดชำระแล้ว สามารถสแกน QR Code และส่งสลิปได้';
-
-    paymentSection.classList.remove('hidden');
-
-  } else if (
-    data.order_status === 'payment_review' ||
-    data.order_status === 'paid' ||
-    data.order_status === 'processing' ||
-    data.order_status === 'shipped' ||
-    data.order_status === 'completed'
-  ) {
-
-    statusBox.textContent =
-      data.order_status === 'payment_review'
-        ? 'ร้านได้รับหลักฐานแล้ว กำลังตรวจสอบการชำระเงิน'
-        : 'คำสั่งซื้อของคุณอยู่ในขั้นตอนดำเนินการ';
-
-    waitingSection.classList.remove('hidden');
-
-  } else if (data.order_status === 'cancelled') {
-
-    statusBox.textContent =
-      'คำสั่งซื้อนี้ถูกยกเลิกแล้ว';
-
-  } else {
-
-    statusBox.textContent =
-      'กรุณารอร้านตรวจสอบคำสั่งซื้อและยืนยันยอดชำระก่อนค่ะ';
-  }
-
-  document.getElementById('loading').classList.add('hidden');
-
-  document.getElementById('pageContent')
-    .classList.remove('hidden');
 }
 
-/* =====================================
-   SUBMIT PAYMENT SLIP
-===================================== */
+/* ===================================
 
-document.getElementById('paymentForm').addEventListener(
-  'submit',
-  async function(event) {
+   RENDER ORDER
+
+=================================== */
+
+function renderOrder() {
+
+    document.getElementById('orderNumber').textContent =
+
+        currentOrder.order_number || '-';
+
+    document.getElementById('customerName').textContent =
+
+        currentOrder.customer_name || '-';
+
+    document.getElementById('customerPhone').textContent =
+
+        currentOrder.phone || '-';
+
+    document.getElementById('orderStatus').textContent =
+
+        getStatusText(currentOrder.order_status);
+
+    document.getElementById('subtotal').textContent =
+
+        formatMoney(currentOrder.subtotal);
+
+    document.getElementById('shippingFee').textContent =
+
+        formatMoney(currentOrder.shipping_fee);
+
+    document.getElementById('totalAmount').textContent =
+
+        formatMoney(currentOrder.total_amount);
+
+    const productList = document.getElementById('productList');
+
+    productList.innerHTML = '';
+
+    const items = currentOrder.items || [];
+
+    if (items.length === 0) {
+
+        productList.innerHTML =
+
+            '<p class="hint">ไม่พบรายการสินค้า</p>';
+
+    } else {
+
+        items.forEach(item => {
+
+            const row = document.createElement('div');
+
+            row.className = 'product-item';
+
+            const img = document.createElement('img');
+
+            img.src = item.product_image || '';
+
+            img.alt = item.product_name || 'สินค้า';
+
+            img.onerror = function() {
+
+                this.style.display = 'none';
+
+            };
+
+            const detail = document.createElement('div');
+
+            detail.className = 'product-detail';
+
+            const name = document.createElement('strong');
+
+            name.textContent = item.product_name || 'สินค้า';
+
+            const quantity = document.createElement('small');
+
+            quantity.textContent =
+
+                'จำนวน ' + item.quantity + ' ชิ้น';
+
+            detail.appendChild(name);
+
+            detail.appendChild(quantity);
+
+            const price = document.createElement('div');
+
+            price.className = 'product-price';
+
+            price.textContent = formatMoney(item.subtotal);
+
+            row.appendChild(img);
+
+            row.appendChild(detail);
+
+            row.appendChild(price);
+
+            productList.appendChild(row);
+
+        });
+
+    }
+
+    const status = currentOrder.order_status;
+
+    paymentSection.classList.add('hidden');
+
+    waitingSection.classList.add('hidden');
+
+    cancelSection.classList.add('hidden');
+
+    if (status === 'awaiting_payment') {
+
+        paymentSection.classList.remove('hidden');
+
+        document.getElementById('paidAmount').value =
+
+            Number(currentOrder.total_amount).toFixed(2);
+
+    } else if (
+
+        [
+
+            'payment_review',
+
+            'paid',
+
+            'processing',
+
+            'shipped',
+
+            'completed'
+
+        ].includes(status)
+
+    ) {
+
+        waitingSection.classList.remove('hidden');
+
+        const waitingTitle =
+
+            waitingSection.querySelector('h3');
+
+        const waitingText =
+
+            waitingSection.querySelectorAll('p');
+
+        if (status === 'payment_review') {
+
+            waitingTitle.textContent = 'รอตรวจสอบการชำระเงิน';
+
+            waitingText[0].textContent =
+
+                'ร้านได้รับข้อมูลการแจ้งชำระเงินแล้ว';
+
+            waitingText[1].textContent =
+
+                'กรุณารอการตรวจสอบจากร้าน';
+
+        }
+
+        if (status === 'paid') {
+
+            waitingTitle.textContent = 'ชำระเงินเรียบร้อยแล้ว';
+
+            waitingText[0].textContent =
+
+                'ร้านตรวจสอบการชำระเงินเรียบร้อยแล้ว';
+
+            waitingText[1].textContent =
+
+                'ขอบคุณที่ใช้บริการบ้านกรงนก';
+
+        }
+
+    } else if (status === 'cancelled') {
+
+        cancelSection.classList.remove('hidden');
+
+    } else {
+
+        waitingSection.classList.remove('hidden');
+
+        waitingSection.querySelector('h3').textContent =
+
+            'รอร้านยืนยันคำสั่งซื้อ';
+
+        waitingSection.querySelectorAll('p')[0].textContent =
+
+            'ร้านกำลังตรวจสอบคำสั่งซื้อและยอดชำระ';
+
+        waitingSection.querySelectorAll('p')[1].textContent =
+
+            'เมื่อร้านยืนยันแล้ว คุณจะสามารถแจ้งชำระเงินได้';
+
+    }
+
+}
+
+/* ===================================
+
+   SUBMIT PAYMENT
+
+=================================== */
+
+paymentForm.addEventListener('submit', async function(event) {
 
     event.preventDefault();
 
-    if (!authReady || !currentUser) {
-      redirectToLogin();
-      return;
+    if (!currentUser || !currentOrder || !paymentToken) {
+
+        showMessage('ไม่พบข้อมูลผู้ใช้หรือคำสั่งซื้อ', 'error');
+
+        return;
+
     }
 
-    if (submittingPayment) return;
+    const amountInput =
 
-    const button =
-      document.getElementById('submitButton');
+        document.getElementById('paidAmount');
 
-    const amount = Number(
-      document.getElementById('paidAmount').value
-    );
+    const fileInput =
 
-    const file =
-      document.getElementById('slipFile').files[0];
+        document.getElementById('slipFile');
 
-    if (!currentOrder ||
-        currentOrder.order_status !== 'awaiting_payment') {
+    const amount = Number(amountInput.value);
 
-      showFormMessage(
-        'คำสั่งซื้อนี้ยังไม่พร้อมรับชำระเงิน',
-        'error'
-      );
+    const file = fileInput.files[0];
 
-      return;
+    const total = Number(currentOrder.total_amount);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        showMessage('กรุณากรอกจำนวนเงินให้ถูกต้อง', 'error');
+
+        return;
+
     }
 
-    if (
-      !Number.isFinite(amount) ||
-      amount <= 0 ||
-      amount !== Number(currentOrder.total_amount)
-    ) {
+    if (Math.abs(amount - total) > 0.001) {
 
-      showFormMessage(
-        'จำนวนเงินไม่ตรงกับยอดที่ต้องชำระ',
-        'error'
-      );
+        showMessage(
 
-      return;
+            'จำนวนเงินไม่ตรงกับยอดที่ต้องชำระ ' +
+
+            formatMoney(total),
+
+            'error'
+
+        );
+
+        return;
+
     }
 
     if (!file) {
 
-      showFormMessage(
-        'กรุณาเลือกไฟล์สลิป',
-        'error'
-      );
+        showMessage('กรุณาแนบหลักฐานการโอนเงิน', 'error');
 
-      return;
+        return;
+
     }
 
     const allowedTypes = [
-      'image/jpeg',
-      'image/png',
-      'image/webp'
+
+        'image/jpeg',
+
+        'image/png',
+
+        'image/webp'
+
     ];
 
     if (!allowedTypes.includes(file.type)) {
 
-      showFormMessage(
-        'รองรับเฉพาะ JPG, PNG และ WEBP',
-        'error'
-      );
+        showMessage(
 
-      return;
+            'รองรับเฉพาะไฟล์ JPG, PNG และ WEBP',
+
+            'error'
+
+        );
+
+        return;
+
     }
 
     if (file.size > 5 * 1024 * 1024) {
 
-      showFormMessage(
-        'ไฟล์ต้องมีขนาดไม่เกิน 5 MB',
-        'error'
-      );
+        showMessage(
 
-      return;
+            'ไฟล์ต้องมีขนาดไม่เกิน 5 MB',
+
+            'error'
+
+        );
+
+        return;
+
     }
 
-    submittingPayment = true;
-    button.disabled = true;
-    button.textContent = 'กำลังส่งข้อมูล...';
+    submitButton.disabled = true;
+
+    submitButton.textContent = 'กำลังส่งข้อมูล...';
 
     let uploadedPath = null;
 
     try {
 
-      const {
-        data: sessionData,
-        error: sessionError
-      } = await supabaseClient.auth.getSession();
+        const extension = file.name
 
-      if (sessionError || !sessionData.session) {
-        redirectToLogin();
-        return;
-      }
+            .split('.')
 
-      currentUser = sessionData.session.user;
+            .pop()
 
-      const token = await getPaymentToken();
+            .toLowerCase()
 
-      const extension = file.name
-        .split('.')
-        .pop()
-        .toLowerCase();
+            .replace(/[^a-z0-9]/g, '');
 
-      const safeName =
-        Date.now() + '-' +
-        Math.random().toString(36).slice(2) +
-        '.' + extension;
+        const safeName =
 
-      /*
-        โฟลเดอร์แรกเป็น user ID
-        ให้ตรงกับ Storage Policy
-      */
+            Date.now() + '-' +
 
-      uploadedPath =
-        currentUser.id + '/' +
-        orderId + '/' +
-        safeName;
+            Math.random().toString(36).slice(2, 10) +
 
-      /* Upload slip */
+            '.' + extension;
 
-      const { error: uploadError } =
-        await supabaseClient.storage
-          .from(PAYMENT_BUCKET)
-          .upload(uploadedPath, file, {
-            cacheControl: '3600',
-            upsert: false,
-            contentType: file.type
-          });
+        uploadedPath =
 
-      if (uploadError) throw uploadError;
+            currentUser.id + '/' +
 
-      /*
-        ส่งข้อมูลให้ RPC ตรวจสอบ Token
-        และบันทึกการชำระเงิน
-      */
+            orderId + '/' +
 
-      const {
-        data,
-        error: submitError
-      } = await supabaseClient.rpc(
-        'submit_public_payment',
-        {
-          p_order_id: Number(orderId),
-          p_payment_token: token,
-          p_amount: amount,
-          p_slip_path: uploadedPath
+            safeName;
+
+        /* Upload slip */
+
+        const { error: uploadError } =
+
+            await supabaseClient.storage
+
+                .from(PAYMENT_BUCKET)
+
+                .upload(uploadedPath, file, {
+
+                    cacheControl: '3600',
+
+                    upsert: false,
+
+                    contentType: file.type
+
+                });
+
+        if (uploadError) {
+
+            throw new Error(
+
+                'อัปโหลดสลิปไม่สำเร็จ: ' +
+
+                uploadError.message
+
+            );
+
         }
-      );
 
-      if (submitError) throw submitError;
+        /* Save payment information */
 
-      if (!data || !data.success) {
-        throw new Error(
-          'ไม่สามารถบันทึกหลักฐานการชำระเงินได้'
+        const { data, error } =
+
+            await supabaseClient.rpc(
+
+                'submit_public_payment',
+
+                {
+
+                    p_order_id: Number(orderId),
+
+                    p_payment_token: paymentToken,
+
+                    p_amount: amount,
+
+                    p_slip_path: uploadedPath
+
+                }
+
+            );
+
+        if (error) {
+
+            /* Remove uploaded slip if saving fails */
+
+            await supabaseClient.storage
+
+                .from(PAYMENT_BUCKET)
+
+                .remove([uploadedPath]);
+
+            uploadedPath = null;
+
+            throw new Error(error.message);
+
+        }
+
+        if (!data || !data.success) {
+
+            throw new Error('ไม่สามารถบันทึกข้อมูลการชำระเงินได้');
+
+        }
+
+        showMessage(
+
+            'แจ้งชำระเงินเรียบร้อยแล้ว',
+
+            'success'
+
         );
-      }
 
-      document.getElementById('paymentSection')
-        .classList.add('hidden');
+        paymentForm.classList.add('hidden');
 
-      document.getElementById('waitingSection')
-        .classList.remove('hidden');
+        paymentSection.classList.add('hidden');
 
-      document.getElementById('statusMessage').textContent =
-        'ส่งหลักฐานเรียบร้อยแล้ว กรุณารอร้านตรวจสอบ';
+        waitingSection.classList.remove('hidden');
 
-      showFormMessage(
-        'ส่งหลักฐานการชำระเงินสำเร็จแล้วค่ะ',
-        'success'
-      );
+        waitingSection.querySelector('h3').textContent =
+
+            'ส่งข้อมูลเรียบร้อยแล้ว';
+
+        waitingSection.querySelectorAll('p')[0].textContent =
+
+            'ระบบได้รับข้อมูลการแจ้งชำระเงินของคุณแล้ว';
+
+        waitingSection.querySelectorAll('p')[1].textContent =
+
+            'กรุณารอร้านตรวจสอบหลักฐานการชำระเงิน';
 
     } catch (error) {
 
-      console.error('Payment error:', error);
+        console.error('Payment error:', error);
 
-      /*
-        หากบันทึกข้อมูลไม่สำเร็จ
-        ลบไฟล์ที่อัปโหลดค้างไว้
-      */
+        showMessage(
 
-      if (uploadedPath) {
+            error.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่',
 
-        const { error: removeError } =
-          await supabaseClient.storage
-            .from(PAYMENT_BUCKET)
-            .remove([uploadedPath]);
+            'error'
 
-        if (removeError) {
-          console.error('Remove slip error:', removeError);
-        }
-      }
+        );
 
-      showFormMessage(
-        error.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่',
-        'error'
-      );
+    } finally {
 
-      button.disabled = false;
-      button.textContent =
-        'ส่งหลักฐานการชำระเงิน';
+        submitButton.disabled = false;
 
-      submittingPayment = false;
+        submitButton.textContent = 'ยืนยันการชำระเงิน';
+
     }
-  }
-);
 
-/* =====================================
+});
+
+/* ===================================
+
    INITIALIZE
-===================================== */
 
-async function initializePayment() {
+=================================== */
 
-  try {
+async function initialize() {
 
-    const loggedIn = await checkLogin();
+    try {
 
-    if (!loggedIn) return;
+        if (!orderId || !/^\d+$/.test(orderId)) {
 
-    document.body.style.visibility = 'visible';
+            throw new Error('ไม่พบหมายเลขคำสั่งซื้อที่ถูกต้อง');
 
-    await loadOrder();
+        }
 
-  } catch (error) {
+        const loggedIn = await checkLogin();
 
-    console.error('Initialize error:', error);
+        if (!loggedIn) return;
 
-    document.getElementById('loading')
-      .classList.add('hidden');
+        paymentToken = await getPaymentToken();
 
-    showError(
-      error.message || 'ไม่สามารถโหลดข้อมูลคำสั่งซื้อได้'
-    );
-  }
+        await loadOrder();
+
+        loading.classList.add('hidden');
+
+        mainContent.classList.remove('hidden');
+
+    } catch (error) {
+
+        console.error(error);
+
+        loading.textContent =
+
+            'ไม่สามารถโหลดข้อมูลได้: ' + error.message;
+
+    }
+
 }
 
-initializePayment();
+initialize();
 
 </script>
 
 </body>
+
 </html>
