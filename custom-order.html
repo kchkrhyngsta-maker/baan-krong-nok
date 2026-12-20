@@ -1,597 +1,235 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สั่งทำสินค้าตามแบบ | บ้านกรงนก</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <title>สั่งทำสินค้าตามแบบ | บ้านกรงนก</title>
-  <meta name="description" content="บริการรับสั่งทำกรงนกและส่วนประกอบกรงนกตามแบบที่ลูกค้าต้องการ">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Kanit', sans-serif;
-      background: #FAFCF7;
-      color: #294C35;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    header {
-      background: white;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-inner {
-      max-width: 1200px;
-      margin: auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      width: 65px;
-      height: 65px;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-
-    .brand h1 {
-      font-size: 21px;
-      color: #285A37;
-    }
-
-    .brand p {
-      font-size: 12px;
-      color: #718575;
-    }
-
-    nav {
-      display: flex;
-      gap: 17px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    nav a {
-      font-size: 14px;
-      color: #294C35;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: #39764A;
-      font-weight: 600;
-    }
-
-    .page-banner {
-      background: linear-gradient(135deg, #285A37, #5D9467);
-      color: white;
-      text-align: center;
-      padding: 48px 20px;
-    }
-
-    .page-banner h2 {
-      font-size: 31px;
-      margin-bottom: 8px;
-    }
-
-    .page-banner p {
-      font-size: 15px;
-    }
-
-    .breadcrumb {
-      max-width: 1000px;
-      margin: 20px auto;
-      padding: 0 20px;
-      font-size: 13px;
-      color: #718575;
-    }
-
-    .breadcrumb a {
-      color: #39764A;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 10px 20px 50px;
-    }
-
-    .intro {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .intro h2 {
-      font-size: 25px;
-      color: #285A37;
-      margin-bottom: 8px;
-    }
-
-    .intro p {
-      font-size: 14px;
-      color: #718575;
-      line-height: 1.8;
-    }
-
-    .form-card {
-      background: white;
-      padding: 28px;
-      border-radius: 17px;
-      box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-    }
-
-    .form-title {
-      font-size: 20px;
-      color: #285A37;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #E6EEE5;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 7px;
-    }
-
-    .required {
-      color: #C74B4B;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #DCE7DC;
-      border-radius: 9px;
-      background: #FAFCF7;
-      color: #294C35;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: #39764A;
-      box-shadow: 0 0 0 2px rgba(57,118,74,0.08);
-    }
-
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    .hint {
-      font-size: 12px;
-      color: #849486;
-      margin-top: 6px;
-    }
-
-    .notice {
-      background: #EAF3E8;
-      padding: 17px;
-      border-radius: 10px;
-      font-size: 13px;
-      line-height: 1.9;
-      margin: 8px 0 22px;
-    }
-
-    .notice strong {
-      color: #285A37;
-    }
-
-    .submit-button {
-      width: 100%;
-      padding: 14px;
-      background: #39764A;
-      color: white;
-      border: none;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .submit-button:hover {
-      background: #285A37;
-    }
-
-    .submit-button:disabled {
-      background: #9AAA9B;
-      cursor: not-allowed;
-    }
-
-    .contact-help {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 13px;
-      color: #718575;
-      line-height: 1.8;
-    }
-
-    .contact-help a {
-      color: #39764A;
-      font-weight: 600;
-    }
-
-    .contact-strip {
-      background: #EAF3E8;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 14px;
-      line-height: 2;
-    }
-
-    .contact-strip a {
-      color: #285A37;
-      font-weight: 500;
-    }
-
-    footer {
-      background: #285A37;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      font-size: 13px;
-    }
-
-    @media (max-width: 700px) {
-      .header-inner {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 12px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .form-card {
-        padding: 18px;
-      }
-
-      .page-banner h2 {
-        font-size: 26px;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Kanit',sans-serif;background:#FAFCF7;color:#294C35}
+body.auth-checking{visibility:hidden}
+header{background:#285A37;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header a{color:white;text-decoration:none;margin-left:15px}
+.logo{font-size:22px;font-weight:600}
+.container{max-width:850px;margin:35px auto;padding:0 16px}
+.card{background:white;padding:25px;border-radius:18px;box-shadow:0 3px 15px #0000000d}
+h1{text-align:center;color:#285A37}
+.subtitle{text-align:center;color:#718477;margin-bottom:25px}
+label{display:block;margin:15px 0 6px;font-weight:500}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfd2;border-radius:9px;font-family:inherit;font-size:15px;background:white;color:#294C35}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.btn{width:100%;padding:14px;background:#39764A;color:white;border:0;border-radius:10px;font-family:inherit;font-size:17px;margin-top:22px;cursor:pointer}
+.btn:disabled{background:#999}
+.note{background:#EDF5E9;padding:15px;border-radius:10px;line-height:1.8;margin:20px 0}
+.status{text-align:center;margin-top:15px}
+.back{display:inline-block;margin-top:18px;color:#39764A;text-decoration:none}
+footer{text-align:center;background:#EDF5E9;padding:25px;margin-top:40px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.card{padding:18px}header{justify-content:center}header nav{text-align:center}}
+</style>
 </head>
 
-<body>
+<body class="auth-checking">
 
 <header>
-  <div class="header-inner">
-
-    <a href="home.html" class="brand">
-      <img src="Logo.JPG" alt="โลโก้บ้านกรงนก">
-      <div>
-        <h1>บ้านกรงนก</h1>
-        <p>Baan Krong Nok</p>
-      </div>
-    </a>
-
-    <nav>
-      <a href="home.html">หน้าหลัก</a>
-      <a href="categories.html">หมวดหมู่สินค้า</a>
-      <a href="products.html">สินค้าทั้งหมด</a>
-      <a href="custom-order.html" class="active">สั่งทำสินค้า</a>
-      <a href="cart.html">ตะกร้าสินค้า</a>
-      <a href="about-contact.html">ติดต่อเรา</a>
-    </nav>
-
-  </div>
+  <div class="logo">🐦 บ้านกรงนก</div>
+  <nav>
+    <a href="home.html">หน้าหลัก</a>
+    <a href="categories.html">หมวดหมู่</a>
+    <a href="products.html">สินค้า</a>
+    <a href="cart.html">ตะกร้า</a>
+  </nav>
 </header>
 
-<section class="page-banner">
-  <h2>สั่งทำสินค้าตามแบบ</h2>
-  <p>ออกแบบสินค้าในแบบที่คุณต้องการ กับบ้านกรงนก</p>
-</section>
-
-<div class="breadcrumb">
-  <a href="home.html">หน้าหลัก</a> / สั่งทำสินค้าตามแบบ
-</div>
-
 <main class="container">
+  <section class="card">
+    <h1>สั่งทำสินค้าตามแบบ</h1>
+    <p class="subtitle">แจ้งรายละเอียดงานที่ต้องการให้ร้านบ้านกรงนกทราบ</p>
 
-  <section class="intro">
-    <h2>บริการรับสั่งทำตามแบบลูกค้า</h2>
-    <p>
-      บ้านกรงนกรับสั่งทำกรงนกและส่วนประกอบกรงนก<br>
-      สามารถแจ้งขนาด รูปแบบ และรายละเอียดที่ต้องการได้
-    </p>
-  </section>
-
-  <section class="form-card">
-
-    <h3 class="form-title">แบบฟอร์มสั่งทำสินค้า</h3>
-
-    <form id="customOrderForm">
-
-      <div class="form-grid">
-
-        <div class="form-group">
-          <label for="customerName">
-            ชื่อผู้สั่งทำ <span class="required">*</span>
-          </label>
-          <input
-            type="text"
-            id="customerName"
-            placeholder="กรอกชื่อของคุณ"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="phone">
-            เบอร์โทรศัพท์ <span class="required">*</span>
-          </label>
-          <input
-            type="tel"
-            id="phone"
-            placeholder="เช่น 08XXXXXXXX"
-            pattern="[0-9+\-\s]{9,15}"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="productType">
-            ประเภทสินค้าที่ต้องการ <span class="required">*</span>
-          </label>
-
-          <select id="productType" required>
-            <option value="">-- เลือกประเภทสินค้า --</option>
-            <option value="กรงนกสวยงามทำมือ">กรงนกสวยงามทำมือ</option>
-            <option value="ซี่ดอกกรงนก">ซี่ดอกกรงนก</option>
-            <option value="สะพานกรงนก">สะพานกรงนก</option>
-            <option value="ส่วนประกอบกรงนก">ส่วนประกอบกรงนก</option>
-            <option value="งานสั่งทำอื่น ๆ ที่เกี่ยวข้องกับกรงนก">งานสั่งทำอื่น ๆ ที่เกี่ยวข้องกับกรงนก</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="quantity">
-            จำนวนที่ต้องการ <span class="required">*</span>
-          </label>
-          <input
-            type="number"
-            id="quantity"
-            min="1"
-            max="999"
-            value="1"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="width">ความกว้าง</label>
-          <input
-            type="text"
-            id="width"
-            placeholder="เช่น 30 เซนติเมตร"
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="height">ความสูง</label>
-          <input
-            type="text"
-            id="height"
-            placeholder="เช่น 50 เซนติเมตร"
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="length">ความยาว</label>
-          <input
-            type="text"
-            id="length"
-            placeholder="เช่น 40 เซนติเมตร"
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="budget">งบประมาณโดยประมาณ</label>
-          <input
-            type="number"
-            id="budget"
-            min="0"
-            placeholder="ระบุงบประมาณ (บาท)"
-          >
-        </div>
-
-        <div class="form-group full">
-          <label for="details">
-            รายละเอียดเพิ่มเติม <span class="required">*</span>
-          </label>
-          <textarea
-            id="details"
-            placeholder="อธิบายรูปแบบ สี วัสดุ ลักษณะงาน หรือรายละเอียดที่ต้องการ..."
-            required
-          ></textarea>
-        </div>
-
-      </div>
-
-      <div class="notice">
-        <strong>หมายเหตุ</strong><br>
-        1. กรุณากรอกข้อมูลให้ครบถ้วนเพื่อให้ทางร้านประเมินงานได้ถูกต้อง<br>
-        2. ราคาและระยะเวลาผลิตขึ้นอยู่กับรูปแบบและรายละเอียดของงาน<br>
-        3. ทางร้านจะติดต่อกลับเพื่อยืนยันรายละเอียดก่อนเริ่มผลิต
-      </div>
-
-      <button type="submit" class="submit-button" id="submitButton">
-        ส่งรายละเอียดผ่าน LINE
-      </button>
-
-    </form>
-
-    <div class="contact-help">
-      หากมีรูปตัวอย่างหรือแบบสินค้า สามารถส่งเพิ่มเติมให้ร้านทาง LINE ได้ค่ะ<br>
-      LINE:
-      <a href="https://line.me/ti/p/aZASyIlg-H" target="_blank" rel="noopener">
-        ติดต่อบ้านกรงนก
-      </a>
+    <div class="note">
+      🐦 ลูกค้าสามารถแจ้งแบบกรงนก ขนาด สี ลวดลาย และรายละเอียดที่ต้องการได้
+      ทางร้านจะตรวจสอบและติดต่อกลับเพื่อแจ้งราคาและระยะเวลาดำเนินงาน
     </div>
 
-  </section>
+    <form id="orderForm">
 
+      <label>ชื่อผู้สั่งทำ *</label>
+      <input id="customerName" type="text" required placeholder="กรอกชื่อ-นามสกุล">
+
+      <div class="row">
+        <div>
+          <label>เบอร์โทรศัพท์ *</label>
+          <input id="phone" type="tel" required pattern="[0-9]{9,10}" placeholder="กรอกเบอร์โทรศัพท์">
+        </div>
+        <div>
+          <label>LINE ID (ถ้ามี)</label>
+          <input id="lineId" type="text" placeholder="กรอก LINE ID">
+        </div>
+      </div>
+
+      <label>ประเภทสินค้าที่ต้องการสั่งทำ *</label>
+      <select id="productType" required>
+        <option value="">-- เลือกประเภทสินค้า --</option>
+        <option value="กรงนกสวยงามทำมือ">กรงนกสวยงามทำมือ</option>
+        <option value="ซี่ดอกกรงนก">ซี่ดอกกรงนก</option>
+        <option value="สะพานกรงนก">สะพานกรงนก</option>
+        <option value="ส่วนประกอบกรงนก">ส่วนประกอบกรงนก</option>
+        <option value="อื่น ๆ ที่เกี่ยวข้องกับกรงนก">อื่น ๆ ที่เกี่ยวข้องกับกรงนก</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label>ขนาดที่ต้องการ</label>
+          <input id="size" type="text" placeholder="เช่น สูง 50 ซม. กว้าง 30 ซม.">
+        </div>
+        <div>
+          <label>จำนวนที่ต้องการ *</label>
+          <input id="quantity" type="number" min="1" value="1" required>
+        </div>
+      </div>
+
+      <label>สีหรือวัสดุที่ต้องการ</label>
+      <input id="material" type="text" placeholder="ระบุสี วัสดุ หรือลวดลาย">
+
+      <label>รายละเอียดเพิ่มเติม *</label>
+      <textarea id="details" required placeholder="อธิบายรูปแบบและรายละเอียดสินค้าที่ต้องการ"></textarea>
+
+      <label>แนบรูปตัวอย่าง (ถ้ามี)</label>
+      <input id="referenceImage" type="file" accept="image/jpeg,image/png,image/webp">
+      <small>รองรับ JPG, PNG และ WEBP ขนาดไม่เกิน 5 MB</small>
+
+      <button class="btn" id="submitButton" type="submit">ส่งคำขอสั่งทำ</button>
+      <div class="status" id="status"></div>
+    </form>
+
+    <div style="text-align:center">
+      <a href="home.html" class="back">← กลับหน้าหลัก</a>
+    </div>
+  </section>
 </main>
 
-<section class="contact-strip">
-  <strong>บ้านกรงนก | Baan Krong Nok</strong><br>
-  โทรศัพท์:
-  <a href="tel:0889732402">088-973-2402</a><br>
-  LINE:
-  <a href="https://line.me/ti/p/aZASyIlg-H" target="_blank" rel="noopener">ติดต่อผ่าน LINE</a><br>
-  Facebook:
-  <a href="https://www.facebook.com/napawan.chaijinda.9?" target="_blank" rel="noopener">บ้านกรงนก</a><br>
-  เปิดบริการทุกวัน เวลา 08:30–19:00 น.
-</section>
-
 <footer>
-  © 2026 บ้านกรงนก | Baan Krong Nok
+  บ้านกรงนก | Baan Krong Nok<br>
+  โทร. 088-973-2402<br>
+  เปิดบริการทุกวัน 08:30–19:00 น.
 </footer>
 
 <script>
-  const LINE_URL = 'https://line.me/ti/p/aZASyIlg-H';
+const SUPABASE_URL = 'https://acfrebknwxuybroilgqu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
 
-  const form = document.getElementById('customOrderForm');
-  const submitButton = document.getElementById('submitButton');
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-  form.addEventListener('submit', async function(event) {
-    event.preventDefault();
+async function checkLogin(){
+  const {data,error} = await db.auth.getSession();
 
-    if (!form.reportValidity()) {
-      return;
+  if(error || !data.session){
+    window.location.replace('index.html');
+    return false;
+  }
+
+  document.body.classList.remove('auth-checking');
+  return true;
+}
+
+const form = document.getElementById('orderForm');
+const button = document.getElementById('submitButton');
+const statusBox = document.getElementById('status');
+
+form.addEventListener('submit',async function(e){
+  e.preventDefault();
+
+  button.disabled = true;
+  button.textContent = 'กำลังส่งคำขอ...';
+  statusBox.textContent = '';
+
+  try{
+    const {data:sessionData,error:sessionError} = await db.auth.getSession();
+
+    if(sessionError || !sessionData.session){
+      throw new Error('กรุณาเข้าสู่ระบบใหม่อีกครั้ง');
     }
 
-    const customerName =
-      document.getElementById('customerName').value.trim();
+    const user = sessionData.session.user;
+    const file = document.getElementById('referenceImage').files[0];
+    let imageUrl = null;
 
-    const phone =
-      document.getElementById('phone').value.trim();
-
-    const productType =
-      document.getElementById('productType').value;
-
-    const quantity =
-      document.getElementById('quantity').value;
-
-    const width =
-      document.getElementById('width').value.trim();
-
-    const height =
-      document.getElementById('height').value.trim();
-
-    const length =
-      document.getElementById('length').value.trim();
-
-    const budget =
-      document.getElementById('budget').value;
-
-    const details =
-      document.getElementById('details').value.trim();
-
-    const message = [
-      'สวัสดีค่ะ บ้านกรงนก',
-      'ต้องการสอบถามและสั่งทำสินค้าตามแบบ',
-      '',
-      'ข้อมูลผู้สั่งทำ',
-      'ชื่อ: ' + customerName,
-      'เบอร์โทรศัพท์: ' + phone,
-      '',
-      'รายละเอียดสินค้า',
-      'ประเภทสินค้า: ' + productType,
-      'จำนวน: ' + quantity,
-      'ความกว้าง: ' + (width || 'ไม่ได้ระบุ'),
-      'ความสูง: ' + (height || 'ไม่ได้ระบุ'),
-      'ความยาว: ' + (length || 'ไม่ได้ระบุ'),
-      'งบประมาณ: ' + (budget ? Number(budget).toLocaleString('th-TH') + ' บาท' : 'ไม่ได้ระบุ'),
-      '',
-      'รายละเอียดเพิ่มเติม:',
-      details,
-      '',
-      'รบกวนทางร้านช่วยประเมินราคาให้ด้วยค่ะ'
-    ].join('\n');
-
-    submitButton.disabled = true;
-    submitButton.textContent = 'กำลังเตรียมข้อมูล...';
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(message);
-        alert('คัดลอกรายละเอียดคำสั่งทำแล้วค่ะ กรุณาวางข้อความในห้องแชต LINE ของร้าน');
-      } else {
-        window.prompt('กรุณาคัดลอกข้อความนี้ แล้วนำไปส่งใน LINE', message);
+    if(file){
+      if(file.size > 5 * 1024 * 1024){
+        throw new Error('รูปภาพต้องมีขนาดไม่เกิน 5 MB');
       }
 
-      window.open(LINE_URL, '_blank');
+      const allowedTypes = ['image/jpeg','image/png','image/webp'];
 
-    } catch (error) {
-      console.error(error);
+      if(!allowedTypes.includes(file.type)){
+        throw new Error('กรุณาเลือกไฟล์ JPG, PNG หรือ WEBP');
+      }
 
-      window.prompt(
-        'กรุณาคัดลอกข้อความนี้ แล้วนำไปส่งใน LINE',
-        message
-      );
+      const extension = file.name.split('.').pop().toLowerCase();
+      const filePath = user.id + '/' + Date.now() + '.' + extension;
 
-      window.open(LINE_URL, '_blank');
+      const {data:uploadData,error:uploadError} = await db.storage
+        .from('custom-order-images')
+        .upload(filePath,file);
 
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = 'ส่งรายละเอียดผ่าน LINE';
+      if(uploadError) throw uploadError;
+
+      const {data:urlData} = db.storage
+        .from('custom-order-images')
+        .getPublicUrl(uploadData.path);
+
+      imageUrl = urlData.publicUrl;
     }
-  });
+
+    const orderData = {
+      user_id:user.id,
+      customer_name:document.getElementById('customerName').value.trim(),
+      phone:document.getElementById('phone').value.trim(),
+      line_id:document.getElementById('lineId').value.trim() || null,
+      product_type:document.getElementById('productType').value,
+      size:document.getElementById('size').value.trim() || null,
+      quantity:Number(document.getElementById('quantity').value),
+      material:document.getElementById('material').value.trim() || null,
+      details:document.getElementById('details').value.trim(),
+      reference_image:imageUrl,
+      status:'pending'
+    };
+
+    const {error} = await db
+      .from('custom_orders')
+      .insert(orderData);
+
+    if(error) throw error;
+
+    form.reset();
+    document.getElementById('quantity').value = 1;
+
+    statusBox.style.color = '#39764A';
+    statusBox.textContent = 'ส่งคำขอสั่งทำเรียบร้อยแล้ว ทางร้านจะติดต่อกลับค่ะ';
+
+  }catch(error){
+    console.error(error);
+    statusBox.style.color = '#C0392B';
+    statusBox.textContent = 'ไม่สามารถส่งคำขอได้: ' + error.message;
+  }finally{
+    button.disabled = false;
+    button.textContent = 'ส่งคำขอสั่งทำ';
+  }
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event === 'SIGNED_OUT'){
+    window.location.replace('index.html');
+  }
+});
+
+(async()=>{
+  const loggedIn = await checkLogin();
+  if(!loggedIn) return;
+})();
 </script>
 
 </body>
