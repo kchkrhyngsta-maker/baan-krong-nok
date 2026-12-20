@@ -3,141 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ยืนยันคำสั่งซื้อ | บ้านกรงนก</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: 'Kanit', sans-serif;
-  background: #FAFCF7;
-  color: #294C35;
+    font-family: 'Kanit', sans-serif;
+    background: #FAFCF7;
+    color: #294C35;
+    line-height: 1.6;
 }
 
 header {
-  background: #39764A;
-  color: white;
-  padding: 18px;
-  text-align: center;
+    background: #285A37;
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-header a {
-  color: white;
-  text-decoration: none;
+.brand {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #D5EACD;
 }
 
 .container {
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 15px;
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 16px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-size: 29px;
+    color: #285A37;
+}
+
+.page-title p {
+    color: #718675;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+    align-items: start;
 }
 
 .card {
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    background: white;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
 }
 
-h2 {
-  margin-bottom: 15px;
-  color: #285A37;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0 15px;
-  border: 1px solid #cbd8ca;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 15px;
+.card h2 {
+    font-size: 21px;
+    color: #285A37;
+    margin-bottom: 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E4EDE1;
 }
 
 label {
-  font-weight: 500;
+    display: block;
+    margin: 13px 0 6px;
+    font-weight: 500;
 }
 
-.product {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  border-bottom: 1px solid #eee;
-  padding: 12px 0;
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D7E2D3;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    background: white;
 }
 
-.product img {
-  width: 75px;
-  height: 75px;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #EDF5E9;
+input:focus,
+textarea:focus {
+    border-color: #39764A;
 }
 
-.product-info {
-  flex: 1;
+textarea {
+    min-height: 85px;
+    resize: vertical;
 }
 
-.price {
-  color: #39764A;
-  font-weight: 600;
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
 
-.summary p {
-  display: flex;
-  justify-content: space-between;
-  margin: 10px 0;
+.product-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #E9EFE6;
 }
 
-.total {
-  border-top: 1px solid #ddd;
-  padding-top: 15px;
-  font-size: 20px;
-  font-weight: 600;
+.product-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #F1F5EE;
+}
+
+.product-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-detail strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.product-detail small {
+    color: #718675;
+}
+
+.product-price {
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    gap: 10px;
+}
+
+.grand-total {
+    border-top: 1px solid #DCE8D8;
+    margin-top: 10px;
+    padding-top: 15px;
+    color: #285A37;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.shipping-note {
+    background: #F1F7ED;
+    padding: 12px;
+    border-radius: 9px;
+    color: #55765B;
+    font-size: 14px;
+    margin-top: 12px;
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 9px;
-  background: #39764A;
-  color: white;
-  font-family: inherit;
-  font-size: 17px;
-  cursor: pointer;
+    width: 100%;
+    border: none;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 9px;
+    background: #39764A;
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #285A37;
 }
 
 button:disabled {
-  opacity: .6;
+    background: #9BAF9E;
+    cursor: not-allowed;
 }
 
-.back {
-  display: block;
-  text-align: center;
-  color: #39764A;
-  margin-top: 15px;
-  text-decoration: none;
+.message {
+    display: none;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-#message {
-  margin-bottom: 15px;
-  color: #b42318;
-  text-align: center;
+.error {
+    display: block;
+    background: #FCECEC;
+    color: #A52A2A;
 }
 
-@media(max-width:600px) {
-  .container {
-    padding: 10px;
-  }
+.success {
+    display: block;
+    background: #EAF6E8;
+    color: #285A37;
+}
+
+.loading {
+    text-align: center;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718675;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:750px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .card {
+        padding: 18px;
+    }
 }
 </style>
 </head>
@@ -145,332 +283,1003 @@ button:disabled {
 <body>
 
 <header>
-  <h2 style="color:white;margin:0;">
-    <a href="home.html">บ้านกรงนก | Baan Krong Nok</a>
-  </h2>
-  <p>ยืนยันคำสั่งซื้อสินค้า</p>
+    <div class="brand">🐦 บ้านกรงนก</div>
+
+    <nav>
+        <a href="home.html">หน้าหลัก</a>
+        <a href="categories.html">หมวดหมู่สินค้า</a>
+        <a href="products.html">สินค้าทั้งหมด</a>
+        <a href="cart.html">ตะกร้าสินค้า</a>
+        <a href="account.html">บัญชีของฉัน</a>
+    </nav>
 </header>
 
-<div class="container">
+<main class="container">
 
-  <div id="message"></div>
+    <div class="page-title">
+        <h1>ยืนยันคำสั่งซื้อ</h1>
+        <p>กรุณากรอกข้อมูลสำหรับจัดส่งสินค้าให้ครบถ้วน</p>
+    </div>
 
-  <div class="card">
-    <h2>ข้อมูลผู้รับสินค้า</h2>
+    <div id="loading" class="loading">
+        กำลังตรวจสอบข้อมูล...
+    </div>
 
-    <form id="checkoutForm">
+    <div id="checkoutContent" class="checkout-grid hidden">
 
-      <label>ชื่อ-นามสกุล</label>
-      <input type="text" id="customerName" required>
+        <!-- ข้อมูลจัดส่ง -->
 
-      <label>เบอร์โทรศัพท์</label>
-      <input type="tel" id="phone" required>
+        <section>
 
-      <label>อีเมล</label>
-      <input type="email" id="email">
+            <div class="card">
 
-      <label>ที่อยู่จัดส่ง</label>
-      <textarea id="address" rows="4"
-        placeholder="บ้านเลขที่ หมู่บ้าน ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"
-        required></textarea>
+                <h2>ข้อมูลผู้สั่งซื้อ</h2>
 
-      <label>หมายเหตุถึงร้านค้า (ถ้ามี)</label>
-      <textarea id="note" rows="3"></textarea>
+                <form id="checkoutForm">
 
-    </form>
-  </div>
+                    <label for="customerName">
+                        ชื่อ - นามสกุล
+                    </label>
 
-  <div class="card">
-    <h2>รายการสินค้า</h2>
-    <div id="productList"></div>
-  </div>
+                    <input
+                        type="text"
+                        id="customerName"
+                        required
+                        placeholder="กรอกชื่อและนามสกุล"
+                    >
 
-  <div class="card summary">
-    <h2>สรุปคำสั่งซื้อ</h2>
+                    <div class="form-row">
 
-    <p>
-      <span>ยอดรวมสินค้า</span>
-      <span id="subtotal">0 บาท</span>
-    </p>
+                        <div>
+                            <label for="phone">
+                                เบอร์โทรศัพท์
+                            </label>
 
-    <p>
-      <span>ค่าจัดส่ง</span>
-      <span id="shipping">0 บาท</span>
-    </p>
+                            <input
+                                type="tel"
+                                id="phone"
+                                required
+                                placeholder="08xxxxxxxx"
+                            >
+                        </div>
 
-    <p class="total">
-      <span>ยอดชำระทั้งหมด</span>
-      <span id="total">0 บาท</span>
-    </p>
+                        <div>
+                            <label for="email">
+                                อีเมล
+                            </label>
 
-    <p style="font-size:13px;color:#777;">
-      * ค่าจัดส่งจะแสดงเป็น 0 บาทชั่วคราว จนกว่าจะกำหนดอัตราค่าจัดส่ง
-    </p>
-  </div>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="example@email.com"
+                            >
+                        </div>
 
-  <button id="submitBtn" type="button">
-    ยืนยันคำสั่งซื้อ
-  </button>
+                    </div>
 
-  <a class="back" href="cart.html">กลับไปยังตะกร้าสินค้า</a>
+                    <h2 style="margin-top:25px;">
+                        ที่อยู่สำหรับจัดส่ง
+                    </h2>
 
-</div>
+                    <label for="address">
+                        บ้านเลขที่ / หมู่ / ถนน
+                    </label>
+
+                    <textarea
+                        id="address"
+                        required
+                        placeholder="กรอกบ้านเลขที่ หมู่ ถนน"
+                    ></textarea>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="subdistrict">
+                                ตำบล / แขวง
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subdistrict"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="district">
+                                อำเภอ / เขต
+                            </label>
+
+                            <input
+                                type="text"
+                                id="district"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="province">
+                                จังหวัด
+                            </label>
+
+                            <input
+                                type="text"
+                                id="province"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="postcode">
+                                รหัสไปรษณีย์
+                            </label>
+
+                            <input
+                                type="text"
+                                id="postcode"
+                                required
+                                maxlength="5"
+                                pattern="[0-9]{5}"
+                                inputmode="numeric"
+                            >
+                        </div>
+
+                    </div>
+
+                    <label for="customerNote">
+                        หมายเหตุเพิ่มเติม (ถ้ามี)
+                    </label>
+
+                    <textarea
+                        id="customerNote"
+                        placeholder="รายละเอียดเพิ่มเติมถึงร้าน"
+                    ></textarea>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- สรุปคำสั่งซื้อ -->
+
+        <section>
+
+            <div class="card">
+
+                <h2>สรุปรายการสินค้า</h2>
+
+                <div id="productList"></div>
+
+                <div class="total-row">
+                    <span>รวมค่าสินค้า</span>
+                    <strong id="subtotal">0.00 บาท</strong>
+                </div>
+
+                <div class="total-row">
+                    <span>ค่าจัดส่ง</span>
+                    <strong id="shippingFee">0.00 บาท</strong>
+                </div>
+
+                <div class="total-row grand-total">
+                    <span>ยอดรวม</span>
+                    <span id="totalAmount">0.00 บาท</span>
+                </div>
+
+                <div class="shipping-note">
+                    ค่าจัดส่งเริ่มต้น 0 บาท โดยร้านจะตรวจสอบและยืนยันยอดชำระก่อนแจ้งให้ลูกค้าชำระเงิน
+                </div>
+
+                <div id="message" class="message"></div>
+
+                <button
+                    type="submit"
+                    form="checkoutForm"
+                    id="submitButton"
+                >
+                    ยืนยันคำสั่งซื้อ
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    บ้านกรงนก | Baan Krong Nok
+    <br>
+    กรงนกสวยงามและอุปกรณ์กรงนก
+</footer>
+
 
 <script>
-const SUPABASE_URL = 'https://acfrebknwxuybroilgqu.supabase.co';
 
-const SUPABASE_KEY = 'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+/* =====================================
+   SUPABASE CONFIG
+===================================== */
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+const SUPABASE_URL =
+    'https://acfrebknwxuybroilgqu.supabase.co';
+
+const SUPABASE_KEY =
+    'sb_publishable_UjWZN8YsBLoBTKsbQ3GZsw_A1X3lSPK';
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
+
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
+
+let currentUser = null;
+let customer = null;
+let cartItems = [];
+
+let subtotal = 0;
+let shippingFee = 0;
+let totalAmount = 0;
 
 const CART_KEY = 'baanKrongNokCart';
 
-let currentUser = null;
-let cart = [];
-let subtotal = 0;
-const shippingFee = 0;
 
-function money(value) {
-  return Number(value || 0).toLocaleString('th-TH') + ' บาท';
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const loading =
+    document.getElementById('loading');
+
+const checkoutContent =
+    document.getElementById('checkoutContent');
+
+const checkoutForm =
+    document.getElementById('checkoutForm');
+
+const submitButton =
+    document.getElementById('submitButton');
+
+const messageBox =
+    document.getElementById('message');
+
+
+/* =====================================
+   FORMAT MONEY
+===================================== */
+
+function formatMoney(value) {
+
+    return Number(value || 0).toLocaleString('th-TH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }) + ' บาท';
+
 }
 
-function showMessage(message) {
-  document.getElementById('message').textContent = message;
+
+/* =====================================
+   SHOW MESSAGE
+===================================== */
+
+function showMessage(message, type) {
+
+    messageBox.textContent = message;
+
+    messageBox.className = 'message ' + type;
+
 }
+
+
+/* =====================================
+   GET CART
+===================================== */
 
 function getCart() {
-  try {
-    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
 
-function renderCart() {
-  cart = getCart();
+    try {
 
-  const list = document.getElementById('productList');
+        const data = localStorage.getItem(CART_KEY);
 
-  if (!cart.length) {
-    list.innerHTML = '<p>ไม่มีสินค้าในตะกร้า</p>';
-    document.getElementById('submitBtn').disabled = true;
-    return;
-  }
+        return data ? JSON.parse(data) : [];
 
-  subtotal = 0;
+    } catch (error) {
 
-  list.innerHTML = cart.map(item => {
-    const price = Number(item.price || 0);
-    const quantity = Number(item.quantity || 1);
-    const itemTotal = price * quantity;
+        console.error(error);
 
-    subtotal += itemTotal;
+        return [];
 
-    const image = item.image_url || '';
-
-    return `
-      <div class="product">
-        <img src="${escapeHTML(image)}"
-          onerror="this.style.display='none'"
-          alt="สินค้า">
-
-        <div class="product-info">
-          <strong>${escapeHTML(item.name || 'สินค้า')}</strong>
-          <p>จำนวน ${quantity} ชิ้น</p>
-          <p class="price">${money(itemTotal)}</p>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  document.getElementById('subtotal').textContent = money(subtotal);
-  document.getElementById('shipping').textContent = money(shippingFee);
-  document.getElementById('total').textContent =
-    money(subtotal + shippingFee);
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]);
-}
-
-async function checkLogin() {
-  const { data, error } = await db.auth.getUser();
-
-  if (error || !data.user) {
-    alert('กรุณาเข้าสู่ระบบก่อนสั่งซื้อสินค้า');
-    location.href = 'index.html';
-    return false;
-  }
-
-  currentUser = data.user;
-  return true;
-}
-
-async function submitOrder() {
-
-  if (!currentUser) {
-    showMessage('กรุณาเข้าสู่ระบบใหม่อีกครั้ง');
-    return;
-  }
-
-  cart = getCart();
-
-  if (!cart.length) {
-    showMessage('กรุณาเลือกสินค้าก่อนสั่งซื้อ');
-    return;
-  }
-
-  const customerName =
-    document.getElementById('customerName').value.trim();
-
-  const phone =
-    document.getElementById('phone').value.trim();
-
-  const email =
-    document.getElementById('email').value.trim() ||
-    currentUser.email || null;
-
-  const address =
-    document.getElementById('address').value.trim();
-
-  const note =
-    document.getElementById('note').value.trim();
-
-  if (!customerName || !phone || !address) {
-    showMessage('กรุณากรอกชื่อ เบอร์โทร และที่อยู่ให้ครบ');
-    return;
-  }
-
-  if (!/^[0-9+\-\s]{9,15}$/.test(phone)) {
-    showMessage('กรุณาตรวจสอบเบอร์โทรศัพท์');
-    return;
-  }
-
-  const subtotalValue = cart.reduce((sum, item) => {
-    return sum +
-      Number(item.price || 0) *
-      Number(item.quantity || 1);
-  }, 0);
-
-  const totalAmount = subtotalValue + shippingFee;
-
-  const button = document.getElementById('submitBtn');
-
-  button.disabled = true;
-  button.textContent = 'กำลังบันทึกคำสั่งซื้อ...';
-
-  try {
-
-    // 1. สร้างคำสั่งซื้อ
-
-    const orderNumber =
-      'BKN' + Date.now().toString();
-
-    const orderData = {
-      order_number: orderNumber,
-      customer_id: currentUser.id,
-      customer_name: customerName,
-      phone: phone,
-      email: email,
-      shipping_address: address,
-      subtotal: subtotalValue,
-      shipping_fee: shippingFee,
-      total_amount: totalAmount,
-      order_status: 'pending',
-      customer_note: note || null
-    };
-
-    const { data: order, error: orderError } = await db
-      .from('orders')
-      .insert(orderData)
-      .select()
-      .single();
-
-    if (orderError) throw orderError;
-
-    // 2. บันทึกรายการสินค้า
-
-    const items = cart.map(item => ({
-      'order id': order.id,
-      product_id: item.id,
-      'product name': item.name,
-      product_image: item.image_url || null,
-      unit_price: Number(item.price || 0),
-      quantity: Number(item.quantity || 1),
-      subtotal:
-        Number(item.price || 0) *
-        Number(item.quantity || 1)
-    }));
-
-    const { error: itemsError } = await db
-      .from('order_items')
-      .insert(items);
-
-    if (itemsError) {
-      // ลบคำสั่งซื้อที่สร้างไว้ หากบันทึกรายการสินค้าไม่สำเร็จ
-      await db.from('orders')
-        .delete()
-        .eq('id', order.id);
-
-      throw itemsError;
     }
 
-    // 3. เก็บหมายเลขคำสั่งซื้อเพื่อไปหน้าชำระเงิน
+}
 
-    localStorage.setItem(
-      'baanKrongNokCurrentOrder',
-      JSON.stringify({
-        order_id: order.id,
-        order_number: order.order_number,
-        total_amount: totalAmount
-      })
-    );
 
-    // 4. ล้างตะกร้าสินค้า
+/* =====================================
+   SAVE CART
+===================================== */
+
+function clearCart() {
 
     localStorage.removeItem(CART_KEY);
 
-    // 5. ไปหน้าชำระเงิน
-
-    location.href =
-      'payment.html?order_id=' +
-      encodeURIComponent(order.id);
-
-  } catch (error) {
-
-    console.error('Checkout error:', error);
-
-    showMessage(
-      'ไม่สามารถบันทึกคำสั่งซื้อได้: ' +
-      (error.message || 'กรุณาลองใหม่')
-    );
-
-    button.disabled = false;
-    button.textContent = 'ยืนยันคำสั่งซื้อ';
-  }
 }
 
-document.getElementById('submitBtn')
-  .addEventListener('click', submitOrder);
 
-async function init() {
-  const loggedIn = await checkLogin();
+/* =====================================
+   CHECK LOGIN
+===================================== */
 
-  if (!loggedIn) return;
+async function checkLogin() {
 
-  renderCart();
+    const { data, error } =
+        await supabase.auth.getUser();
+
+    if (error || !data.user) {
+
+        window.location.href = 'index.html';
+
+        return false;
+
+    }
+
+    currentUser = data.user;
+
+    return true;
+
 }
 
-init();
+
+/* =====================================
+   FIND CUSTOMER
+===================================== */
+
+async function findCustomer() {
+
+    const { data, error } = await supabase
+
+        .from('customers')
+
+        .select('id, user_id, full_name, phone, email')
+
+        .eq('user_id', currentUser.id)
+
+        .maybeSingle();
+
+
+    if (error) {
+
+        throw new Error(
+            'ตรวจสอบข้อมูลสมาชิกไม่สำเร็จ: ' +
+            error.message
+        );
+
+    }
+
+    if (!data) {
+
+        return null;
+
+    }
+
+    return data;
+
+}
+
+
+/* =====================================
+   RENDER CUSTOMER
+===================================== */
+
+function renderCustomer() {
+
+    if (!customer) return;
+
+    document.getElementById('customerName').value =
+        customer.full_name || '';
+
+    document.getElementById('phone').value =
+        customer.phone || '';
+
+    document.getElementById('email').value =
+        customer.email || currentUser.email || '';
+
+}
+
+
+/* =====================================
+   RENDER CART
+===================================== */
+
+function renderCart() {
+
+    cartItems = getCart();
+
+    const productList =
+        document.getElementById('productList');
+
+    productList.innerHTML = '';
+
+    if (!Array.isArray(cartItems) || cartItems.length === 0) {
+
+        throw new Error('ไม่พบสินค้าในตะกร้า กรุณาเลือกสินค้าก่อน');
+
+    }
+
+
+    subtotal = 0;
+
+    cartItems.forEach(item => {
+
+        const productId = Number(item.id);
+
+        const quantity = Number(item.quantity);
+
+        const price = Number(item.price);
+
+        if (
+            !Number.isSafeInteger(productId) ||
+            productId <= 0 ||
+            !Number.isSafeInteger(quantity) ||
+            quantity <= 0 ||
+            !Number.isFinite(price) ||
+            price < 0
+        ) {
+
+            throw new Error(
+                'ข้อมูลสินค้าในตะกร้าไม่ถูกต้อง กรุณาลบสินค้าแล้วเพิ่มใหม่'
+            );
+
+        }
+
+        const itemSubtotal = price * quantity;
+
+        subtotal += itemSubtotal;
+
+        const row = document.createElement('div');
+
+        row.className = 'product-item';
+
+        const img = document.createElement('img');
+
+        img.src = item.image_url || '';
+
+        img.alt = item.name || 'สินค้า';
+
+        img.onerror = function() {
+            this.style.display = 'none';
+        };
+
+
+        const detail = document.createElement('div');
+
+        detail.className = 'product-detail';
+
+        const name = document.createElement('strong');
+
+        name.textContent = item.name || 'สินค้า';
+
+        const quantityText = document.createElement('small');
+
+        quantityText.textContent =
+            'จำนวน ' + quantity + ' ชิ้น';
+
+        detail.appendChild(name);
+
+        detail.appendChild(quantityText);
+
+
+        const priceText = document.createElement('div');
+
+        priceText.className = 'product-price';
+
+        priceText.textContent =
+            formatMoney(itemSubtotal);
+
+
+        row.appendChild(img);
+
+        row.appendChild(detail);
+
+        row.appendChild(priceText);
+
+        productList.appendChild(row);
+
+    });
+
+
+    shippingFee = 0;
+
+    totalAmount = subtotal + shippingFee;
+
+
+    document.getElementById('subtotal').textContent =
+        formatMoney(subtotal);
+
+    document.getElementById('shippingFee').textContent =
+        formatMoney(shippingFee);
+
+    document.getElementById('totalAmount').textContent =
+        formatMoney(totalAmount);
+
+}
+
+
+/* =====================================
+   GENERATE ORDER NUMBER
+===================================== */
+
+function generateOrderNumber() {
+
+    const now = new Date();
+
+    const date =
+        now.getFullYear().toString() +
+        String(now.getMonth() + 1).padStart(2, '0') +
+        String(now.getDate()).padStart(2, '0');
+
+    const random =
+        Math.floor(100000 + Math.random() * 900000);
+
+    return 'BKN' + date + random;
+
+}
+
+
+/* =====================================
+   GET FORM DATA
+===================================== */
+
+function getFormData() {
+
+    const customerName =
+        document.getElementById('customerName').value.trim();
+
+    const phone =
+        document.getElementById('phone').value.trim();
+
+    const email =
+        document.getElementById('email').value.trim();
+
+    const address =
+        document.getElementById('address').value.trim();
+
+    const subdistrict =
+        document.getElementById('subdistrict').value.trim();
+
+    const district =
+        document.getElementById('district').value.trim();
+
+    const province =
+        document.getElementById('province').value.trim();
+
+    const postcode =
+        document.getElementById('postcode').value.trim();
+
+    const customerNote =
+        document.getElementById('customerNote').value.trim();
+
+
+    if (
+        !customerName ||
+        !phone ||
+        !address ||
+        !subdistrict ||
+        !district ||
+        !province ||
+        !postcode
+    ) {
+
+        throw new Error('กรุณากรอกข้อมูลจัดส่งให้ครบถ้วน');
+
+    }
+
+
+    if (!/^[0-9]{5}$/.test(postcode)) {
+
+        throw new Error('กรุณากรอกรหัสไปรษณีย์ 5 หลัก');
+
+    }
+
+
+    return {
+
+        customerName,
+        phone,
+        email,
+        address,
+        subdistrict,
+        district,
+        province,
+        postcode,
+        customerNote
+
+    };
+
+}
+
+
+/* =====================================
+   CREATE OR FIND CUSTOMER
+===================================== */
+
+async function getOrCreateCustomer(formData) {
+
+    // ค้นหาสมาชิกด้วย UUID จาก auth.users
+    const { data: existingCustomer, error: findError } =
+        await supabase
+
+            .from('customers')
+
+            .select('id, user_id, full_name, phone, email')
+
+            .eq('user_id', currentUser.id)
+
+            .maybeSingle();
+
+
+    if (findError) {
+
+        throw new Error(
+            'ไม่สามารถตรวจสอบข้อมูลลูกค้าได้: ' +
+            findError.message
+        );
+
+    }
+
+
+    if (existingCustomer) {
+
+        // ใช้ id BIGINT จากตาราง customers
+        return existingCustomer;
+
+    }
+
+
+    // ถ้ายังไม่มีข้อมูลลูกค้า ให้สร้างใหม่
+    const { data: newCustomer, error: insertError } =
+        await supabase
+
+            .from('customers')
+
+            .insert({
+
+                user_id: currentUser.id,
+
+                full_name: formData.customerName,
+
+                phone: formData.phone,
+
+                email: formData.email || null
+
+            })
+
+            .select('id, user_id, full_name, phone, email')
+
+            .single();
+
+
+    if (insertError) {
+
+        throw new Error(
+            'ไม่สามารถสร้างข้อมูลสมาชิกได้: ' +
+            insertError.message
+        );
+
+    }
+
+
+    return newCustomer;
+
+}
+
+
+/* =====================================
+   SAVE ORDER
+===================================== */
+
+async function saveOrder(event) {
+
+    event.preventDefault();
+
+    submitButton.disabled = true;
+
+    submitButton.textContent = 'กำลังบันทึกคำสั่งซื้อ...';
+
+    messageBox.className = 'message';
+
+
+    try {
+
+        const formData = getFormData();
+
+
+        // ตรวจสอบตะกร้าสินค้าใหม่
+        cartItems = getCart();
+
+        if (!cartItems.length) {
+
+            throw new Error('ไม่พบสินค้าในตะกร้า');
+
+        }
+
+
+        // ตรวจสอบสมาชิกและสร้างข้อมูลหากยังไม่มี
+        customer = await getOrCreateCustomer(formData);
+
+
+        /*
+         * สำคัญ:
+         * customer.id เป็น BIGINT
+         * currentUser.id เป็น UUID
+         *
+         * orders.customer_id ต้องใช้ customer.id
+         */
+
+
+        const orderNumber = generateOrderNumber();
+
+
+        // สร้างข้อมูลที่อยู่แบบ JSONB
+        const shippingAddress = {
+
+            address: formData.address,
+
+            subdistrict: formData.subdistrict,
+
+            district: formData.district,
+
+            province: formData.province,
+
+            postcode: formData.postcode,
+
+            recipient_name: formData.customerName,
+
+            phone: formData.phone
+
+        };
+
+
+        // บันทึก orders
+        const orderData = {
+
+            order_number: orderNumber,
+
+            customer_id: customer.id,
+
+            customer_name: formData.customerName,
+
+            phone: formData.phone,
+
+            email: formData.email || null,
+
+            shipping_address: shippingAddress,
+
+            subtotal: subtotal,
+
+            shipping_fee: shippingFee,
+
+            total_amount: totalAmount,
+
+            order_status: 'pending',
+
+            customer_note: formData.customerNote || null
+
+        };
+
+
+        const { data: order, error: orderError } =
+            await supabase
+
+                .from('orders')
+
+                .insert(orderData)
+
+                .select()
+
+                .single();
+
+
+        if (orderError) {
+
+            throw new Error(
+                'ไม่สามารถบันทึกคำสั่งซื้อได้: ' +
+                orderError.message
+            );
+
+        }
+
+
+        if (!order || !order.id) {
+
+            throw new Error(
+                'ไม่พบหมายเลขคำสั่งซื้อที่บันทึก'
+            );
+
+        }
+
+
+        // เตรียมรายการสินค้า
+        const orderItems = cartItems.map(item => {
+
+            const price = Number(item.price);
+
+            const quantity = Number(item.quantity);
+
+            return {
+
+                order_id: order.id,
+
+                product_id: Number(item.id),
+
+                product_name: item.name,
+
+                product_image: item.image_url || null,
+
+                unit_price: price,
+
+                quantity: quantity,
+
+                subtotal: price * quantity
+
+            };
+
+        });
+
+
+        // บันทึก order_items
+        const { error: itemsError } =
+            await supabase
+
+                .from('order_items')
+
+                .insert(orderItems);
+
+
+        if (itemsError) {
+
+            // พยายามลบคำสั่งซื้อที่สร้างไว้
+            // หากบันทึกรายการสินค้าไม่สำเร็จ
+            await supabase
+
+                .from('orders')
+
+                .delete()
+
+                .eq('id', order.id);
+
+            throw new Error(
+                'บันทึกรายการสินค้าไม่สำเร็จ: ' +
+                itemsError.message
+            );
+
+        }
+
+
+        // บันทึกข้อมูลคำสั่งซื้อล่าสุด
+        const lastOrder = {
+
+            id: order.id,
+
+            order_number: order.order_number,
+
+            payment_access_token: order.payment_access_token,
+
+            total_amount: order.total_amount,
+
+            order_status: order.order_status
+
+        };
+
+
+        localStorage.setItem(
+            'baanKrongNokLastOrder',
+            JSON.stringify(lastOrder)
+        );
+
+
+        // ล้างตะกร้าเมื่อบันทึกครบแล้ว
+        clearCart();
+
+
+        showMessage(
+            'บันทึกคำสั่งซื้อเรียบร้อยแล้ว กำลังไปหน้าคำสั่งซื้อ',
+            'success'
+        );
+
+
+        // ไปยังหน้าชำระเงิน
+        setTimeout(() => {
+
+            window.location.href =
+                'payment.html?order_id=' +
+                encodeURIComponent(order.id);
+
+        }, 1000);
+
+
+    } catch (error) {
+
+        console.error('Checkout error:', error);
+
+        showMessage(
+            error.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่',
+            'error'
+        );
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = 'ยืนยันคำสั่งซื้อ';
+
+    }
+
+}
+
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+async function initialize() {
+
+    try {
+
+        const loggedIn = await checkLogin();
+
+        if (!loggedIn) return;
+
+
+        // ตรวจสอบข้อมูลสมาชิก
+        customer = await findCustomer();
+
+
+        // แสดงข้อมูลสมาชิกเดิมถ้ามี
+        renderCustomer();
+
+
+        // แสดงรายการสินค้า
+        renderCart();
+
+
+        loading.classList.add('hidden');
+
+        checkoutContent.classList.remove('hidden');
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        loading.textContent =
+            'ไม่สามารถโหลดข้อมูลได้: ' + error.message;
+
+    }
+
+}
+
+
+/* =====================================
+   EVENT LISTENER
+===================================== */
+
+checkoutForm.addEventListener(
+    'submit',
+    saveOrder
+);
+
+
+/* START */
+
+initialize();
+
 </script>
 
 </body>
